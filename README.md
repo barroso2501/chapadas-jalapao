@@ -15,6 +15,7 @@ scripts/
   chapadas_bordas.py          1. topos planos elevados + borda escarpada/gradual + sensibilidade
   rugosidade_topos.py         2. rugosidade no interior dos topos + perfis O–L
   rugosidade_x_mapbiomas.py   3. testes T1–T3: a rugosidade é artefato da cobertura?
+  ridgeline_chapadas.py       4. mapa de linhas de crista com topos (amarelo) e escarpas (magenta)
 notebooks/
   recorte_mapbiomas_jalapao.ipynb   (Colab) recorta MapBiomas 1999/2000/2001/2023 do Drive
 dados/
@@ -33,6 +34,7 @@ python scripts/rugosidade_topos.py       # depende de saida/classes_topo_borda.t
 # MapBiomas: rode notebooks/recorte_mapbiomas_jalapao.ipynb no Colab e
 # descompacte mb_jalapao.zip em dados/mapbiomas/
 python scripts/rugosidade_x_mapbiomas.py
+python scripts/ridgeline_chapadas.py     # gera PNG e PDF vetorial (PDF não versionado, ~10 MB)
 ```
 
 A ordem importa: 2 e 3 usam a máscara de topos gerada por 1.
