@@ -1,0 +1,187 @@
+[
+  {
+    "ano": 1999,
+    "id": "1CM5McknusbTNb2Y6tWc1UQbcN-bBdmT0",
+    "name": "coverage_coverage-30m_1999.tif",
+    "modifiedTime": "2026-11-29T11:12:36.855Z",
+    "md5Checksum": "6cc1b611278eabb3b364e1cf4b4e1f3e",
+    "size": "1012745386",
+    "md5_ok": true,
+    "recorte": {
+      "crs": "EPSG:4326",
+      "res": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "shape": [
+        11132,
+        11132
+      ],
+      "classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        23,
+        24,
+        25,
+        29,
+        30,
+        33,
+        39,
+        41,
+        46,
+        48
+      ]
+    },
+    "janela": {
+      "oeste": -48.0,
+      "sul": -12.0,
+      "leste": -45.0,
+      "norte": -9.0
+    }
+  },
+  {
+    "ano": 2000,
+    "id": "1ADYFED45M3NIwiad8vR8Imiv1tsARPPk",
+    "name": "coverage_coverage-30m_2000.tif",
+    "modifiedTime": "2026-11-29T11:13:10.207Z",
+    "md5Checksum": "a7ea037568f4bc6e6c4347875349b91d",
+    "size": "1010408849",
+    "md5_ok": true,
+    "recorte": {
+      "crs": "EPSG:4326",
+      "res": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "shape": [
+        11132,
+        11132
+      ],
+      "classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        23,
+        24,
+        25,
+        29,
+        30,
+        33,
+        39,
+        41,
+        46,
+        48
+      ]
+    },
+    "janela": {
+      "oeste": -48.0,
+      "sul": -12.0,
+      "leste": -45.0,
+      "norte": -9.0
+    }
+  },
+  {
+    "ano": 2001,
+    "id": "1_YAKWMcBresgFu2RLrIi-4uxDe7iqxPE",
+    "name": "coverage_coverage-30m_2001.tif",
+    "modifiedTime": "2026-11-29T11:13:41.376Z",
+    "md5Checksum": "f8f3b942ec9d1bfa30101357a1405baa",
+    "size": "1008518445",
+    "md5_ok": true,
+    "recorte": {
+      "crs": "EPSG:4326",
+      "res": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "shape": [
+        11132,
+        11132
+      ],
+      "classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        23,
+        24,
+        25,
+        29,
+        30,
+        33,
+        39,
+        41,
+        46,
+        48,
+        62
+      ]
+    },
+    "janela": {
+      "oeste": -48.0,
+      "sul": -12.0,
+      "leste": -45.0,
+      "norte": -9.0
+    }
+  },
+  {
+    "ano": 2023,
+    "id": "1xW9O_ymHZhG-al4GnvC0Nm1Hmk1akdQD",
+    "name": "coverage_coverage-30m_2023.tif",
+    "modifiedTime": "2026-11-29T11:24:36.435Z",
+    "md5Checksum": "b7cf530f08ff4678a215927546eac5f7",
+    "size": "1113823339",
+    "md5_ok": true,
+    "recorte": {
+      "crs": "EPSG:4326",
+      "res": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "shape": [
+        11132,
+        11132
+      ],
+      "classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        23,
+        24,
+        25,
+        29,
+        30,
+        31,
+        33,
+        39,
+        41,
+        46,
+        48,
+        62,
+        75
+      ]
+    },
+    "janela": {
+      "oeste": -48.0,
+      "sul": -12.0,
+      "leste": -45.0,
+      "norte": -9.0
+    }
+  }
+]

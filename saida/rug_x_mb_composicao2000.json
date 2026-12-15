@@ -1,0 +1,18 @@
+{
+  "alto": {
+    "floresta": 0.001,
+    "savana": 0.754,
+    "campo_umido_aflor": 0.162,
+    "nao_veg_natural": 0.0,
+    "agua": 0.0,
+    "antropico": 0.083
+  },
+  "baixo": {
+    "floresta": 0.005,
+    "savana": 0.181,
+    "campo_umido_aflor": 0.814,
+    "nao_veg_natural": 0.0,
+    "agua": 0.0,
+    "antropico": 0.0
+  }
+}

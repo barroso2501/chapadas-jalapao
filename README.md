@@ -1,0 +1,80 @@
+# chapadas-jalapao
+
+Teste exploratório para delimitar **chapadas** a partir de MDE no Jalapão (TO): topo plano elevado, classificação da
+**borda** (escarpada × gradual), **rugosidade** dos topos e verificação de artefato de cobertura do solo com MapBiomas.
+
+Motivação: avaliar se a representação em *ridgeline* (estilo Atlas das Montanhas do Brasil) poderia mostrar chapadas
+com duas classes visuais — topo e escarpa — e qual critério operacional sustenta essa delimitação.
+
+> Status: **exploratório**. Todos os limiares são provisórios. Nada aqui é número de área reportável.
+
+## Estrutura
+
+```
+scripts/
+  chapadas_bordas.py          1. topos planos elevados + borda escarpada/gradual + sensibilidade
+  rugosidade_topos.py         2. rugosidade no interior dos topos + perfis O–L
+  rugosidade_x_mapbiomas.py   3. testes T1–T3: a rugosidade é artefato da cobertura?
+notebooks/
+  recorte_mapbiomas_jalapao.ipynb   (Colab) recorta MapBiomas 1999/2000/2001/2023 do Drive
+dados/
+  topodata/    folhas ZN do Topodata (baixadas pelo script 1; NÃO versionadas)
+  mapbiomas/   recortes mb_jalapao_{ano}.tif (gerados pelo notebook; NÃO versionados)
+saida/         resultados (CSV, PNG, GeoTIFF de classes, proveniência)
+docs/          notas metodológicas e questões em aberto
+```
+
+## Como reproduzir
+
+```bash
+pip install -r requirements.txt
+python scripts/chapadas_bordas.py        # baixa 6 folhas ZN do INPE (~400 MB) se faltarem; ~1 min
+python scripts/rugosidade_topos.py       # depende de saida/classes_topo_borda.tif
+# MapBiomas: rode notebooks/recorte_mapbiomas_jalapao.ipynb no Colab e
+# descompacte mb_jalapao.zip em dados/mapbiomas/
+python scripts/rugosidade_x_mapbiomas.py
+```
+
+A ordem importa: 2 e 3 usam a máscara de topos gerada por 1.
+Reprodução verificada em 2026-12-14: rodada limpa a partir dos insumos gerou CSVs idênticos à rodada original.
+
+## Insumos
+
+| Dado | Fonte | Versão / identificação |
+|---|---|---|
+| Altimetria ZN (~1", refinada do SRTM 3", EGM96) | Topodata/INPE, `data.inpe.br/bdc/data/topodata/v001/` | folhas 09S48_, 09S465, 10S48_, 10S465, 11S48_, 11S465; SHA-256 em `saida/proveniencia.json` |
+| Cobertura e uso 30 m | MapBiomas, pasta compartilhada "MapBiomas Downloads/Brazil/coverage/coverage-30m" | anos 1999, 2000, 2001, 2023; ID Drive e MD5 em `dados/mapbiomas/proveniencia_mapbiomas.json` (gerado pelo notebook) |
+| Declividade CPRM (SC-23) | CPRM/CEDES 2010 | usada só na inspeção inicial; não entra nos scripts |
+
+Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–45,6° W, 9,8°–11,2° S. Grade de trabalho ~90 m
+(resolução efetiva do SRTM; o refinamento do Topodata não acrescenta informação abaixo disso).
+
+## Resultados até aqui (com nível de evidência)
+
+**Bem sustentado pelos dados deste recorte**
+- Mesas residuais (topos 1710, 1998, 2035, 1078) a ~780–790 m, 300–400 m acima da base, borda 93–100% escarpada —
+  estáveis nas 9 combinações de limiares testadas.
+- O chapadão do Urucuia (~760–780 m) tem borda mista (43–55% escarpada): escarpado ao norte e nos vales encaixados;
+  a oeste desce em rampa sem ruptura (~460 → ~790 m em ~55 km).
+- A rugosidade dos topos separa dois padrões: liso (~1 m, nível ≥ 700 m) e rugoso (~6–8 m, níveis < 650 m).
+- **O contraste de rugosidade não é artefato de cobertura**: persiste dentro de savana pura em 2000 (1,1 × 6,3 m) e
+  de campo puro (4,0 × 7,2 m); a fração florestal não altera a rugosidade nos topos baixos.
+- **Causalidade invertida confirmada**: áreas naturais em 2000 convertidas até 2023 já eram mais lisas em 2000
+  (0,9 × 3,4 m nos topos altos) — a agricultura seguiu o relevo.
+
+**Hipóteses em aberto (não testadas)**
+- Origem do padrão rugoso: superfície dissecada × litologia × formas eólicas.
+- Topo 1484: chapada de nível intermediário ou cuesta (mergulho ~0,5% para NE, escarpa voltada a W; ajuste fraco).
+- Coincidência entre limite campo/savana e limite rugoso/liso como indicador do mesmo substrato.
+
+## Limitações principais
+- Área total de topos instável com o limiar de altura sobre a base (39 mil → 11,7 mil km²): não reportável.
+- "Borda gradual" mistura rampa verdadeira e cabeceiras de drenagem (falta a classe "borda dissecada").
+- Rugosidade não confiável em mesas com menos de ~10 km de largura (janela alcança a escarpa).
+- Células de 90 m autocorrelacionadas: resumos por mediana/quartis, sem testes de significância.
+- SRTM é modelo de superfície (banda C, penetração parcial no dossel).
+
+## Nível de reprodutibilidade aplicado
+Scripts reexecutáveis, parâmetros em bloco único, download com URL registrada, SHA-256/MD5 dos insumos, versões de
+bibliotecas em `saida/proveniencia.json`, `requirements.txt` fixado. **Falta**: ambiente congelado (conda/Docker),
+dados versionados (DVC ou equivalente) e orquestração (ex.: Makefile) — não adicionados por proporcionalidade.

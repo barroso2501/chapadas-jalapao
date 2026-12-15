@@ -1,0 +1,79 @@
+{
+  "script": "chapadas_bordas.py",
+  "parametros": {
+    "bbox": [
+      -47.6,
+      -11.2,
+      -45.6,
+      -9.8
+    ],
+    "dominio": [
+      -48.0,
+      -12.0,
+      -45.0,
+      -9.0
+    ],
+    "res_deg": 0.0008333333333333334,
+    "slope_top": 5.0,
+    "hab_min": 120.0,
+    "base_radius_km": 15.0,
+    "min_area_km2": 5.0,
+    "slope_scarp": 20.0,
+    "scarp_search_m": 500,
+    "drop_min": 50.0,
+    "edge_buffer_px": 3
+  },
+  "insumos": [
+    {
+      "folha": "09S48_",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/09S/48_/09S48_ZN.tif",
+      "arquivo": "09S48_ZN.tif",
+      "bytes": 68586636,
+      "sha256": "0ae8708e17fae517dd5f4867057319691d94fdae5299eb81bac48f075e483387"
+    },
+    {
+      "folha": "09S465",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/09S/465/09S465ZN.tif",
+      "arquivo": "09S465ZN.tif",
+      "bytes": 67702546,
+      "sha256": "a6e85b1c6f7d06e18ead107c404d2fa2fd15b21ba698d8688f24bbdbfef11fce"
+    },
+    {
+      "folha": "10S48_",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/10S/48_/10S48_ZN.tif",
+      "arquivo": "10S48_ZN.tif",
+      "bytes": 68297672,
+      "sha256": "1307b92db9ba5fba945beb0af0220414ce1c8020da7801a21256207ade7fb101"
+    },
+    {
+      "folha": "10S465",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/10S/465/10S465ZN.tif",
+      "arquivo": "10S465ZN.tif",
+      "bytes": 64032087,
+      "sha256": "bc3b132f7e0d26e3b56776207f56d4173841760652a848e98c206ae74a395983"
+    },
+    {
+      "folha": "11S48_",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/11S/48_/11S48_ZN.tif",
+      "arquivo": "11S48_ZN.tif",
+      "bytes": 68238593,
+      "sha256": "86f0a542ac466331c3652d8dbccb48a4fcb9416907d67d3c54770cf7cbadd91f"
+    },
+    {
+      "folha": "11S465",
+      "url": "https://data.inpe.br/bdc/data/topodata/v001/11S/465/11S465ZN.tif",
+      "arquivo": "11S465ZN.tif",
+      "bytes": 62118557,
+      "sha256": "cda789e75aafc981b19521253acf44897a01afd40b323d6965ca599570417849"
+    }
+  ],
+  "versoes": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "rasterio": "1.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "sistema": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  "n_topos": 76
+}

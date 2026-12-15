@@ -1,0 +1,1 @@
+Folhas ZN do Topodata/INPE. Baixadas automaticamente por scripts/chapadas_bordas.py.

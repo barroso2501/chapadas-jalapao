@@ -1,0 +1,19 @@
+teste,n_celulas,rug_mediana,rug_p25,rug_p75
+T1 savana pura 2000 | topo alto,446104,1.13,0.78,3.05
+T1 savana pura 2000 | topo baixo,58522,6.33,4.83,8.12
+T1 campo_umido_aflor pura 2000 | topo alto,89527,3.96,1.26,6.82
+T1 campo_umido_aflor pura 2000 | topo baixo,300148,7.15,5.77,8.67
+T1 floresta pura 2000 | topo alto,356,4.09,1.32,25.79
+T1 floresta pura 2000 | topo baixo,957,6.54,5.62,7.36
+T2 alto | floresta<5%,548510,1.36,0.81,4.01
+T2 alto | floresta 5-30%,670,1.77,0.92,12.6
+T2 alto | floresta>=30%,870,4.57,1.31,25.32
+T2 baixo | floresta<5%,378604,7.03,5.63,8.6
+T2 baixo | floresta 5-30%,1214,6.93,5.84,8.58
+T2 baixo | floresta>=30%,2184,6.66,5.83,7.78
+T3 alto | convertido até 2023,297539,0.91,0.75,1.78
+T3 alto | natural em 2000 e 2023,241113,3.37,1.16,6.74
+T3 baixo | convertido até 2023,5104,6.12,4.56,8.21
+T3 baixo | natural em 2000 e 2023,375564,7.04,5.65,8.61
+T3 todos | convertido até 2023,302643,0.92,0.75,1.87
+T3 todos | natural em 2000 e 2023,616677,6.29,3.99,8.2
