@@ -16,6 +16,9 @@ scripts/
   rugosidade_topos.py         2. rugosidade no interior dos topos + perfis O–L
   rugosidade_x_mapbiomas.py   3. testes T1–T3: a rugosidade é artefato da cobertura?
   ridgeline_chapadas.py       4. mapa de linhas de crista com topos (amarelo) e escarpas (magenta)
+  ridgeline_rotacao.py        5. azimute variável: dados da página interativa + PDF com 12 vistas
+web/
+  index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/
   recorte_mapbiomas_jalapao.ipynb   (Colab) recorta MapBiomas 1999/2000/2001/2023 do Drive
 dados/
@@ -35,6 +38,8 @@ python scripts/rugosidade_topos.py       # depende de saida/classes_topo_borda.t
 # descompacte mb_jalapao.zip em dados/mapbiomas/
 python scripts/rugosidade_x_mapbiomas.py
 python scripts/ridgeline_chapadas.py     # gera PNG e PDF vetorial (PDF não versionado, ~10 MB)
+python scripts/ridgeline_rotacao.py      # web/dados_ridgeline.json + saida/ridgeline_rotacao_jalapao.pdf (~1 min)
+cd web && python -m http.server 8000     # abrir http://localhost:8000 (fetch não funciona com file://)
 ```
 
 A ordem importa: 2 e 3 usam a máscara de topos gerada por 1.

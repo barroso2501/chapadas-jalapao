@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0 — 2026-12-15
+- Novo `scripts/ridgeline_rotacao.py`: perfis reamostrados para qualquer azimute de visada.
+- `web/`: página interativa (canvas) com azimute, exagero vertical, espaçamento, camadas, seta de norte e mini-mapa; dados a ~180 m comprimidos (gzip+base64, 3,4 MB).
+- PDF com 12 vistas (a cada 30°), uma por página; não versionado (regerável).
+- Testado em Chromium headless: ~90–100 ms por quadro em renderização por software, sem erros de console.
+
 ## v0.2.0 — 2026-12-15
 - Novo `scripts/ridgeline_chapadas.py`: mapa de linhas de crista (perfis O–L) com topo em faixa amarela que esmaece junto às bordas graduais e face de escarpa em magenta.
 - PDF vetorial gerado mas excluído do versionamento (.gitignore).
