@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.11.0 — 2026-12-16
+- Exportações do GEE 02 em `dados/gee/` (WDPA versão do dia da exportação; MapBiomas C11 a cada 5 anos).
+- `scripts/analise_areas_protegidas.py`: H2a (retenção por categoria × modelado, onde está o remanescente, perda
+  evitada com contrafactual do entorno) e H2b (chegada local da soja por AP, posição da criação, fração de
+  aplanamento); 2 figuras. Resultados preliminares registrados nas hipóteses.
+
 ## v0.10.0 — 2026-12-16
 - `dados/gee/lulc_por_chapada_unidade.csv`: exportação do script GEE 01 (MapBiomas C11, 1985–2025, 41 unidades).
 - `scripts/analise_lulc_chapadas.py`: indicadores líquidos por unidade (nativa 1985/2025, década de maior perda,

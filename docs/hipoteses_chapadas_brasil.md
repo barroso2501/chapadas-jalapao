@@ -54,6 +54,16 @@ demais de uso sustentável. Categorias: proteção integral | APA | outra de uso
 pode refletir terreno dissecado/escarpado, não proteção. **Teste**: estratificar por modelado do IBGE
 (aplanamento P.. × dissecação D..).
 
+**Resultado preliminar (2026-12-16; WDPA + MapBiomas C11, anos a cada 5)**
+- *Relativo — consistente com H2a*: perda 1985→2025 de 1,2 pp em proteção integral, ~0 em TI, 9 pp em outras de
+  uso sustentável, 30 pp em APA e 35 pp fora de AP. APA retém pouco mais que o entorno, como previsto.
+- *Contrafactual simples* (taxa do entorno fora de AP, mesma unidade, mesmo modelado, desde a criação): perda
+  observada 0,9% × esperada 23% em proteção integral; 0% × 42% em TI; 24% × 28% em APA.
+- *Absoluto — contraria a leitura "remanescentes principalmente em APs"*: **72%** da vegetação nativa das chapadas
+  em 2025 está **fora** de áreas protegidas; proteção integral 12%, TI 8%, APA 8%.
+- *Relevo como explicação concorrente — confirmado em escala nacional*: fora de AP, aplanamento perdeu 41 pp e
+  dissecação 20 pp. Dentro de proteção integral e TI, a diferença some.
+
 ---
 
 ## H2b — Inversão de valor da terra e localização das áreas protegidas
@@ -104,6 +114,21 @@ terreno dissecado.
 - O padrão de localização não prova a motivação ("porque era barato"). Motivação pede fontes documentais;
   outras razões pesaram (paisagem, nascentes, oportunidade política).
 - Poucas UCs antigas → amostra pequena; tratar como estudo de casos, não estatística.
+- **Terras indígenas ficam fora de H2b** (entram em H2a): sua localização segue a presença indígena, não a
+  lógica de "terra barata" na criação de UCs, e o `STATUS_YR` do WDPA para TIs tende a ser o ano de
+  homologação, não o da ocupação ou do primeiro reconhecimento.
+- RPPN (43 das 191 APs que tocam as chapadas) é legalmente de uso sustentável, mas gerida na prática como
+  proteção integral; fica em "outra de uso sustentável", com resultado também reportado em separado.
+
+**Resultado preliminar (2026-12-16; chegada local da soja = 5% do anel de 30 km por 3 anos)** — *direção
+consistente com H2b, evidência fraca*:
+- Proteção integral criada antes da chegada (incl. anteriores à soja no Cerrado; n = 11, ≥100 ha sobre chapada):
+  mediana de 92–96% sobre aplanamento. Criada depois (n = 6): mediana de 42%. Padrão igual nas APAs (84–98% × 49%).
+- Previsão 3: UCs anteriores à soja no Cerrado (Emas, Águas Emendadas, Caldas Novas, Canastra) têm o entorno
+  mais convertido (mediana de 31% de nativa no anel de 10 km × 64% nas criadas antes da chegada local).
+- **Fraquezas**: n pequeno; o grupo "depois" é dominado por unidades pequenas, municipais/distritais e
+  periurbanas (DF, Uberlândia, Paraúna), cuja lógica de criação é outra; 53 UCs sem data de chegada
+  (sem soja no entorno ou ano desconhecido) ficam fora do contraste; datas do WDPA não conferidas no CNUC.
 
 ---
 

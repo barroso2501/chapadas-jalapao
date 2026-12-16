@@ -22,6 +22,7 @@ scripts/
   teste_limite_rugosidade.py  8. teste de posição: divisa Chapadas/Patamares do IBGE × rugosidade
   inventario_chapadas_brasil.py 9. inventário nacional do compartimento Chapadas (IBGE v2026)
   analise_lulc_chapadas.py    10. estado e dinâmica por unidade de chapada (MapBiomas C11 via GEE)
+  analise_areas_protegidas.py 11. H2a e H2b: áreas protegidas, relevo e chegada da soja
 gee/
   01_lulc_por_chapada.js      (GEE) área por classe MapBiomas C11 × ano × unidade de chapada
   02_areas_protegidas_chapadas.js (GEE) chapada × modelado × AP (WDPA) × período; tabela por AP

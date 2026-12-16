@@ -56,6 +56,9 @@ var regiao = chapadas.geometry().bounds();
 var wdpa = ee.FeatureCollection('WCMC/WDPA/current/polygons')
   .filter(ee.Filter.eq('ISO3', 'BRA'))
   .filter(ee.Filter.neq('STATUS', 'Proposed'))
+  // designações internacionais (ex.: Sítio do Patrimônio Mundial) repetem áreas nacionais já presentes
+  // e entrariam como "sem categoria" (IUCN Not Applicable): excluídas
+  .filter(ee.Filter.neq('DESIG_TYPE', 'International'))
   .filterBounds(regiao);
 
 wdpa = wdpa.map(function (f) {
@@ -161,7 +164,12 @@ var colunasAP = ['WDPAID', 'NAME', 'DESIG', 'DESIG_ENG', 'IUCN_CAT', 'STATUS', '
 var colunasAPtodas = ee.List(colunasAP).cat(colunasSoja);
 
 // =========================== 4. EXECUÇÃO ===========================
-var apsChapada = wdpa.filterBounds(chapadas);
+// Filtro espacial leve: as 2.984 geometrias originais das chapadas são detalhadas demais para um
+// "toca/não toca" interativo (estoura a memória). Usa versões simplificadas (tolerância 1 km) só para
+// SELECIONAR as APs candidatas; a área exata sobre chapada vem do raster (ha_chapada_*), e APs com
+// ha_chapada_* = 0 são descartadas depois, em Python.
+var chapadasSimpl = chapadas.map(function (f) { return f.simplify(1000); });
+var apsChapada = wdpa.filterBounds(chapadasSimpl.geometry(1000));
 print('APs (WDPA) que tocam as chapadas:', apsChapada.size());
 print('Designações (DESIG_ENG):', apsChapada.aggregate_histogram('DESIG_ENG'));
 print('Categorias IUCN:', apsChapada.aggregate_histogram('IUCN_CAT'));
@@ -205,6 +213,8 @@ Map.addLayer(chapadas.style({color: 'ff00ff', fillColor: '00000000', width: 1}),
  *   histogramas impressos e ajuste a regra ehTI (ou suba as TIs da FUNAI como asset).
  * - APAs não reconhecidas: confira no histograma DESIG o texto exato ("Área de Proteção Ambiental"?) e
  *   ajuste ehAPA. APA não identificada cairia em "outra de uso sustentável" (IUCN V).
+ * - "User memory limit exceeded" nos diagnósticos: aumente a tolerância de simplify (ex.: 3000) ou
+ *   rode os diagnósticos sobre `wdpa` (seleção só por retângulo envolvente).
  * - Exportação B com a série de soja (41 bandas × 2 anéis por AP) é a parte mais lenta. Se falhar, reduza
  *   ANOS_SOJA a cada 2 anos ou exporte as APs em blocos.
  * - Muitas APs com IUCN "Not Reported": caem em cat_ap = 4. Confira no histograma; se forem numerosas,

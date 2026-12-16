@@ -1,0 +1,20 @@
+grupo,posicao,n,frac_aplan_mediana,frac_aplan_ponderada,anel10_nativa_2025_mediana,anel30_soja_2025_mediana
+APA,antes,4.0,0.84,0.83,51.11,15.91
+APA,indeterminada (±5 anos),8.0,0.98,0.93,47.41,16.09
+APA,indeterminada (chegada ≤1985),3.0,0.96,0.75,32.9,21.93
+APA,depois,9.0,0.49,0.48,32.96,16.86
+APA,sem soja no entorno,8.0,0.99,0.8,83.01,1.11
+RPPN,antes,4.0,1.0,0.89,54.72,8.87
+RPPN,indeterminada (±5 anos),3.0,1.0,0.86,24.63,22.39
+RPPN,indeterminada (chegada ≤1985),2.0,0.57,0.62,29.7,40.52
+RPPN,depois,2.0,0.69,0.63,38.23,29.94
+RPPN,sem soja no entorno,9.0,0.21,0.94,85.26,0.0
+outra uso sustentável,indeterminada (±5 anos),1.0,1.0,1.0,60.83,24.84
+outra uso sustentável,depois,1.0,0.0,0.0,56.35,16.45
+outra uso sustentável,sem soja no entorno,8.0,0.52,0.92,58.52,2.19
+proteção integral,antes (anterior à soja no Cerrado),4.0,0.96,0.93,30.86,18.3
+proteção integral,antes,7.0,0.92,0.74,64.46,11.59
+proteção integral,indeterminada (±5 anos),1.0,1.0,1.0,68.82,20.95
+proteção integral,indeterminada (chegada ≤1985),3.0,0.86,0.84,28.45,27.84
+proteção integral,depois,6.0,0.42,0.37,33.83,24.74
+proteção integral,sem soja no entorno,30.0,0.81,0.7,76.06,0.08
