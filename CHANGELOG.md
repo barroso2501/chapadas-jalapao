@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.0 — 2026-12-16
+- H2a: APA separada das demais categorias. H2b: marco passa a ser a chegada da soja em cada chapadão (por unidade
+  e no entorno de cada UC), com crítica registrada (censura à esquerda, proxy, acurácia, endogeneidade).
+- `gee/02_areas_protegidas_chapadas.js`: categoria APA própria; ano exato da AP no lugar de períodos fixos;
+  série anual de soja num anel de 30 km por AP.
+
 ## v0.8.0 — 2026-12-16
 - `docs/hipoteses_chapadas_brasil.md`: hipóteses H1, H2a, H2b e H3 registradas antes dos resultados.
 - `gee/01_lulc_por_chapada.js`: MapBiomas Coleção 11 (1985–2025) por unidade de chapada; teste em unidade pequena e diagnóstico de imagens por ano.

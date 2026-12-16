@@ -4,17 +4,20 @@
  * Base para as hipóteses H2a e H2b (docs/hipoteses_chapadas_brasil.md).
  *
  * Exportação A — tabela longa por pixel agregado:
- *     ano | uid | unidade | modelado | cat_ap | periodo_ap | classe | area_ha
- *   modelado  : 1 = aplanamento (letra_simb P..), 2 = dissecação (D..), 3 = outro/sem
- *   cat_ap    : 0 = fora de AP, 1 = proteção integral, 2 = uso sustentável, 3 = terra indígena,
- *               4 = AP sem categoria IUCN reconhecida
- *   periodo_ap: 0 = fora de AP, 1 = até 1975, 2 = 1976–1999, 3 = 2000 em diante, 4 = ano desconhecido
- *   (onde APs se sobrepõem, vale a de maior proteção — integral > TI > uso sustentável > outra —
+ *     ano | uid | unidade | modelado | cat_ap | ano_ap | classe | area_ha
+ *   modelado : 1 = aplanamento (letra_simb P..), 2 = dissecação (D..), 3 = outro/sem
+ *   cat_ap   : 0 = fora de AP, 1 = proteção integral, 2 = APA, 3 = outra de uso sustentável
+ *              (FLONA, RESEX, RDS, ARIE, RPPN...), 4 = terra indígena, 5 = AP sem categoria reconhecida
+ *   ano_ap   : ano do status da AP (0 = fora de AP, 1 = desconhecido). O ano EXATO é exportado porque a
+ *              comparação de H2b é com a chegada da soja em cada chapada (calculada depois, em Python),
+ *              não com um corte fixo.
+ *   (onde APs se sobrepõem, vale a de maior proteção — integral > TI > uso sustentável > APA > outra —
  *    e, entre elas, a mais antiga)
  *
  * Exportação B — uma linha por área protegida que toca as chapadas:
  *   atributos do WDPA + área sobre chapada por modelado + vegetação nativa dentro e num anel de
- *   0–10 km ao redor, no primeiro e no último ano. É a base dos estudos de caso de H2b.
+ *   0–10 km ao redor (1º e último ano) + área de SOJA por ano num anel de 0–30 km, que permite
+ *   datar a chegada da soja no entorno de cada AP (alternativa local à data por unidade).
  *
  * Fonte das APs: WDPA (WCMC/WDPA/current/polygons) — uso permitido para pesquisa não comercial.
  * ATENÇÃO: STATUS_YR é o ano do status atual, que pode não ser o da criação original.
@@ -28,6 +31,9 @@ var ANOS = [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];   // a cada 5
 // classes de vegetação nativa — CONFERIR com a legenda da Coleção 11 antes da exportação final
 var NATIVAS = [3, 4, 5, 6, 49, 11, 12, 32, 29, 50, 13];
 var ANEL_M = 10000;               // largura do anel ao redor de cada AP (pressão do entorno)
+var ANEL_SOJA_M = 30000;          // anel para datar a chegada da soja no entorno de cada AP
+var CLASSE_SOJA = 39;
+var ANOS_SOJA = ee.List.sequence(1985, 2025);   // série anual de soja no anel (Exportação B)
 var TESTE = true;                 // true = diagnóstico + 2 anos numa unidade pequena, no Console
 var UNIDADE_TESTE = 'Chapadas do Distrito Federal';
 var PASTA_DRIVE = 'chapadas_gee';
@@ -55,11 +61,14 @@ var wdpa = ee.FeatureCollection('WCMC/WDPA/current/polygons')
 wdpa = wdpa.map(function (f) {
   var iucn = ee.String(ee.Algorithms.If(f.get('IUCN_CAT'), f.get('IUCN_CAT'), ''));
   var desig = ee.String(ee.Algorithms.If(f.get('DESIG_ENG'), f.get('DESIG_ENG'), ''));
-  var ehTI = desig.index('Indigenous').gte(0);
+  var desigPt = ee.String(ee.Algorithms.If(f.get('DESIG'), f.get('DESIG'), ''));
+  var ehTI = desig.index('Indigenous').gte(0).or(desigPt.index('Indígena').gte(0));
+  var ehAPA = desigPt.index('Proteção Ambiental').gte(0).or(desig.index('Environmental Protection').gte(0));
   var ehInt = ee.List(['Ia', 'Ib', 'II', 'III']).contains(iucn);
   var ehSust = ee.List(['IV', 'V', 'VI']).contains(iucn);
-  // prioridade: integral 4 > TI 3 > uso sustentável 2 > outra 1
-  var prio = ee.Number(ee.Algorithms.If(ehInt, 4, ee.Algorithms.If(ehTI, 3, ee.Algorithms.If(ehSust, 2, 1))));
+  // prioridade: integral 5 > TI 4 > outra uso sust. 3 > APA 2 > outra 1  (APA testada antes de ehSust)
+  var prio = ee.Number(ee.Algorithms.If(ehInt, 5, ee.Algorithms.If(ehTI, 4,
+             ee.Algorithms.If(ehAPA, 2, ee.Algorithms.If(ehSust, 3, 1)))));
   var yr = ee.Number(ee.Algorithms.If(f.get('STATUS_YR'), f.get('STATUS_YR'), 0));
   var ano = ee.Number(ee.Algorithms.If(yr.gt(1800), yr, 9999));        // 9999 = desconhecido
   // chave: maior prioridade vence; empate → ano mais antigo vence
@@ -68,12 +77,12 @@ wdpa = wdpa.map(function (f) {
 var chave = wdpa.reduceToImage(['chave'], ee.Reducer.max()).unmask(0);
 var prioImg = chave.divide(10000).floor();
 var anoImg = ee.Image(9999).subtract(chave.mod(10000));
-var catImg = prioImg.remap([0, 4, 3, 2, 1], [0, 1, 3, 2, 4]).rename('cat');
-var perImg = ee.Image(0)
-  .where(prioImg.gt(0).and(anoImg.lte(1975)), 1)
-  .where(prioImg.gt(0).and(anoImg.gt(1975)).and(anoImg.lte(1999)), 2)
-  .where(prioImg.gt(0).and(anoImg.gt(1999)).and(anoImg.lt(9999)), 3)
-  .where(prioImg.gt(0).and(anoImg.eq(9999)), 4).rename('per');
+// prio → cat_ap: 5→1 integral, 2→2 APA, 3→3 outra uso sust., 4→4 TI, 1→5 sem categoria
+var catImg = prioImg.remap([0, 5, 2, 3, 4, 1], [0, 1, 2, 3, 4, 5]).rename('cat');
+// ano codificado: 0 = fora de AP, 1 = desconhecido, ano − 1899 (1900 → 1 evitado: anos < 1901 viram 2)
+var anoCod = ee.Image(0)
+  .where(prioImg.gt(0).and(anoImg.lt(9999)), anoImg.subtract(1899).max(2))
+  .where(prioImg.gt(0).and(anoImg.eq(9999)), 1).rename('anocod');
 
 // =========================== 3. MAPBIOMAS ===========================
 var mbc = ee.ImageCollection(ASSET_MAPBIOMAS)
@@ -82,11 +91,11 @@ var proj = mbc.first().select('classification').projection();
 var areaHa = ee.Image.pixelArea().divide(1e4).rename('area_ha');
 function classif(ano) { return mbc.filter(ee.Filter.eq('year', ano)).first().select('classification'); }
 
-// Exportação A: código = uid*100000 + mod*10000 + cat*1000 + per*100 + classe
+// Exportação A: código = uid*1e7 + mod*1e6 + cat*1e5 + anocod*100 + classe   (máx. ~4,1e8 < 2^31)
 function porAno(ano) {
   ano = ee.Number(ano);
-  var codigo = uidImg.multiply(100000).add(modImg.multiply(10000)).add(catImg.multiply(1000))
-    .add(perImg.multiply(100)).add(classif(ano)).rename('codigo').toInt();
+  var codigo = uidImg.multiply(1e7).add(modImg.multiply(1e6)).add(catImg.multiply(1e5))
+    .add(anoCod.multiply(100)).add(classif(ano)).rename('codigo').toInt();
   var r = areaHa.addBands(codigo).updateMask(uidImg.mask()).reduceRegion({
     reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'codigo'}),
     geometry: regiao, crs: proj, scale: 30, maxPixels: 1e13, tileScale: TILE_SCALE
@@ -94,11 +103,13 @@ function porAno(ano) {
   return ee.FeatureCollection(ee.List(r.get('groups')).map(function (g) {
     g = ee.Dictionary(g);
     var c = ee.Number(g.get('codigo'));
-    var uid = c.divide(100000).floor();
+    var uid = c.divide(1e7).floor();
+    var anocod = c.mod(1e5).divide(100).floor();
+    var anoAp = ee.Number(ee.Algorithms.If(anocod.lte(1), anocod, anocod.add(1899)));  // 0, 1 ou o ano
     return ee.Feature(null, {
       ano: ano, uid: uid, unidade: nomes.get(uid),
-      modelado: c.mod(100000).divide(10000).floor(), cat_ap: c.mod(10000).divide(1000).floor(),
-      periodo_ap: c.mod(1000).divide(100).floor(), classe: c.mod(100), area_ha: g.get('sum')
+      modelado: c.mod(1e7).divide(1e6).floor(), cat_ap: c.mod(1e6).divide(1e5).floor(),
+      ano_ap: anoAp, classe: c.mod(100), area_ha: g.get('sum')
     });
   }));
 }
@@ -121,6 +132,12 @@ var bandasAnel = ee.Image.cat([
   areaHa.multiply(nat0).rename('anel_ha_nativa_' + ano0),
   areaHa.multiply(natN).rename('anel_ha_nativa_' + anoN)
 ]);
+// soja por ano: uma banda por ano (soja_1985 ... soja_2025), em ha
+var bandasSoja = ee.ImageCollection(ANOS_SOJA.map(function (a) {
+  return areaHa.multiply(classif(a).eq(CLASSE_SOJA)).rename(ee.String('soja_').cat(ee.Number(a).format('%d')));
+})).toBands().regexpRename('^[0-9]+_', '');
+var colunasSoja = ANOS_SOJA.map(function (a) { return ee.String('anel30_soja_').cat(ee.Number(a).format('%d')); });
+
 function porAP(apFc) {
   var dentro = bandasAP.reduceRegions({collection: apFc, reducer: ee.Reducer.sum(), crs: proj, scale: 30, tileScale: TILE_SCALE});
   return dentro.map(function (f) {
@@ -128,21 +145,29 @@ function porAP(apFc) {
     var anel = g.buffer(ANEL_M, 100).difference(g, 100);
     var s = bandasAnel.reduceRegion({reducer: ee.Reducer.sum(), geometry: anel, crs: proj, scale: 30,
                                      maxPixels: 1e12, tileScale: TILE_SCALE});
-    return f.set(s).setGeometry(null);
+    var anel30 = g.buffer(ANEL_SOJA_M, 100).difference(g, 100);
+    var sj = bandasSoja.reduceRegion({reducer: ee.Reducer.sum(), geometry: anel30, crs: proj, scale: 30,
+                                      maxPixels: 1e12, tileScale: TILE_SCALE});
+    var anel30area = areaHa.reduceRegion({reducer: ee.Reducer.sum(), geometry: anel30, crs: proj, scale: 30,
+                                          maxPixels: 1e12, tileScale: TILE_SCALE}).get('area_ha');
+    sj = sj.rename(sj.keys(), sj.keys().map(function (k) { return ee.String('anel30_').cat(k); }));
+    return f.set(s).set(sj).set('anel30_ha_total', anel30area).setGeometry(null);
   });
 }
 var colunasAP = ['WDPAID', 'NAME', 'DESIG', 'DESIG_ENG', 'IUCN_CAT', 'STATUS', 'STATUS_YR', 'GOV_TYPE',
   'GIS_AREA', 'prio', 'ano_ap', 'ha_chapada_aplanamento', 'ha_chapada_disseccao', 'ha_chapada_outro',
   'ha_total', 'ha_nativa_' + ano0, 'ha_nativa_' + anoN, 'anel_ha_total', 'anel_ha_nativa_' + ano0,
-  'anel_ha_nativa_' + anoN];
+  'anel_ha_nativa_' + anoN, 'anel30_ha_total'];
+var colunasAPtodas = ee.List(colunasAP).cat(colunasSoja);
 
 // =========================== 4. EXECUÇÃO ===========================
 var apsChapada = wdpa.filterBounds(chapadas);
 print('APs (WDPA) que tocam as chapadas:', apsChapada.size());
 print('Designações (DESIG_ENG):', apsChapada.aggregate_histogram('DESIG_ENG'));
 print('Categorias IUCN:', apsChapada.aggregate_histogram('IUCN_CAT'));
-print('APs com status até 1975:', apsChapada.filter(ee.Filter.and(ee.Filter.gt('STATUS_YR', 0), ee.Filter.lte('STATUS_YR', 1975)))
-  .reduceColumns(ee.Reducer.toList(3), ['NAME', 'DESIG', 'STATUS_YR']));
+print('Designações em português (DESIG):', apsChapada.aggregate_histogram('DESIG'));
+print('APs que tocam as chapadas (nome, designação, ano):',
+  apsChapada.sort('STATUS_YR').reduceColumns(ee.Reducer.toList(3), ['NAME', 'DESIG', 'STATUS_YR']));
 
 if (TESTE) {
   var sel = chapadas.filter(ee.Filter.eq('unidade', UNIDADE_TESTE));
@@ -152,31 +177,36 @@ if (TESTE) {
   print('TESTE A — linhas:', t.size());
   print('TESTE A — área por ano × categoria de AP (ha):',
         t.reduceColumns(ee.Reducer.sum().group(1, 'cat_ap').group(2, 'ano'), ['area_ha', 'cat_ap', 'ano']));
-  var apTeste = wdpa.filterBounds(sel).limit(3);
-  print('TESTE B — até 3 APs da unidade de teste:', porAP(apTeste).select(colunasAP));
+  print('TESTE A — anos de AP encontrados:', t.aggregate_array('ano_ap').distinct().sort());
+  var apTeste = wdpa.filterBounds(sel).limit(2);
+  print('TESTE B — até 2 APs da unidade de teste:', porAP(apTeste).select(colunasAPtodas));
 } else {
   Export.table.toDrive({
     collection: ee.FeatureCollection(ee.List(ANOS).map(porAno)).flatten(),
     description: 'lulc_chapada_modelado_ap', folder: PASTA_DRIVE, fileNamePrefix: 'lulc_chapada_modelado_ap',
     fileFormat: 'CSV',
-    selectors: ['ano', 'uid', 'unidade', 'modelado', 'cat_ap', 'periodo_ap', 'classe', 'area_ha']
+    selectors: ['ano', 'uid', 'unidade', 'modelado', 'cat_ap', 'ano_ap', 'classe', 'area_ha']
   });
   Export.table.toDrive({
     collection: porAP(apsChapada), description: 'areas_protegidas_chapadas', folder: PASTA_DRIVE,
-    fileNamePrefix: 'areas_protegidas_chapadas', fileFormat: 'CSV', selectors: colunasAP
+    fileNamePrefix: 'areas_protegidas_chapadas', fileFormat: 'CSV', selectors: colunasAPtodas.getInfo()
   });
   print('Duas exportações criadas: aba Tasks → RUN em cada uma.');
 }
 
 Map.centerObject(chapadas, 5);
-Map.addLayer(catImg.updateMask(catImg.gt(0)), {min: 1, max: 4, palette: ['1a9850', 'fee08b', 'd73027', '999999']}, 'Categoria de AP');
-Map.addLayer(perImg.updateMask(perImg.gt(0)), {min: 1, max: 4, palette: ['440154', '31688e', '35b779', 'cccccc']}, 'Período de criação', false);
+Map.addLayer(catImg.updateMask(catImg.gt(0)), {min: 1, max: 5, palette: ['1a9850', 'fdae61', 'fee08b', 'd73027', '999999']}, 'Categoria de AP');
+Map.addLayer(anoImg.updateMask(prioImg.gt(0).and(anoImg.lt(9999))), {min: 1960, max: 2020, palette: ['440154', '31688e', '35b779', 'fde725']}, 'Ano da AP', false);
 Map.addLayer(chapadas.style({color: 'ff00ff', fillColor: '00000000', width: 1}), {}, 'Chapadas IBGE');
 
 /*
  * O QUE PODE QUEBRAR E COMO PERCEBER
- * - "Designações" sem nenhuma com "Indigenous": o WDPA não traz as TIs com esse rótulo. Veja o histograma
- *   impresso e ajuste a regra ehTI (ou suba as TIs da FUNAI como asset).
+ * - "Designações" sem nenhuma com "Indigenous"/"Indígena": o WDPA não traz as TIs com esse rótulo. Veja os
+ *   histogramas impressos e ajuste a regra ehTI (ou suba as TIs da FUNAI como asset).
+ * - APAs não reconhecidas: confira no histograma DESIG o texto exato ("Área de Proteção Ambiental"?) e
+ *   ajuste ehAPA. APA não identificada cairia em "outra de uso sustentável" (IUCN V).
+ * - Exportação B com a série de soja (41 bandas × 2 anéis por AP) é a parte mais lenta. Se falhar, reduza
+ *   ANOS_SOJA a cada 2 anos ou exporte as APs em blocos.
  * - Muitas APs com IUCN "Not Reported": caem em cat_ap = 4. Confira no histograma; se forem numerosas,
  *   a classificação deve passar a usar DESIG (texto em português) em vez de IUCN_CAT.
  * - NATIVAS: a legenda da Coleção 11 pode ter classes novas. Confira antes da exportação final.

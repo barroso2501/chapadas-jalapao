@@ -35,6 +35,9 @@ do Centro-Oeste com soja).
 **Previsão**: a fração de vegetação nativa retida é maior dentro de UCs de proteção integral e TIs do que fora;
 APAs retêm pouco mais que o entorno.
 
+**Ajuste de 2026-12-16 (Mario)**: APA é analisada **separadamente** de todas as outras categorias, inclusive das
+demais de uso sustentável. Categorias: proteção integral | APA | outra de uso sustentável | TI | fora de AP.
+
 **Distinção obrigatória**: "onde está a maior parte do remanescente" (absoluto) ≠ "quanto se retém dentro × fora"
 (relativo). Expectativa adicional, não do Mario: em valor absoluto, a maior parte do remanescente pode estar
 **fora** das áreas protegidas, que cobrem fração pequena das chapadas.
@@ -52,13 +55,36 @@ chapadão eram as terras menos valorizadas (restrição à pecuária). Áreas pr
 ocuparam essas áreas por serem as mais baratas. Com a soja, o valor se inverteu: os topos planos passaram a ser
 os mais valorizados.
 
-**Previsões**
-1. UCs criadas até ~1975 nas chapadas ficam majoritariamente sobre **aplanamento** (topos).
-2. UCs criadas depois ficam relativamente mais sobre **dissecação/escarpas**, ou em chapadões ainda periféricos
-   à fronteira agrícola na data de criação.
-3. As UCs antigas sobre topos estão hoje sob maior pressão no entorno (maior fração convertida ao redor).
+**Reformulação de 2026-12-16 (Mario)** — o marco não é uma data fixa (1975), e sim a **chegada da soja em cada
+chapadão**. No MA e no PI a soja chega nos anos 2000; UCs criadas ali nos anos 1990 ainda foram criadas no cenário
+de "terra barata". "Barata" significa **menor conflito pelo uso da terra**, não necessariamente preço.
 
-**Teste**: período de criação × fração de aplanamento sob a UC; cobertura em faixas ao redor das UCs.
+**Previsões**
+1. UCs criadas **antes** da chegada da soja no seu chapadão ficam majoritariamente sobre **aplanamento** (topos).
+2. UCs criadas **depois** da chegada ficam relativamente mais sobre **dissecação/escarpas** (o que sobrou).
+3. UCs pré-soja sobre topos estão hoje sob maior pressão no entorno (maior fração convertida ao redor).
+
+**Como datar a chegada da soja** (a decidir na análise; ambas exportadas):
+- *por unidade de chapada*: primeiro ano em que a soja (classe 39) atinge um limiar da área da unidade —
+  testar 1% e 5% (sensibilidade);
+- *no entorno de cada UC*: mesmo critério num anel de 30 km — mais local, útil em unidades grandes e
+  heterogêneas (ex.: Chapadão Ocidental Baiano, 65 mil km², com frentes de chegada em décadas diferentes).
+
+**Teste**: posição da criação em relação à chegada (antes / depois / indeterminada) × fração de aplanamento sob a
+UC; cobertura no anel de 10 km.
+
+**Crítica ao marco escolhido (teste aplicado antes de fixar)**
+- *Censura à esquerda*: o MapBiomas começa em 1985. Onde a soja chegou nos anos 1970 (Emas, Rio Verde, São
+  Gabriel do Oeste), a data aparece como "≤ 1985". Para resolver, usar a **Produção Agrícola Municipal (IBGE)**,
+  com área de soja por município desde os anos 1970 [a verificar: série e cobertura].
+- *Soja como proxy de conflito*: em chapadas sem soja (ex.: Jequitinhonha → silvicultura; outras → pastagem
+  mecanizada ou cana), o marco precisa ser "chegada da agricultura/plantio mecanizado", não da soja. Registrar
+  para cada unidade qual classe definiu o marco.
+- *Acurácia da classe soja nos primeiros anos*: menor; um limiar baixo (1%) pode reagir a ruído. Exigir
+  persistência (ex.: 3 anos seguidos acima do limiar).
+- *Endogeneidade*: a criação da UC pode ter sido **resposta** à chegada iminente da soja (corrida para proteger
+  o que restava). Nesse caso "pouco depois da chegada" não é "terra cara", e sim "conflito começando". Separar
+  uma faixa de ±5 anos em torno da chegada como "indeterminada".
 
 **Contrariaria**: nenhuma diferença de modelado entre períodos de criação; ou UCs antigas majoritariamente em
 terreno dissecado.
