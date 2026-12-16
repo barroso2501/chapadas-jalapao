@@ -1,0 +1,21 @@
+letra_simb,categoria,natureza,km2,frac
+Pgi,Pediplano degradado inumado,aplanamento,207254.0,0.534
+Dt,Homogênea tabular,dissecação,58147.0,0.15
+Pri,Pediplano retocado inumado,aplanamento,40310.0,0.104
+Pge,Pediplano degradado etchplanado,aplanamento,29267.0,0.075
+Dc,Homogênea convexa,dissecação,17649.0,0.046
+Da,Homogênea aguçada,dissecação,7709.0,0.02
+Pgu,Pediplano degradado desnudado,aplanamento,7438.0,0.019
+DEc,Estrutural convexa,dissecação,6994.0,0.018
+Dr,Em ravinas,dissecação,6316.0,0.016
+DEt,Estrutural tabular,dissecação,2864.0,0.007
+Pru,Pediplano retocado desnudado,aplanamento,2128.0,0.005
+Ai,Plano de inundação,acumulação,890.0,0.002
+DEa,Estrututral aguçada,dissecação,327.0,0.001
+Aii,Plano inundável indiferenciado,acumulação,213.0,0.001
+Dei,Encosta íngreme de erosão,dissecação,165.0,0.0
+Ade,Duna,acumulação,83.0,0.0
+Kc,Carste coberto,dissolução,63.0,0.0
+Pp,Pedimento,aplanamento,27.0,0.0
+De,Estrutural DEa DEc DEt (atual),dissecação,10.0,0.0
+Atf,Terraço fluvial,acumulação,2.0,0.0

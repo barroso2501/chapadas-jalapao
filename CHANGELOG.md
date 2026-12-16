@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0 — 2026-12-16
+- Início da fase nacional ("chapadas brasileiras"): `scripts/inventario_chapadas_brasil.py` com área por unidade, domínio e modelado, mapa de ocorrência e checagem de unidades cujo nome sugere outro compartimento.
+
+## v0.6.0 — 2026-12-16
+- Novo `scripts/teste_limite_rugosidade.py`: distância da divisa Chapadas/Patamares (IBGE) a isolinhas de rugosidade, com modelo nulo de deslocamento (300 réplicas, semente fixa), e perfil transversal de rugosidade.
+- Resultado negativo para isolinha de limiar fixo; README corrigido (a versão 0.5 dizia que a divisa "acompanha" a transição, o que o teste de posição não sustenta).
+
 ## v0.5.0 — 2026-12-16
 - Novo `scripts/compartimentos_ibge.py`: cruza topos e rugosidade com compartimento, unidade e modelado dos polígonos IBGE 1:250.000 (v2026), a partir de recorte `geom_area_jalapao.gpkg`.
 - Saídas: `ibge_compartimentos_q1..q4*.csv`, `ibge_compartimentos_mapa.png`.

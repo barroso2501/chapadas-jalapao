@@ -19,6 +19,8 @@ scripts/
   ridgeline_rotacao.py        5. azimute variável: dados da página interativa + PDF com 12 vistas
   comparacao_ibge.py          6. bordas do MDE × formas lineares/pontuais do IBGE 1:250.000 (v2026)
   compartimentos_ibge.py      7. topos e rugosidade × compartimentos/unidades/modelados do IBGE
+  teste_limite_rugosidade.py  8. teste de posição: divisa Chapadas/Patamares do IBGE × rugosidade
+  inventario_chapadas_brasil.py 9. inventário nacional do compartimento Chapadas (IBGE v2026)
 web/
   index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/
@@ -28,6 +30,7 @@ dados/
   mapbiomas/   recortes mb_jalapao_{ano}.tif (gerados pelo notebook; NÃO versionados)
   ibge/        geom_linha_simbolizada/, geom_ponto_simbolizado/ (Brasil; NÃO versionados) e
                geom_area_jalapao.gpkg (recorte de geom_area.shp, bbox -48,-12,-45,-9; NÃO versionado)
+               geom_area_chapadas_brasil.gpkg (where compartime='Chapadas'; NÃO versionado)
 saida/         resultados (CSV, PNG, GeoTIFF de classes, proveniência)
 docs/          notas metodológicas e questões em aberto
 ```
@@ -45,6 +48,7 @@ python scripts/ridgeline_chapadas.py     # gera PNG e PDF vetorial (PDF não ver
 python scripts/ridgeline_rotacao.py      # web/dados_ridgeline.json + saida/ridgeline_rotacao_jalapao.pdf (~1 min)
 python scripts/comparacao_ibge.py         # requer dados/ibge/ (shapefiles do BDiA)
 python scripts/compartimentos_ibge.py     # requer dados/ibge/geom_area_jalapao.gpkg
+python scripts/teste_limite_rugosidade.py # idem; modelo nulo com semente fixa
 cd web && python -m http.server 8000     # abrir http://localhost:8000 (fetch não funciona com file://)
 ```
 
@@ -85,8 +89,12 @@ Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–4
 - **Compartimentos IBGE**: 84% da área de "Chapadas" do IBGE no recorte é topo no MDE; os topos do MDE caem
   60% em Chapadas e 38% em Patamares. O topo 1484 é 100% **Patamares** (unidade Patamares das Mangabeiras).
 - **Rugosidade × compartimento**: dentro do topo 974, a parte classificada como Chapadas é lisa (mediana 1,2 m,
-  ~770 m) e a parte classificada como Patamares é rugosa (7,4 m, ~620 m). Onde não há escarpa, o limite
-  chapada/patamar do IBGE acompanha a transição liso/rugoso.
+  ~770 m) e a parte classificada como Patamares é rugosa (7,4 m, ~620 m).
+- **Teste de posição (negativo para isolinha)**: nos 574 km de divisa Chapadas/Patamares sem escarpa, nenhuma
+  isolinha de rugosidade (2–7 m) fica mais perto da divisa do que o acaso (p ≥ 0,2; 300 deslocamentos).
+  O perfil transversal mostra por quê: sem escarpa, a transição rugoso→liso é uma **faixa de ~6 km** do lado
+  Chapadas (7,5 → 2,5 m), e o IBGE traçou a divisa na **borda rugosa** dessa faixa. Com escarpa, a transição é
+  abrupta (< 3 km) e centrada na divisa.
 - O modelado do IBGE explica pouco: "Pgi" (pediplano degradado inumado) é liso no nível alto (1,0 m) e
   rugoso no baixo (6,6 m). A rugosidade acompanha o nível/compartimento, não a classe de modelado.
 

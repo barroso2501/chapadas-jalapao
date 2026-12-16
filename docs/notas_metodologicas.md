@@ -54,7 +54,8 @@ Registro das escolhas feitas até 2026-12-14. Cada item traz o status e o que um
 - O 1484 é Patamares no IBGE; seu rebordo oeste é "borda de patamar estrutural". A leitura "chapada formando
   patamar" não é a do IBGE, que separa os dois como compartimentos distintos.
 - Dentro do topo 974, o limite Chapadas/Patamares do IBGE coincide com a transição liso/rugoso
-  (1,2 m × 7,4 m). **Candidato a critério para borda gradual**: limite de rugosidade.
+  (1,2 m × 7,4 m) em mediana. **Candidato a critério para borda gradual**: limite de rugosidade —
+  ver seção 8, que rejeita a forma simples (isolinha de limiar fixo).
 - Observação sobre o dado: polígonos da unidade "Patamares das Mangabeiras" aparecem com compartimento
   "Chapadas" (as mesas altas ~780 m). O compartimento parece seguir nível/forma e a unidade, a região —
   hipótese, não verificada na documentação.
@@ -63,9 +64,27 @@ Registro das escolhas feitas até 2026-12-14. Cada item traz o status e o que um
   não posição do limite; falta medir a distância entre o limite IBGE e uma isolinha de rugosidade;
   (c) o corte de rugosidade (ex.: 3 m) ainda é arbitrário.
 
+## 8. Teste de posição: divisa IBGE × rugosidade (2026-12-16)
+- Divisa Chapadas/Patamares no recorte: ~1.840 km, 31% sem escarpa a até 1 km (574 km).
+- Isolinhas rug = 2…7 m: nenhuma mais próxima da divisa que o nulo (p 0,21 a 1,0). Limiares baixos ficam
+  longe (mediana 3–6 km); limiares altos ficam perto, mas também ficam perto de qualquer linha deslocada,
+  porque cortam o interior rugoso dos patamares.
+- Perfil transversal: com escarpa, pico na divisa e queda para < 1 m em ~3 km; sem escarpa, patamar ~7,5–8 m,
+  pequeno pico na divisa (~10,6 m) e rampa de ~6 km até ~2,5 m. O lado Chapadas junto a bordas graduais nunca
+  fica tão liso quanto junto a escarpas (2,3 × 0,8 m a 8–10 km).
+- **Decisão**: rejeitar "isolinha de rugosidade de limiar fixo" como critério de borda gradual.
+- **Crítica**: (a) o nulo por deslocamento preserva a forma da divisa mas a leva para terrenos diferentes —
+  é conservador onde a paisagem é heterogênea; (b) a rugosidade tem janela de 1,5 km e σ de 1 km, o que já
+  espalha a transição — parte dos ~6 km pode ser suavização do próprio índice; testar com janela menor antes de
+  concluir que a transição é larga no terreno; (c) o IBGE pode ter traçado a divisa por outro critério
+  (ressalto, litologia, nível altimétrico) — a rugosidade não precisa ser o critério dele;
+  (d) o pico na divisa sem escarpa sugere uma feição linear (ressalto ou cabeceiras) — não verificado.
+- **Alternativas a testar**: (i) borda rugosa da faixa de transição (onde a rugosidade sobe ao nível típico do
+  patamar), (ii) ressaltos do IBGE como marcadores, (iii) rugosidade em janela menor (500–750 m).
+
 ## Próximos testes sugeridos
 1. Orientação das cristas no setor rugoso × direção de mergulho da superfície (drenagem consequente × formas eólicas).
 2. Cruzamento com geologia (CPRM) e pedologia (IBGE 1:250.000): litologia × dissecação.
-3. Posição: distância entre o limite Chapadas/Patamares do IBGE e a isolinha de rugosidade, nos trechos sem escarpa.
+3. Repetir o teste de posição com rugosidade em janela menor e com a "borda rugosa" da faixa de transição.
 5. Ressaltos do IBGE × transição rugoso/liso: o ressalto pode ser o marcador da borda gradual.
 4. Classe "borda dissecada" e definição do mínimo de borda escarpada.

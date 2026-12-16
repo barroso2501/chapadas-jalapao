@@ -1,0 +1,81 @@
+trecho,dist_centro_m,n,rug_mediana,rug_p25,rug_p75
+sem escarpa (borda gradual),-9750,11200,7.87,6.45,9.62
+sem escarpa (borda gradual),-9250,11693,8.02,6.5,9.94
+sem escarpa (borda gradual),-8750,12074,8.05,6.63,9.87
+sem escarpa (borda gradual),-8250,13029,8.34,6.81,10.25
+sem escarpa (borda gradual),-7750,13541,8.31,6.88,10.47
+sem escarpa (borda gradual),-7250,13870,8.19,6.62,10.19
+sem escarpa (borda gradual),-6750,14259,8.23,6.6,10.2
+sem escarpa (borda gradual),-6250,14481,8.24,6.49,10.29
+sem escarpa (borda gradual),-5750,14647,8.19,6.53,10.11
+sem escarpa (borda gradual),-5250,15345,7.92,6.32,10.02
+sem escarpa (borda gradual),-4750,15397,7.61,6.03,9.69
+sem escarpa (borda gradual),-4250,16326,7.52,6.0,9.34
+sem escarpa (borda gradual),-3750,17145,7.36,5.72,9.33
+sem escarpa (borda gradual),-3250,17686,7.38,5.6,9.62
+sem escarpa (borda gradual),-2750,18679,7.51,5.6,9.79
+sem escarpa (borda gradual),-2250,19672,7.48,5.78,9.51
+sem escarpa (borda gradual),-1750,20116,7.78,5.94,10.02
+sem escarpa (borda gradual),-1250,22575,7.91,5.93,10.69
+sem escarpa (borda gradual),-750,24778,8.53,6.37,15.29
+sem escarpa (borda gradual),-250,29918,10.61,6.87,27.42
+sem escarpa (borda gradual),250,32535,8.49,6.03,20.54
+sem escarpa (borda gradual),750,20448,6.55,4.83,8.67
+sem escarpa (borda gradual),1250,18195,6.24,4.4,7.96
+sem escarpa (borda gradual),1750,16815,5.93,3.75,7.76
+sem escarpa (borda gradual),2250,17006,5.9,3.54,7.79
+sem escarpa (borda gradual),2750,16196,5.81,3.56,7.86
+sem escarpa (borda gradual),3250,14964,5.65,3.35,7.58
+sem escarpa (borda gradual),3750,14525,5.31,2.84,7.15
+sem escarpa (borda gradual),4250,13435,4.82,2.4,6.82
+sem escarpa (borda gradual),4750,12343,4.28,2.08,6.57
+sem escarpa (borda gradual),5250,12172,3.96,1.83,6.45
+sem escarpa (borda gradual),5750,11283,3.17,1.65,6.16
+sem escarpa (borda gradual),6250,10818,2.68,1.39,5.77
+sem escarpa (borda gradual),6750,10573,2.65,1.17,5.52
+sem escarpa (borda gradual),7250,10493,2.61,1.08,5.55
+sem escarpa (borda gradual),7750,10384,2.42,0.97,5.79
+sem escarpa (borda gradual),8250,10245,2.26,0.95,5.86
+sem escarpa (borda gradual),8750,9176,2.26,0.89,5.55
+sem escarpa (borda gradual),9250,8446,2.33,0.9,5.73
+sem escarpa (borda gradual),9750,7764,2.38,0.93,5.71
+com escarpa,-9750,16481,9.23,7.34,11.79
+com escarpa,-9250,16993,9.22,7.39,11.72
+com escarpa,-8750,17015,9.13,7.44,11.72
+com escarpa,-8250,17250,9.15,7.41,11.75
+com escarpa,-7750,17127,8.97,7.36,11.65
+com escarpa,-7250,17613,8.92,7.29,11.66
+com escarpa,-6750,18164,9.04,7.28,11.34
+com escarpa,-6250,18694,8.73,6.88,10.94
+com escarpa,-5750,19568,8.58,6.84,10.51
+com escarpa,-5250,21137,8.63,6.91,10.53
+com escarpa,-4750,21802,8.63,6.76,10.53
+com escarpa,-4250,23574,8.45,6.53,10.56
+com escarpa,-3750,24557,8.24,6.36,10.37
+com escarpa,-3250,26080,8.09,6.34,10.47
+com escarpa,-2750,28227,8.35,6.51,10.61
+com escarpa,-2250,30836,8.97,6.93,11.52
+com escarpa,-1750,32333,9.98,7.55,13.31
+com escarpa,-1250,36710,11.79,8.46,16.38
+com escarpa,-750,42534,18.77,12.93,28.56
+com escarpa,-250,59871,28.85,20.9,43.58
+com escarpa,250,75645,28.8,19.64,43.54
+com escarpa,750,49400,15.17,8.21,27.99
+com escarpa,1250,42283,7.72,4.88,13.87
+com escarpa,1750,35041,4.96,3.07,8.27
+com escarpa,2250,31448,3.12,1.84,6.42
+com escarpa,2750,27387,1.94,1.15,4.67
+com escarpa,3250,24526,1.42,0.85,2.86
+com escarpa,3750,22942,1.08,0.76,2.01
+com escarpa,4250,21689,0.9,0.74,1.64
+com escarpa,4750,20047,0.85,0.74,1.39
+com escarpa,5250,18980,0.84,0.72,1.26
+com escarpa,5750,17103,0.81,0.71,1.14
+com escarpa,6250,16328,0.81,0.7,1.05
+com escarpa,6750,15581,0.8,0.7,1.0
+com escarpa,7250,14768,0.8,0.71,1.0
+com escarpa,7750,14119,0.81,0.71,1.04
+com escarpa,8250,13834,0.8,0.71,1.0
+com escarpa,8750,13262,0.79,0.7,1.01
+com escarpa,9250,12856,0.79,0.7,1.0
+com escarpa,9750,12021,0.79,0.71,0.99
