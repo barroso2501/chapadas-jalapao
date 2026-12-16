@@ -36,9 +36,24 @@ Registro das escolhas feitas até 2026-12-14. Cada item traz o status e o que um
 - **Crítica**: o mapa anual é composto do ano todo, não fevereiro; composição de cobertura difere entre níveis
   (alto: savana 75%; baixo: campo 81%) — por isso o teste relevante é o estratificado (T1).
 
+## 6. Comparação com o IBGE 1:250.000 (v2026)
+- Definições do Manual Técnico de Geomorfologia (IBGE, 2009) relevantes:
+  *escarpa erosiva* = desnível abrupto que limita um modelado, por recuo erosivo das vertentes;
+  *borda de patamar estrutural* = rebordo erosivo que limita superfície tabular formando degrau, com topo
+  coincidente (total ou parcialmente) com um plano estratigráfico exumado;
+  *ressalto* = ruptura de declive entre modelados ou níveis altimétricos;
+  *morro testemunho (mesa)* = relevo residual de topo plano, limitado por escarpas.
+- Resultado: alta concordância nas escarpas; o rebordo oeste do topo 1484 é "borda de patamar estrutural".
+- **Crítica**: (a) não é validação independente em sentido estrito: o IBGE também interpretou relevo
+  (imagens e MDE), então a concordância mostra coerência entre leituras, não acerto contra campo;
+  (b) tolerâncias de 0,5–2 km são da ordem da precisão posicional de 1:250.000 — concordância a 500 m é o
+  número mais exigente; (c) ressaltos não captados podem ser justamente as bordas graduais que interessam,
+  e merecem teste próprio; (d) morros testemunho ausentes mostram o limite de área mínima/resolução.
+
 ## Próximos testes sugeridos
 1. Orientação das cristas no setor rugoso × direção de mergulho da superfície (drenagem consequente × formas eólicas).
 2. Cruzamento com geologia (CPRM) e pedologia (IBGE 1:250.000): litologia × dissecação.
-3. Comparação com o mapeamento geomorfológico 1:250.000 do IBGE (compartimento "Chapada" e campos de escarpa)
-   quando o geoftp estiver disponível.
+3. Polígonos de compartimento do IBGE (`geom_area`): como o 1484 e a rampa do 974 foram classificados
+   (chapada × patamar × planalto).
+5. Ressaltos do IBGE × transição rugoso/liso: o ressalto pode ser o marcador da borda gradual.
 4. Classe "borda dissecada" e definição do mínimo de borda escarpada.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.0 — 2026-12-15
+- Novo `scripts/comparacao_ibge.py`: compara bordas do MDE com escarpas, bordas de patamar, ressaltos e morros testemunho do mapeamento geomorfológico IBGE 1:250.000 (v2026).
+- Saídas: `ibge_comparacao.csv`, `ibge_mesas.csv`, `ibge_comparacao_mapa.png`.
+- Polígonos de compartimentos (`geom_area`) ainda não incorporados: arquivo de 534 MB acima do limite de transferência.
+
 ## v0.3.0 — 2026-12-15
 - Novo `scripts/ridgeline_rotacao.py`: perfis reamostrados para qualquer azimute de visada.
 - `web/`: página interativa (canvas) com azimute, exagero vertical, espaçamento, camadas, seta de norte e mini-mapa; dados a ~180 m comprimidos (gzip+base64, 3,4 MB).

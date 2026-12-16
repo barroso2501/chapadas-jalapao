@@ -1,0 +1,2 @@
+Shapefiles do BDiA/IBGE (Geomorfologia 1:250.000, v2026): geom_linha_simbolizada/ e geom_ponto_simbolizado/.
+Não versionados (cobertura nacional). Fonte: IBGE BDiA / geoftp.ibge.gov.br.

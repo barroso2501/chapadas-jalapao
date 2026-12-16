@@ -17,6 +17,7 @@ scripts/
   rugosidade_x_mapbiomas.py   3. testes T1–T3: a rugosidade é artefato da cobertura?
   ridgeline_chapadas.py       4. mapa de linhas de crista com topos (amarelo) e escarpas (magenta)
   ridgeline_rotacao.py        5. azimute variável: dados da página interativa + PDF com 12 vistas
+  comparacao_ibge.py          6. bordas do MDE × formas lineares/pontuais do IBGE 1:250.000 (v2026)
 web/
   index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/
@@ -24,6 +25,7 @@ notebooks/
 dados/
   topodata/    folhas ZN do Topodata (baixadas pelo script 1; NÃO versionadas)
   mapbiomas/   recortes mb_jalapao_{ano}.tif (gerados pelo notebook; NÃO versionados)
+  ibge/        geom_linha_simbolizada/ e geom_ponto_simbolizado/ (IBGE BDiA, Brasil; NÃO versionados)
 saida/         resultados (CSV, PNG, GeoTIFF de classes, proveniência)
 docs/          notas metodológicas e questões em aberto
 ```
@@ -39,6 +41,7 @@ python scripts/rugosidade_topos.py       # depende de saida/classes_topo_borda.t
 python scripts/rugosidade_x_mapbiomas.py
 python scripts/ridgeline_chapadas.py     # gera PNG e PDF vetorial (PDF não versionado, ~10 MB)
 python scripts/ridgeline_rotacao.py      # web/dados_ridgeline.json + saida/ridgeline_rotacao_jalapao.pdf (~1 min)
+python scripts/comparacao_ibge.py         # requer dados/ibge/ (shapefiles do BDiA)
 cd web && python -m http.server 8000     # abrir http://localhost:8000 (fetch não funciona com file://)
 ```
 
@@ -68,6 +71,13 @@ Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–4
   de campo puro (4,0 × 7,2 m); a fração florestal não altera a rugosidade nos topos baixos.
 - **Causalidade invertida confirmada**: áreas naturais em 2000 convertidas até 2023 já eram mais lisas em 2000
   (0,9 × 3,4 m nos topos altos) — a agricultura seguiu o relevo.
+
+- **Concordância com o IBGE 1:250.000**: 94% da borda escarpada detectada no MDE está a até 1 km de uma
+  forma linear do IBGE; 79% do comprimento das escarpas do IBGE tem escarpa detectada a até 1 km. Os
+  ressaltos do IBGE quase não são captados (20%), o que é esperado pela definição (ruptura de declive, não escarpa).
+- O rebordo oeste do topo 1484 é mapeado pelo IBGE como **borda de patamar estrutural** (96% a até 1 km).
+- Os 9 morros testemunho do IBGE no recorte não caem em topos detectados (91 m a 9,8 km): mesas pequenas
+  ficam abaixo da área mínima e da resolução do método.
 
 **Hipóteses em aberto (não testadas)**
 - Origem do padrão rugoso: superfície dissecada × litologia × formas eólicas.

@@ -1,0 +1,7 @@
+pergunta,grupo,comprimento_km,frac_ate_500m,frac_ate_1000m,frac_ate_2000m
+P1 linha IBGE com escarpa do MDE por perto,"escarpa (erosiva, monoclinal, de falha)",1957.0,0.7,0.785,0.873
+P1 linha IBGE com escarpa do MDE por perto,borda de patamar estrutural,255.4,0.92,0.963,0.988
+P1 linha IBGE com escarpa do MDE por perto,ressalto,1285.0,0.144,0.198,0.273
+P2 borda escarpada do MDE com linha IBGE por perto,qualquer forma linear,1719.2,0.802,0.938,0.985
+P2 borda escarpada do MDE com linha IBGE por perto,só escarpas,1719.2,0.623,0.744,0.782
+P2 borda escarpada do MDE com linha IBGE por perto,só ressalto,1719.2,0.063,0.079,0.097
