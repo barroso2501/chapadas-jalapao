@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.10.0 — 2026-12-16
+- `dados/gee/lulc_por_chapada_unidade.csv`: exportação do script GEE 01 (MapBiomas C11, 1985–2025, 41 unidades).
+- `scripts/analise_lulc_chapadas.py`: indicadores líquidos por unidade (nativa 1985/2025, década de maior perda,
+  composição antrópica 2025, chegada de soja e silvicultura com limiares 1%/5% e persistência de 3 anos) e 3 figuras.
+- `docs/hipoteses_chapadas_brasil.md`: resultado preliminar de H1.
+
 ## v0.9.0 — 2026-12-16
 - H2a: APA separada das demais categorias. H2b: marco passa a ser a chegada da soja em cada chapadão (por unidade
   e no entorno de cada UC), com crítica registrada (censura à esquerda, proxy, acurácia, endogeneidade).

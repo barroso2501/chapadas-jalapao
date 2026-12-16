@@ -1,0 +1,42 @@
+unidade,area_km2,nativa_1985_pct,nativa_2025_pct,perda_pp,perda_relativa_pct,decada_maior_perda,antropico_2025_pct,classe_antropica_dominante_2025,soja_no_antropico_2025_pct,silvicultura_no_antropico_2025_pct,pastagem_no_antropico_2025_pct,outras lavouras_no_antropico_2025_pct,mosaico de usos_no_antropico_2025_pct,outros antrópicos_no_antropico_2025_pct,chegada_soja_1pct,chegada_silvicultura_1pct,chegada_soja_5pct,chegada_silvicultura_5pct
+Chapadão Ocidental Baiano,64628,91.7,47.4,44.3,48.3,2015-2025,52.4,soja,61.6,0.2,9.6,16.0,12.2,0.3,1989,—,2000,—
+Chapadões do Alto Parnaíba,48657,99.7,51.5,48.2,48.4,2015-2025,48.4,soja,72.1,0.1,4.1,3.0,20.6,0.1,1994,—,2002,—
+Chapada dos Parecis,41351,83.8,53.9,29.9,35.7,1985-1995,46.0,soja,82.5,0.6,7.7,5.8,3.2,0.2,≤1985,—,1987,—
+Cuesta de Bom Jesus do Gurguéia,30560,96.9,94.7,2.3,2.3,2015-2025,5.1,pastagem,0.7,0.3,55.4,4.2,37.6,1.7,—,—,—,—
+Chapada dos Guimarães,28670,82.3,37.3,45.0,54.7,1985-1995,62.6,soja,62.3,1.3,28.6,2.6,4.9,0.4,≤1985,—,1986,—
+Chapadão do Rio Verde - Alto Garças,18469,39.3,17.7,21.6,54.9,1985-1995,82.1,soja,72.8,0.6,16.7,3.1,6.6,0.3,≤1985,—,≤1985,—
+Chapadas de Tonã e Serra Talhada,15316,82.4,72.7,9.7,11.8,2015-2025,26.7,pastagem,0.0,0.0,91.3,2.7,5.1,1.0,—,—,—,—
+Chapadas do Rio Carinhanha,14968,97.5,83.7,13.8,14.1,2015-2025,16.2,pastagem,26.7,1.1,36.6,18.6,16.8,0.2,2019,—,—,—
+Chapadões do Alto Itapecuru,13852,99.8,77.7,22.0,22.1,2015-2025,22.1,soja,50.3,0.0,24.7,3.1,21.6,0.3,2000,—,2016,—
+Planalto Dissecado do Gurupi -- Grajaú,11105,93.3,39.7,53.6,57.4,1995-2005,60.2,soja,47.1,8.6,28.5,5.4,8.9,1.5,2009,2000,2015,2018
+Chapadas de Uberlândia - Araguari,10348,36.8,17.0,19.8,53.8,1985-1995,82.6,soja,39.2,8.6,18.0,20.2,11.1,2.9,1989,≤1985,2000,≤1985
+Chapadão das Emas - Taquari,10016,48.8,23.6,25.2,51.7,1985-1995,76.3,soja,54.7,1.5,23.9,14.3,5.2,0.4,≤1985,2015,≤1985,—
+Chapada do Araripe,8541,92.7,71.2,21.4,23.1,2015-2025,28.6,pastagem,0.0,0.0,68.7,24.4,4.2,2.7,—,—,—,—
+Chapada das Mangabeiras,7964,99.9,56.7,43.1,43.2,2005-2015,43.1,soja,86.1,0.0,1.3,1.2,10.9,0.6,2000,—,2005,—
+Chapadas do Jequitinhonha,6643,87.5,54.3,33.2,37.9,1985-1995,45.5,silvicultura,0.0,82.8,11.1,1.4,3.9,0.9,—,≤1985,—,≤1985
+Chapada da Tabatinga,6228,95.6,90.2,5.4,5.6,2015-2025,9.6,pastagem,2.8,0.0,57.3,0.3,39.2,0.3,—,—,—,—
+Chapadas de Morro do Chapéu,5729,91.3,85.4,5.9,6.4,2015-2025,14.3,pastagem,0.0,0.0,90.8,0.4,5.4,3.4,—,—,—,—
+Chapadas dos Rios Urucuia - Paracatu,5559,87.0,34.0,53.0,60.9,1985-1995,65.7,soja,68.9,1.1,16.6,5.3,8.0,0.1,1986,1988,1989,—
+Chapada de Paragominas,5317,80.1,51.8,28.3,35.4,1995-2005,48.1,soja,44.4,0.0,40.5,7.4,6.7,1.0,2005,—,2013,—
+Chapadões Residuais do Alto Tocantins - Paranaíba,4200,62.3,22.6,39.8,63.8,1985-1995,77.0,soja,54.2,2.4,27.7,1.2,7.5,7.0,≤1985,2012,1988,—
+Chapadas do Alto Rio São Francisco,3993,53.3,24.4,28.9,54.2,1985-1995,75.0,outras lavouras,21.5,23.2,19.1,28.5,6.5,1.2,1986,≤1985,2001,≤1985
+Chapadas de Buriti - Santa Bárbara,3722,16.0,11.3,4.8,29.7,1985-1995,88.4,soja,51.6,0.3,11.8,22.7,12.7,0.9,≤1985,—,1986,—
+Chapadas e Planos do Rio Farinha,3177,97.8,73.9,24.0,24.5,2015-2025,24.9,pastagem,12.4,5.1,65.6,1.5,15.2,0.1,2006,2013,—,—
+Chapadas do Distrito Federal,2433,76.8,53.4,23.4,30.5,1985-1995,46.3,outros antrópicos,9.0,1.0,37.7,0.8,6.7,44.8,1987,—,—,—
+Chapadão de São Gabriel do Oeste,2333,39.6,22.4,17.2,43.4,1985-1995,77.2,soja,80.5,0.8,9.6,0.8,3.9,4.5,≤1985,—,≤1985,—
+Chapadas de Paracatu,2146,71.0,22.8,48.1,67.8,1985-1995,77.0,soja,79.8,4.3,8.8,1.3,5.8,0.0,1986,≤1985,1987,1989
+Chapadas de Cristalina,1950,70.2,23.8,46.4,66.1,1985-1995,75.4,soja,70.1,4.3,13.9,7.3,4.3,0.1,≤1985,1995,1986,—
+Chapadas dos Rios Jequitaí - Verde Grande,1515,87.4,63.3,24.1,27.6,1985-1995,36.6,pastagem,0.0,37.9,52.8,1.0,7.5,0.7,—,≤1985,—,1988
+Chapadas Cimeiras do Jequitinhonha,1513,93.5,82.0,11.5,12.3,2005-2015,17.9,silvicultura,0.0,53.9,37.4,0.1,8.3,0.3,—,2009,—,2012
+Patamar de Porto Franco -- Fortaleza dos Nogueiras,1224,98.9,63.4,35.4,35.8,1995-2005,36.5,pastagem,30.3,0.4,59.8,0.3,9.1,0.0,1998,—,2004,—
+Chapadas do Alto Rio Maranhão,1044,82.8,32.6,50.2,60.6,1985-1995,66.7,soja,80.2,0.5,13.6,0.9,4.8,0.0,≤1985,—,1987,—
+Patamares Cuestiformes Orientais da Bacia do Paraná,871,47.8,19.8,27.9,58.5,1985-1995,79.9,soja,28.9,13.0,12.9,28.2,16.8,0.2,2000,≤1985,2002,≤1985
+Serras Ocidentais do Planalto da Borborema,595,96.1,96.4,-0.4,-0.4,1985-1995,3.4,pastagem,0.0,0.0,62.4,29.0,4.0,4.6,—,—,—,—
+Patamares das Mangabeiras,575,93.9,86.3,7.6,8.0,2005-2015,13.5,soja,86.8,0.0,5.4,0.1,7.7,0.0,≤1985,—,1987,—
+Serras de Santana e Cuité,521,44.4,29.3,15.2,34.1,1995-2005,70.4,outras lavouras,0.0,0.0,30.3,55.1,4.3,10.3,—,—,—,—
+Depressões Rasas,320,82.7,62.2,20.4,24.7,1985-1995,37.7,soja,47.0,0.2,28.0,11.1,13.7,0.0,≤1985,—,1989,—
+Planalto do Uatumã -- Jari,309,96.4,91.1,5.2,5.4,1995-2005,8.8,silvicultura,0.0,89.4,1.9,0.0,4.9,3.8,—,1995,—,2009
+Tabuleiros Paraenses,284,95.8,70.9,24.9,26.0,2005-2015,28.9,pastagem,10.0,0.0,81.6,0.4,8.0,0.0,2016,—,—,—
+Superfície Residual de Caldas Novas,84,99.3,99.2,0.1,0.1,2015-2025,0.8,pastagem,0.0,0.0,100.0,0.0,0.0,0.0,—,—,—,—
+Patamares do Chapadão Ocidental Baiano,33,100.0,17.6,82.4,82.4,2005-2015,82.4,soja,99.1,0.0,0.5,0.0,0.4,0.0,2013,—,2013,—
+Cristas e Serras do Rio Maranhão,8,29.0,14.4,14.6,50.4,1985-1995,85.4,pastagem,11.4,0.7,72.6,2.5,12.8,0.0,1988,2000,1991,—

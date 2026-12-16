@@ -28,6 +28,14 @@ do Centro-Oeste com soja).
 - Confusão de classes nos primeiros anos (silvicultura × formações naturais) — consultar acurácia por classe
   do MapBiomas antes de interpretar trajetórias antigas.
 
+**Resultado preliminar (2026-12-16, tabela de cobertura C11 por unidade)** — *consistente com H1*:
+silvicultura é a classe antrópica dominante nas Chapadas do Jequitinhonha (83% da área antrópica em 2025) e nas
+Cimeiras do Jequitinhonha (54%); pesa também em Jequitaí–Verde Grande (38%) e Alto São Francisco (23%). Soja domina
+em 21 das 41 unidades (Mangabeiras 86%, Parecis 83%, São Gabriel 81%). Um terceiro tipo, **não previsto**: chapadas
+do Nordeste (Araripe, Tonã–Serra Talhada, Morro do Chapéu, Tabatinga, Bom Jesus do Gurguéia) com pouca conversão e
+pastagem como uso dominante. Silvicultura já em ~9% das Chapadas do Jequitinhonha em 1985 — a censura à esquerda
+prevista se confirma.
+
 ---
 
 ## H2a — Retenção de vegetação nativa dentro × fora de áreas protegidas
