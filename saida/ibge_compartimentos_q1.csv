@@ -1,0 +1,22 @@
+recorte,compartimento,frac,km2
+topo MDE,Chapadas,0.597,7550.0
+topo MDE,Patamares,0.382,4833.0
+topo MDE,Depressões,0.014,177.0
+topo MDE,Serras,0.004,46.0
+topo MDE,Planaltos,0.002,30.0
+topo MDE,Planícies,0.001,14.0
+fora de topo,Patamares,0.577,12010.0
+fora de topo,Depressões,0.281,5858.0
+fora de topo,Chapadas,0.071,1475.0
+fora de topo,Planaltos,0.032,672.0
+fora de topo,Planícies,0.02,426.0
+fora de topo,Serras,0.015,308.0
+fora de topo,Corpo d'água continental,0.003,67.0
+Chapadas (IBGE): fração que é topo no MDE,Chapadas,0.837,9025.0
+Corpo d'água continental (IBGE): fração que é topo no MDE,Corpo d'água continental,0.0,67.0
+Depressões (IBGE): fração que é topo no MDE,Depressões,0.029,6035.0
+Patamares (IBGE): fração que é topo no MDE,Patamares,0.287,16843.0
+Planaltos (IBGE): fração que é topo no MDE,Planaltos,0.043,702.0
+Planícies (IBGE): fração que é topo no MDE,Planícies,0.033,440.0
+Serras (IBGE): fração que é topo no MDE,Serras,0.13,354.0
+Tabuleiros (IBGE): fração que é topo no MDE,Tabuleiros,nan,0.0

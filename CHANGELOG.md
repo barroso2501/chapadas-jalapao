@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0 — 2026-12-16
+- Novo `scripts/compartimentos_ibge.py`: cruza topos e rugosidade com compartimento, unidade e modelado dos polígonos IBGE 1:250.000 (v2026), a partir de recorte `geom_area_jalapao.gpkg`.
+- Saídas: `ibge_compartimentos_q1..q4*.csv`, `ibge_compartimentos_mapa.png`.
+
 ## v0.4.0 — 2026-12-15
 - Novo `scripts/comparacao_ibge.py`: compara bordas do MDE com escarpas, bordas de patamar, ressaltos e morros testemunho do mapeamento geomorfológico IBGE 1:250.000 (v2026).
 - Saídas: `ibge_comparacao.csv`, `ibge_mesas.csv`, `ibge_comparacao_mapa.png`.

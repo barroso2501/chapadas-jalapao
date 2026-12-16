@@ -50,10 +50,22 @@ Registro das escolhas feitas até 2026-12-14. Cada item traz o status e o que um
   número mais exigente; (c) ressaltos não captados podem ser justamente as bordas graduais que interessam,
   e merecem teste próprio; (d) morros testemunho ausentes mostram o limite de área mínima/resolução.
 
+## 7. Compartimentos IBGE (polígonos)
+- O 1484 é Patamares no IBGE; seu rebordo oeste é "borda de patamar estrutural". A leitura "chapada formando
+  patamar" não é a do IBGE, que separa os dois como compartimentos distintos.
+- Dentro do topo 974, o limite Chapadas/Patamares do IBGE coincide com a transição liso/rugoso
+  (1,2 m × 7,4 m). **Candidato a critério para borda gradual**: limite de rugosidade.
+- Observação sobre o dado: polígonos da unidade "Patamares das Mangabeiras" aparecem com compartimento
+  "Chapadas" (as mesas altas ~780 m). O compartimento parece seguir nível/forma e a unidade, a região —
+  hipótese, não verificada na documentação.
+- **Crítica**: (a) não é independente: o intérprete do IBGE provavelmente usou a textura da imagem/MDE, que é a
+  própria rugosidade — a coincidência pode ser circular; (b) a comparação é por mediana dentro de cada parte,
+  não posição do limite; falta medir a distância entre o limite IBGE e uma isolinha de rugosidade;
+  (c) o corte de rugosidade (ex.: 3 m) ainda é arbitrário.
+
 ## Próximos testes sugeridos
 1. Orientação das cristas no setor rugoso × direção de mergulho da superfície (drenagem consequente × formas eólicas).
 2. Cruzamento com geologia (CPRM) e pedologia (IBGE 1:250.000): litologia × dissecação.
-3. Polígonos de compartimento do IBGE (`geom_area`): como o 1484 e a rampa do 974 foram classificados
-   (chapada × patamar × planalto).
+3. Posição: distância entre o limite Chapadas/Patamares do IBGE e a isolinha de rugosidade, nos trechos sem escarpa.
 5. Ressaltos do IBGE × transição rugoso/liso: o ressalto pode ser o marcador da borda gradual.
 4. Classe "borda dissecada" e definição do mínimo de borda escarpada.

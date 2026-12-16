@@ -1,0 +1,74 @@
+lon,lat,area_km2,z_med,rug_med,compartimento,frac_comp,unidade,frac_unid,modelado,frac_mod
+-46.061,-10.386,6211.0,749,2.5,Chapadas,0.75,Chapada das Mangabeiras,0.73,Pgi · Pediplano degradado inumado,0.75
+-46.133,-10.99,2211.0,773,0.9,Chapadas,0.98,Chapadão Ocidental Baiano,0.96,Pgi · Pediplano degradado inumado,0.95
+-46.847,-10.743,1637.0,551,7.0,Patamares,1.0,Patamares das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,0.6
+-45.772,-11.152,381.0,759,1.4,Chapadas,1.0,Chapadão Ocidental Baiano,1.0,Pgi · Pediplano degradado inumado,0.98
+-46.001,-9.936,232.0,542,6.4,Patamares,0.92,Patamares do Chapadão Ocidental Baiano,0.92,Pri · Pediplano retocado inumado,0.96
+-46.386,-10.727,164.0,622,7.1,Patamares,0.99,Patamares das Mangabeiras,1.0,Pri · Pediplano retocado inumado,0.86
+-46.928,-11.064,144.0,544,6.5,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.584,-10.517,117.0,778,7.1,Chapadas,1.0,Patamares das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,0.99
+-46.177,-9.878,114.0,504,7.2,Patamares,0.97,Patamares do Chapadão Ocidental Baiano,0.97,Pri · Pediplano retocado inumado,0.97
+-46.738,-10.268,93.0,427,8.4,Patamares,0.98,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,0.98
+-47.148,-10.243,90.0,374,6.5,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,0.97
+-46.422,-10.784,69.0,791,8.3,Chapadas,1.0,Patamares das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,1.0
+-47.145,-10.956,56.0,471,5.7,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.091,-10.608,55.0,447,6.9,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-46.77,-9.836,51.0,451,9.7,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,0.56
+-46.251,-9.955,47.0,708,6.7,Chapadas,0.89,Chapada das Mangabeiras,0.89,Pgi · Pediplano degradado inumado,0.89
+-46.908,-10.049,46.0,396,7.6,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-46.655,-9.823,41.0,458,9.0,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.081,-11.003,37.0,496,9.4,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,0.56
+-46.838,-10.585,36.0,486,7.7,Patamares,1.0,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,1.0
+-46.465,-10.701,36.0,786,9.8,Chapadas,1.0,Patamares das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,1.0
+-46.53,-9.817,35.0,485,8.4,Patamares,0.91,Patamares do Chapadão Ocidental Baiano,0.91,Dt · Homogênea tabular,0.62
+-46.997,-9.908,35.0,378,5.3,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,0.75
+-47.063,-11.095,34.0,513,8.3,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,0.89
+-46.876,-11.163,33.0,567,6.6,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-47.227,-11.174,32.0,616,6.2,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.059,-11.181,32.0,546,9.1,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,0.97
+-45.697,-9.895,25.0,478,5.1,Depressões,1.0,Cabeceiras do Parnaíba,1.0,Pri · Pediplano retocado inumado,1.0
+-47.438,-10.886,25.0,430,4.8,Depressões,0.93,Depressão do Médio Tocantins,0.93,Dt · Homogênea tabular,0.93
+-47.511,-11.171,25.0,501,7.9,Planaltos,0.92,Planalto Dissecado do Tocantins,0.92,Pri · Pediplano retocado inumado,0.85
+-46.887,-10.954,23.0,505,7.3,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.828,-10.423,22.0,442,7.6,Patamares,1.0,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,1.0
+-46.454,-10.857,22.0,620,6.4,Patamares,1.0,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,1.0
+-46.008,-11.064,21.0,722,6.3,Chapadas,1.0,Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-47.412,-11.173,21.0,499,6.9,Serras,1.0,Serra da Natividade,1.0,Dt · Homogênea tabular,0.5
+-47.29,-11.182,19.0,511,10.3,Serras,1.0,Serra da Natividade,1.0,Pri · Pediplano retocado inumado,0.76
+-46.771,-10.303,18.0,761,16.6,Chapadas,1.0,Patamares das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,0.94
+-47.255,-10.482,18.0,419,5.0,Patamares,0.96,Patamares do Chapadão Ocidental Baiano,0.96,Pgi · Pediplano degradado inumado,0.87
+-45.942,-10.072,16.0,533,8.6,Depressões,1.0,Cabeceiras do Parnaíba,1.0,Pri · Pediplano retocado inumado,1.0
+-46.467,-9.851,15.0,473,7.4,Patamares,0.85,Patamares do Chapadão Ocidental Baiano,0.85,Pri · Pediplano retocado inumado,0.85
+-46.821,-10.279,15.0,396,8.1,Patamares,0.86,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,0.86
+-47.246,-10.849,15.0,444,7.9,Patamares,0.97,Patamares do Chapadão Ocidental Baiano,0.97,Dt · Homogênea tabular,1.0
+-46.951,-11.182,14.0,543,6.8,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.98,-10.727,13.0,465,5.8,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dc · Homogênea convexa,0.83
+-47.346,-9.821,12.0,361,9.0,Patamares,0.98,Patamares do Chapadão Ocidental Baiano,0.98,Dt · Homogênea tabular,1.0
+-46.777,-10.022,12.0,410,7.6,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.562,-10.217,12.0,379,12.3,Depressões,1.0,Depressão do Médio Tocantins,1.0,Dt · Homogênea tabular,1.0
+-46.613,-10.38,12.0,484,10.1,Patamares,0.92,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,0.92
+-45.931,-11.05,11.0,690,5.9,Chapadas,1.0,Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.513,-10.547,10.0,536,11.0,Patamares,0.86,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,0.86
+-47.027,-10.656,10.0,452,8.2,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dc · Homogênea convexa,0.59
+-46.083,-10.736,10.0,688,4.4,Chapadas,1.0,Chapada das Mangabeiras,1.0,Pgi · Pediplano degradado inumado,1.0
+-47.568,-10.816,10.0,402,10.4,Depressões,1.0,Depressão do Médio Tocantins,1.0,Dt · Homogênea tabular,1.0
+-46.223,-10.486,9.0,665,8.2,Patamares,1.0,Patamares das Mangabeiras,1.0,Pri · Pediplano retocado inumado,1.0
+-47.199,-10.612,8.0,429,11.2,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.544,-10.857,8.0,443,10.1,Depressões,1.0,Depressão do Médio Tocantins,1.0,Dt · Homogênea tabular,1.0
+-46.824,-11.126,8.0,564,5.1,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.971,-10.034,7.0,378,11.9,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-46.788,-10.067,7.0,407,12.8,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-45.937,-11.14,7.0,703,9.5,Chapadas,1.0,Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-46.86,-9.859,6.0,426,12.2,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.101,-10.306,6.0,382,9.0,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dt · Homogênea tabular,1.0
+-47.4,-10.589,6.0,415,9.0,Depressões,1.0,Depressão do Médio Tocantins,1.0,Dt · Homogênea tabular,1.0
+-46.238,-10.701,6.0,661,10.9,Patamares,1.0,Patamares das Mangabeiras,1.0,Pri · Pediplano retocado inumado,1.0
+-47.044,-10.779,6.0,455,10.3,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dc · Homogênea convexa,0.61
+-46.608,-10.978,6.0,611,8.9,Patamares,1.0,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,1.0
+-47.004,-11.182,6.0,532,11.1,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,0.97
+-45.663,-9.829,5.0,463,5.4,Depressões,1.0,Cabeceiras do Parnaíba,1.0,Pri · Pediplano retocado inumado,1.0
+-46.319,-9.889,5.0,485,6.1,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Pri · Pediplano retocado inumado,1.0
+-47.246,-10.145,5.0,353,9.1,Patamares,0.98,Patamares do Chapadão Ocidental Baiano,0.98,Dt · Homogênea tabular,1.0
+-46.995,-10.818,5.0,477,9.8,Patamares,1.0,Patamares do Chapadão Ocidental Baiano,1.0,Dc · Homogênea convexa,0.94
+-46.477,-10.839,5.0,608,23.3,Patamares,0.97,Patamares das Mangabeiras,1.0,Dt · Homogênea tabular,0.97
+-47.52,-11.111,5.0,500,11.7,Planaltos,1.0,Planalto Dissecado do Tocantins,1.0,Pri · Pediplano retocado inumado,0.91

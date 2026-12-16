@@ -18,6 +18,7 @@ scripts/
   ridgeline_chapadas.py       4. mapa de linhas de crista com topos (amarelo) e escarpas (magenta)
   ridgeline_rotacao.py        5. azimute variável: dados da página interativa + PDF com 12 vistas
   comparacao_ibge.py          6. bordas do MDE × formas lineares/pontuais do IBGE 1:250.000 (v2026)
+  compartimentos_ibge.py      7. topos e rugosidade × compartimentos/unidades/modelados do IBGE
 web/
   index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/
@@ -25,7 +26,8 @@ notebooks/
 dados/
   topodata/    folhas ZN do Topodata (baixadas pelo script 1; NÃO versionadas)
   mapbiomas/   recortes mb_jalapao_{ano}.tif (gerados pelo notebook; NÃO versionados)
-  ibge/        geom_linha_simbolizada/ e geom_ponto_simbolizado/ (IBGE BDiA, Brasil; NÃO versionados)
+  ibge/        geom_linha_simbolizada/, geom_ponto_simbolizado/ (Brasil; NÃO versionados) e
+               geom_area_jalapao.gpkg (recorte de geom_area.shp, bbox -48,-12,-45,-9; NÃO versionado)
 saida/         resultados (CSV, PNG, GeoTIFF de classes, proveniência)
 docs/          notas metodológicas e questões em aberto
 ```
@@ -42,6 +44,7 @@ python scripts/rugosidade_x_mapbiomas.py
 python scripts/ridgeline_chapadas.py     # gera PNG e PDF vetorial (PDF não versionado, ~10 MB)
 python scripts/ridgeline_rotacao.py      # web/dados_ridgeline.json + saida/ridgeline_rotacao_jalapao.pdf (~1 min)
 python scripts/comparacao_ibge.py         # requer dados/ibge/ (shapefiles do BDiA)
+python scripts/compartimentos_ibge.py     # requer dados/ibge/geom_area_jalapao.gpkg
 cd web && python -m http.server 8000     # abrir http://localhost:8000 (fetch não funciona com file://)
 ```
 
@@ -78,6 +81,14 @@ Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–4
 - O rebordo oeste do topo 1484 é mapeado pelo IBGE como **borda de patamar estrutural** (96% a até 1 km).
 - Os 9 morros testemunho do IBGE no recorte não caem em topos detectados (91 m a 9,8 km): mesas pequenas
   ficam abaixo da área mínima e da resolução do método.
+
+- **Compartimentos IBGE**: 84% da área de "Chapadas" do IBGE no recorte é topo no MDE; os topos do MDE caem
+  60% em Chapadas e 38% em Patamares. O topo 1484 é 100% **Patamares** (unidade Patamares das Mangabeiras).
+- **Rugosidade × compartimento**: dentro do topo 974, a parte classificada como Chapadas é lisa (mediana 1,2 m,
+  ~770 m) e a parte classificada como Patamares é rugosa (7,4 m, ~620 m). Onde não há escarpa, o limite
+  chapada/patamar do IBGE acompanha a transição liso/rugoso.
+- O modelado do IBGE explica pouco: "Pgi" (pediplano degradado inumado) é liso no nível alto (1,0 m) e
+  rugoso no baixo (6,6 m). A rugosidade acompanha o nível/compartimento, não a classe de modelado.
 
 **Hipóteses em aberto (não testadas)**
 - Origem do padrão rugoso: superfície dissecada × litologia × formas eólicas.
