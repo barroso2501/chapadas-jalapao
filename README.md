@@ -21,6 +21,9 @@ scripts/
   compartimentos_ibge.py      7. topos e rugosidade × compartimentos/unidades/modelados do IBGE
   teste_limite_rugosidade.py  8. teste de posição: divisa Chapadas/Patamares do IBGE × rugosidade
   inventario_chapadas_brasil.py 9. inventário nacional do compartimento Chapadas (IBGE v2026)
+gee/
+  01_lulc_por_chapada.js      (GEE) área por classe MapBiomas C11 × ano × unidade de chapada
+  02_areas_protegidas_chapadas.js (GEE) chapada × modelado × AP (WDPA) × período; tabela por AP
 web/
   index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/

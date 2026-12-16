@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.0 — 2026-12-16
+- `docs/hipoteses_chapadas_brasil.md`: hipóteses H1, H2a, H2b e H3 registradas antes dos resultados.
+- `gee/01_lulc_por_chapada.js`: MapBiomas Coleção 11 (1985–2025) por unidade de chapada; teste em unidade pequena e diagnóstico de imagens por ano.
+- `gee/02_areas_protegidas_chapadas.js`: cruzamento chapada × modelado × área protegida (WDPA) × período de criação; tabela por AP com anel de 10 km.
+
 ## v0.7.0 — 2026-12-16
 - Início da fase nacional ("chapadas brasileiras"): `scripts/inventario_chapadas_brasil.py` com área por unidade, domínio e modelado, mapa de ocorrência e checagem de unidades cujo nome sugere outro compartimento.
 
