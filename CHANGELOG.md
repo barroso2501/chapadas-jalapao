@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.17.0 — 2026-12-17
+- Publicação no GitHub Pages: `scripts/publicar_pages.py` gera `docs/` a partir de `web_atlas/` (versão do
+  CHANGELOG no rodapé, link opcional ao repositório, descrição/Open Graph/ícone, `.nojekyll`, conferência
+  dos arquivos pedidos pela página e MANIFESTO.txt com SHA-256 de cada arquivo).
+- Atlas: novo bloco "Créditos, licenças e como citar" em Método e limites (IBGE, MapBiomas CC BY 4.0,
+  WDPA uso não comercial, Copernicus DEM, TerraClimate).
+
 ## v0.16.1 — 2026-12-17
 - Incorporado `dados/gee/biomas_entorno_chapadas.csv` (script 05). Ficha e tabela do Atlas passam a mostrar
   bioma e entorno de 10 km.

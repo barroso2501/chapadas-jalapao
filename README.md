@@ -127,3 +127,14 @@ Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–4
 Scripts reexecutáveis, parâmetros em bloco único, download com URL registrada, SHA-256/MD5 dos insumos, versões de
 bibliotecas em `saida/proveniencia.json`, `requirements.txt` fixado. **Falta**: ambiente congelado (conda/Docker),
 dados versionados (DVC ou equivalente) e orquestração (ex.: Makefile) — não adicionados por proporcionalidade.
+
+## Publicação (GitHub Pages)
+
+```
+python scripts/dados_atlas.py          # números do Atlas
+python scripts/ridgeline_nacional.py   # relevo do mapa nacional (precisa de dados/gee/grade_atlas_chapadas.tif)
+python scripts/ridgeline_detalhe.py    # recortes da janela de detalhe
+python scripts/publicar_pages.py       # monta docs/ (nunca edite docs/ à mão)
+```
+No GitHub: Settings → Pages → Source "Deploy from a branch" → branch `main`, pasta `/docs`.
+O Atlas fica em `https://<usuario>.github.io/chapadas-jalapao/`.
