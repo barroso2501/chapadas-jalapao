@@ -130,6 +130,17 @@ consistente com H2b, evidência fraca*:
   periurbanas (DF, Uberlândia, Paraúna), cuja lógica de criação é outra; 53 UCs sem data de chegada
   (sem soja no entorno ou ano desconhecido) ficam fora do contraste; datas do WDPA não conferidas no CNUC.
 
+**Desdobramento (2026-12-16): concentração do remanescente desprotegido e gradiente de chuva no Ocidental Baiano**
+- A parcela de 72% fora de AP **não** é puxada por uma unidade: sem o Chapadão Ocidental Baiano cai para 69,9%;
+  sem as três maiores contribuições (Ocidental Baiano, Alto Parnaíba, Gurguéia), para 66,4%. Mediana por unidade:
+  89% fora de AP. Mas há **concentração**: essas três unidades guardam 46% do remanescente desprotegido.
+- Hipótese de Mario (gradiente O→L de chuva reduz a aptidão para soja no Ocidental Baiano) — *consistente*:
+  chuva cai de ~1.300 para ~850 mm de oeste para leste; fora de AP e em aplanamento, vegetação nativa ≥ 77% e soja
+  ≤ 2% abaixo de 950 mm; nativa ~22–25% e soja 54–60% acima de 1.200 mm; cruzamento perto de 1.100 mm.
+- **Não prova causalidade**: solo, distância de LEM/Barreiras, infraestrutura e cronologia da fronteira variam no
+  mesmo sentido. Teste mais limpo pendente: comparar mesma chuva em longitudes diferentes (tabela conjunta
+  longitude × chuva) e incluir solo (textura/água disponível).
+
 ---
 
 ## H3 — Chapadões como áreas de recarga de aquíferos
