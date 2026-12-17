@@ -23,9 +23,17 @@ scripts/
   inventario_chapadas_brasil.py 9. inventário nacional do compartimento Chapadas (IBGE v2026)
   analise_lulc_chapadas.py    10. estado e dinâmica por unidade de chapada (MapBiomas C11 via GEE)
   analise_areas_protegidas.py 11. H2a e H2b: áreas protegidas, relevo e chegada da soja
+  analise_gradiente_ocidental_baiano.py 12. chuva × nativa e soja no Chapadão Ocidental Baiano
 gee/
   01_lulc_por_chapada.js      (GEE) área por classe MapBiomas C11 × ano × unidade de chapada
   02_areas_protegidas_chapadas.js (GEE) chapada × modelado × AP (WDPA) × período; tabela por AP
+  03_gradiente_chuva_ocidental_baiano.js (GEE) chuva × uso por faixas de longitude e de chuva
+  04_grade_atlas_chapadas.js  (GEE) grade ~1 km para as linhas de crista nacionais do Atlas
+  05_biomas_e_entorno_chapadas.js (GEE) biomas por chapada e nativa no anel de 10 km (linha de base)
+web_atlas/
+  index.html + dados_atlas.json   Atlas das Chapadas do Brasil (PT/EN); dados gerados por scripts/dados_atlas.py
+  relevo_nacional.json            relevo e camadas do mapa de linhas de crista; gerado por scripts/ridgeline_nacional.py
+  detalhe/u{uid}.json             recortes a ~1,1 km para a janela de detalhe; gerados por scripts/ridgeline_detalhe.py
 web/
   index.html + dados_ridgeline.json   página interativa (girar a visada); abrir via servidor local
 notebooks/

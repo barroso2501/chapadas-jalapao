@@ -1,5 +1,59 @@
 # Changelog
 
+## v0.16.1 — 2026-12-17
+- Incorporado `dados/gee/biomas_entorno_chapadas.csv` (script 05). Ficha e tabela do Atlas passam a mostrar
+  bioma e entorno de 10 km.
+- O recorte por geometria simplificada (500 m) no script 05 deixa a área de chapada 2–8% abaixo da do Atlas;
+  a ficha usa a nativa do Atlas para a chapada e o CSV só para % por bioma e para o anel (aviso só > 10%).
+- Texto da ficha: o anel inclui escarpas e terras baixas vizinhas — a diferença chapada × entorno mistura
+  efeito do relevo e da região.
+
+## v0.16.0 — 2026-12-17
+- `gee/05_biomas_e_entorno_chapadas.js`: por unidade e bioma IBGE, área e vegetação nativa 1985/2025 na
+  chapada e num anel de 10 km sem chapadas (linha de base do entorno). Saída: biomas_entorno_chapadas.csv.
+- `scripts/dados_atlas.py`: incorpora o CSV acima quando presente (biomas por unidade, bioma dominante,
+  marca de transição < 80%, nativa e perda no entorno, conferência de área ±2%); deixa de gravar as
+  geometrias do mapa plano (não usadas desde v0.14) — dados_atlas.json cai de 506 para 47 kB.
+- Atlas: ficha com bioma(s) e comparação chapada × entorno; tabela com colunas Bioma e Perda no entorno e
+  filtro por bioma (≥ 5% da área). Os campos só aparecem depois que o CSV do script 05 for incorporado.
+- Corrigido: valores arredondados a zero apareciam como "-0".
+
+## v0.15.1 — 2026-12-17
+- Atlas, janela de detalhe: espaçamento das linhas limitado a 1–5 km (passo 0,5; início 3 km). O exagero
+  inicial é reescalado para 3 km a partir do valor sugerido em cada recorte (relevo ≈ 2,4 espaçamentos).
+
+## v0.15.0 — 2026-12-16
+- Atlas: cores de uso e cobertura passam a seguir a legenda oficial do MapBiomas (Coleção 11,
+  mapbiomas/user-toolkit). "Nativa" usa a cor da Formação Savânica; "outros antrópicos", a de outras áreas
+  não vegetadas; mosaico de usos ganha hachura (sem ela fica indistinguível da pastagem).
+- Mapa nacional fixo (olhando para o norte, linhas a cada 20 km, exagero 50×); a rotação, o exagero e o
+  espaçamento foram para a nova janela de detalhe da chapada escolhida.
+- `scripts/ridgeline_detalhe.py`: um recorte por unidade a 0,01° (~1,1 km) em `web_atlas/detalhe/u{uid}.json`
+  (3,9 MB no total, carregado sob demanda), com espaçamento e exagero iniciais ajustados a cada chapada.
+  Unidades fragmentadas mostram o maior agrupamento.
+- Corrigido: a última coluna da grade do GEE (lon −35,00) vinha preenchida com uid 0 (artefato de borda).
+
+## v0.14.0 — 2026-12-16
+- Atlas: mapa nacional de linhas de crista girável (substitui o mapa plano provisório), com quatro camadas
+  — só relevo, chapadas (topo plano, chapada dissecada, escarpa IBGE), ocupação 2025 e proteção —, mini-mapa
+  com a direção do olhar, arrastar para girar e clique numa chapada para abrir a ficha.
+- `scripts/ridgeline_nacional.py`: gera `web_atlas/relevo_nacional.json` (grade 0,02°, 1,9 MB) a partir de
+  `dados/gee/grade_atlas_chapadas.tif` (script 04 do GEE; não versionado, SHA-256 gravado no JSON) e das
+  linhas de escarpa do IBGE (escarpa erosiva, adaptada à falha, em relevo monoclinal, de falha, cuesta;
+  só a até ~4 km de uma chapada).
+
+## v0.13.0 — 2026-12-16
+- `web_atlas/`: primeira versão do Atlas das Chapadas do Brasil (PT/EN) — mapa plano provisório das 41 unidades
+  com ficha, ranking ordenável, ocupação e chegada da soja, áreas protegidas (H2a/H2b), quatro histórias e
+  método/limites. `scripts/dados_atlas.py` gera `web_atlas/dados_atlas.json` a partir das saídas do repositório.
+- `gee/04_grade_atlas_chapadas.js`: grade nacional ~1 km (relevo + estado da cobertura) para o mapa de linhas
+  de crista do Atlas.
+
+## v0.12.0 — 2026-12-16
+- `gee/03_gradiente_chuva_ocidental_baiano.js` + `scripts/analise_gradiente_ocidental_baiano.py`: chuva
+  (TerraClimate 1991–2020) × nativa e soja 2025 no Chapadão Ocidental Baiano, fora de AP e em aplanamento.
+- Análise de concentração do remanescente fora de AP por unidade (exclusão de unidades) registrada nas hipóteses.
+
 ## v0.11.0 — 2026-12-16
 - Exportações do GEE 02 em `dados/gee/` (WDPA versão do dia da exportação; MapBiomas C11 a cada 5 anos).
 - `scripts/analise_areas_protegidas.py`: H2a (retenção por categoria × modelado, onde está o remanescente, perda

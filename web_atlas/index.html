@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas das Chapadas do Brasil</title>
+<meta name="claude:search" content="Atlas interativo das chapadas brasileiras, em português e inglês: mapa das 41 unidades de chapada do IBGE, ficha e ranking por chapada, ocupação por soja, silvicultura e pastagem desde 1985, papel das áreas protegidas e histórias temáticas. Fundo verde-escuro, topos em amarelo, gráficos com dicas ao passar o mouse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3328;--panel:#123f32;--line:#24584a;--ink:#e8efe9;--mut:#9fb5a8;--top:#f3cf55;--esc:#e8458f;
+--nat:#7dc975;--soja:#f5b3c8;--silv:#7a5900;--past:#edde8e;--lav:#f54ca9;--mos:#ffefc3;--out:#db4d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+section{padding:34px 0}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin-bottom:10px}
+.lede{color:#cfdcd4;max-width:70ch}
+.mut{color:var(--mut)}
+button,select{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2f6352;background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--top);color:#1b1b10;border-color:var(--top)}
+button:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--top);outline-offset:2px}
+.scroll{overflow-x:auto}
+#tip{position:fixed;pointer-events:none;background:#06211a;border:1px solid #2f6352;border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.35;max-width:280px;z-index:9;display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<style>
+header{padding:20px 0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+.lang button{min-width:52px}
+</style>
+<header class="wrap">
+  <div class="top">
+    <h1 data-i="titulo">Atlas das Chapadas do Brasil</h1>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="bpt" aria-pressed="true">PT</button><button id="ben" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <p class="lede" data-i="lede">As chapadas são superfícies tabulares elevadas, de topo plano e quase sempre limitadas por escarpas. O IBGE mapeia 41 unidades de chapada no país. Aqui está onde elas estão, o que aconteceu com elas desde 1985 e o que ainda resta.</p>
+</header>
+
+<style>
+.mapa{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.mapa{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--bg);border-radius:10px;overflow:hidden;touch-action:pan-y}
+#cv{width:100%;aspect-ratio:1.2;display:block;cursor:pointer}
+#mini{position:absolute;left:10px;top:10px;width:min(26%,150px);border:1px solid #2f6352;border-radius:4px;pointer-events:none}
+#status,.st{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;pointer-events:none}
+.modos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:140px;accent-color:#f3cf55}
+.ctrl output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.5em}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px;align-items:center}
+.sw{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.nota{font-size:13px;color:var(--mut);margin-top:6px}
+.ficha{background:var(--panel);border-radius:10px;padding:18px}
+.ficha h3{font-size:24px;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:12px 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.barra{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px;margin:6px 0}
+.barra i{display:block;height:100%}
+</style>
+<section class="wrap" id="mapa-sec">
+  <div class="mapa">
+    <div>
+      <div class="modos" role="group" aria-label="Camada">
+        <button data-modo="relevo" aria-pressed="false" data-i="m_relevo">Só relevo</button>
+        <button data-modo="chapadas" aria-pressed="true" data-i="m_chap">Chapadas</button>
+        <button data-modo="uso" aria-pressed="false" data-i="m_uso">Ocupação 2025</button>
+        <button data-modo="ap" aria-pressed="false" data-i="m_ap">Proteção</button>
+      </div>
+      <div class="leg" id="legmapa" style="margin-bottom:10px"></div>
+      <div class="stage"><canvas id="cv"></canvas><div id="status"></div></div>
+      <p class="nota" data-i="nota_mapa"></p>
+    </div>
+    <aside class="ficha" id="ficha" aria-live="polite"></aside>
+  </div>
+</section>
+<style>
+.det{background:var(--panel);border-radius:10px;padding:18px}
+.det .stage{background:var(--bg)}
+#cvd{width:100%;aspect-ratio:1.6;display:block;cursor:grab}
+@media(max-width:700px){#cvd{aspect-ratio:1}}
+</style>
+<section class="wrap" id="detalhe">
+  <div class="det">
+    <div class="mut" style="font-size:14px" data-i="h_det">Detalhe da chapada</div>
+    <h2 id="tdet" style="margin:2px 0 10px"></h2>
+    <div class="modos" role="group" aria-label="Camada">
+      <button data-modo="relevo" aria-pressed="false" data-i="m_relevo">Só relevo</button>
+      <button data-modo="chapadas" aria-pressed="true" data-i="m_chap">Chapadas</button>
+      <button data-modo="uso" aria-pressed="false" data-i="m_uso">Ocupação 2025</button>
+      <button data-modo="ap" aria-pressed="false" data-i="m_ap">Proteção</button>
+    </div>
+    <div class="leg" id="legdet" style="margin-bottom:10px"></div>
+    <div class="stage"><canvas id="cvd"></canvas><canvas id="mini" aria-hidden="true"></canvas><div id="statusd" class="st"></div></div>
+    <div class="ctrl">
+      <label><span data-i="c_az">Olhando para</span> <input type="range" id="az" min="0" max="359" value="0"><output id="azv"></output></label>
+      <button id="play" aria-pressed="false" data-i="c_girar">Girar</button>
+      <label><span data-i="c_ex">Exagero</span> <input type="range" id="ex" min="2" max="80" value="15"><output id="exv"></output></label>
+      <label><span data-i="c_sp">Linhas a cada</span> <input type="range" id="sp" min="1" max="5" step="0.5" value="3"><output id="spv"></output></label>
+    </div>
+    <p class="nota" data-i="nota_det"></p>
+  </div>
+</section>
+
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.num{border-top:3px solid var(--top);padding-top:10px}
+.num b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,system-ui,sans-serif}
+.num span{color:#cfdcd4;font-size:15px}
+</style>
+<section class="wrap"><div class="nums" id="nums"></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+th[aria-sort]::after{content:" ↕";opacity:.5}
+td{padding:7px 8px;border-bottom:1px solid #18493c;vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:#15483a}tbody tr.sel{background:#1c5646}
+.minibar{display:inline-block;height:8px;border-radius:2px;background:var(--nat);vertical-align:1px;margin-right:6px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="wrap" id="ranking">
+  <h2 data-i="h_rank">As 41 chapadas</h2>
+  <p class="lede" data-i="p_rank">Ordene pela coluna que quiser; clique numa linha para ver a chapada no mapa.</p>
+  <div id="filtro" style="margin:6px 0 4px"></div>
+  <div class="scroll"><table class="stack" id="tab"></table></div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px 34px}
+.rows .r{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px;align-items:center;font-size:13px;margin:3px 0}
+.rows .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfdcd4}
+svg text{fill:var(--mut);font:12px system-ui,sans-serif}
+.chart{width:100%;display:block}
+</style>
+<section class="wrap" id="ocupacao">
+  <h2 data-i="h_oc">Soja, eucalipto ou pasto: o que ocupou as chapadas</h2>
+  <p class="lede" data-i="p_oc"></p>
+  <div class="cols">
+    <div><h3 style="font-size:17px;margin:8px 0" data-i="h_comp">Composição da área convertida em 2025</h3><div class="leg" id="legcomp"></div><div class="rows" id="comp"></div></div>
+    <div><h3 style="font-size:17px;margin:8px 0" data-i="h_cheg">Quando a soja chegou (≥ 5% da área por 3 anos)</h3><svg id="cheg" class="chart"></svg><p class="nota" data-i="n_cheg"></p></div>
+  </div>
+</section>
+
+<style>
+.dest{font:800 clamp(40px,6vw,64px)/1 Archivo,system-ui,sans-serif;color:var(--top)}
+</style>
+<section class="wrap" id="protecao">
+  <h2 data-i="h_ap">Áreas protegidas retêm — mas a maior parte do que resta está fora delas</h2>
+  <div class="cols">
+    <div>
+      <div class="dest" id="dest72"></div>
+      <p class="lede" data-i="p_ap72"></p>
+      <div class="barra" id="onde" style="height:22px"></div><div class="leg" id="legonde"></div>
+      <h3 style="font-size:17px;margin:22px 0 6px" data-i="h_ret">Vegetação nativa 1985 → 2025, por categoria e relevo</h3>
+      <svg id="ret" class="chart"></svg>
+      <p class="nota" data-i="n_ret"></p>
+    </div>
+    <div>
+      <h3 style="font-size:17px;margin:8px 0 6px" data-i="h_inv">Terra barata, depois terra cara</h3>
+      <p class="lede" data-i="p_inv" style="font-size:15px"></p>
+      <svg id="h2b" class="chart"></svg>
+      <p class="nota" data-i="n_inv"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.card{background:var(--panel);border-radius:10px;padding:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:#cfdcd4;font-size:15px;margin:0 0 8px}
+</style>
+<section class="wrap" id="historias">
+  <h2 data-i="h_hist">Histórias</h2>
+  <div class="hist">
+    <article class="card"><h3 data-i="s1_t">O relevo filtra a conversão</h3><p data-i="s1_p"></p><svg id="s1" class="chart"></svg></article>
+    <article class="card"><h3 data-i="s2_t">A chuva desenha a fronteira no Chapadão Ocidental Baiano</h3><p data-i="s2_p"></p><svg id="s2" class="chart"></svg></article>
+    <article class="card"><h3 data-i="s3_t">Jequitinhonha: chapadas de eucalipto</h3><p data-i="s3_p"></p><div class="rows" id="s3"></div></article>
+    <article class="card"><h3 data-i="s4_t">Onde se concentra o que resta sem proteção</h3><p data-i="s4_p"></p><div class="rows" id="s4"></div></article>
+  </div>
+</section>
+
+<style>
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p,details li{color:#cfdcd4;font-size:15px;max-width:80ch}
+footer{padding:26px 0 46px;color:var(--mut);font-size:13px}
+footer a{color:var(--top)}
+</style>
+<section class="wrap" id="metodo">
+  <h2 data-i="h_met">Método e limites</h2>
+  <div id="met"></div>
+</section>
+<footer class="wrap" id="rodape"></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Paleta oficial do MapBiomas (legenda da Coleção 11, mapbiomas/user-toolkit). "nativa" agrega várias classes
+// naturais e usa a cor da Formação Savânica, a mais extensa nas chapadas; "outros antrópicos" usa a de
+// "outras áreas não vegetadas". Mosaico de usos recebe hachura porque é quase igual à pastagem.
+const COR = {nativa:'#7dc975', soja:'#f5b3c8', silvicultura:'#7a5900', pastagem:'#edde8e', 'outras lavouras':'#f54ca9', 'mosaico de usos':'#ffefc3', 'outros antrópicos':'#db4d4f'};
+const FUNDO = k => k === 'mosaico de usos' ? 'repeating-linear-gradient(135deg,#ffefc3 0 3px,#8f8a6c 3px 5px)' : COR[k];
+const USOS = ['soja','silvicultura','pastagem','outras lavouras','mosaico de usos','outros antrópicos'];
+const CATS = ['fora de AP','APA','outra uso sustentável','proteção integral','terra indígena'];
+const CORCAT = {'fora de AP':'#c9d3ce','APA':'#d28e05','outra uso sustentável':'#00a888','proteção integral':'#338ced','terra indígena':'#e24d8b'};
+let L = 'pt', D = null, sel = null, modo = 'chapadas', ordem = {col:'area_km2', dir:-1};
+try { L = localStorage.getItem('atlas_lang') || 'pt'; } catch (e) {}
+const nf = (v, d = 0) => v == null ? '—' : ((r => r === 0 ? 0 : r)(Math.round(Number(v) * 10 ** d) / 10 ** d)).toLocaleString(L === 'pt' ? 'pt-BR' : 'en-US', {maximumFractionDigits:d, minimumFractionDigits:d});
+
+// ---------------- textos ----------------
+const T = {
+pt: {
+ titulo:'Atlas das Chapadas do Brasil',
+ lede:'As chapadas são superfícies tabulares elevadas, de topo plano e quase sempre limitadas por escarpas. O IBGE mapeia 41 unidades de chapada no país. Aqui está onde elas estão, o que aconteceu com elas desde 1985 e o que ainda resta.',
+ m_relevo:'Só relevo', m_chap:'Chapadas', m_uso:'Ocupação 2025', m_ap:'Proteção',
+ c_az:'Olhando para', c_girar:'Girar', c_parar:'Parar', c_ex:'Exagero', c_sp:'Linhas a cada',
+ l_topo:'topo plano (aplanamento)', l_diss:'chapada dissecada', l_esc:'escarpa (IBGE)', l_forte:'cor forte = topo plano; fraca = dissecado',
+ nota_mapa:'Cada linha é um perfil de altitude de oeste para leste, a cada 20 km, visto do sul. Clique numa chapada para abrir a ficha e o detalhe. Altitude: Copernicus GLO-30 a ~2 km; chapadas e escarpas: IBGE; uso: MapBiomas.',
+ h_det:'Detalhe da chapada',
+ nota_det:'Arraste para girar ou use o controle. Linhas a cada 1–5 km (início: 3 km); o exagero inicial é ajustado ao relevo de cada chapada. As chapadas vizinhas aparecem mais apagadas; clique numa delas para trocar. Resolução ~1,1 km: escarpas estreitas e chapadas pequenas aparecem simplificadas.',
+ h_rank:'As 41 chapadas', p_rank:'Ordene pela coluna que quiser; clique numa linha para ver a chapada no mapa.',
+ h_oc:'Soja, eucalipto ou pasto: o que ocupou as chapadas',
+ p_oc:'Em 21 das 41 chapadas a soja ocupa a maior parte da área convertida. No Jequitinhonha domina o eucalipto. No Nordeste, as chapadas foram menos convertidas e o uso principal é a pastagem.',
+ h_comp:'Composição da área convertida em 2025', h_cheg:'Quando a soja chegou (≥ 5% da área por 3 anos)',
+ n_cheg:'"≤1985": a soja já estava acima do limiar quando a série do MapBiomas começa. A data real é anterior e não pode ser medida aqui.',
+ h_ap:'Áreas protegidas retêm — mas a maior parte do que resta está fora delas',
+ p_ap72:'da vegetação nativa que resta nas chapadas está fora de áreas protegidas. Dentro delas, quase nada se perdeu desde 1985; fora, a perda foi de mais de um terço.',
+ h_ret:'Vegetação nativa 1985 → 2025, por categoria e relevo',
+ n_ret:'Aplanamento = topos planos; dissecação = terreno entalhado por drenagem (IBGE). Fora de áreas protegidas, os topos planos perderam o dobro.',
+ h_inv:'Terra barata, depois terra cara',
+ p_inv:'Antes da soja, o topo de chapadão era a terra de menor conflito, e foi ali que se criaram as primeiras unidades de conservação. A chegada da soja inverteu o valor. Unidades criadas antes dela estão quase todas sobre topo plano; as criadas depois, menos.',
+ n_inv:'Cada ponto é uma unidade de conservação com ≥ 100 ha sobre chapada. Eixo horizontal: ano de criação menos o ano em que a soja chegou a 5% do entorno de 30 km. Faixa cinza: ± 5 anos (indeterminado). Evidência preliminar: poucos casos, datas do WDPA não conferidas.',
+ h_hist:'Histórias',
+ s1_t:'O relevo filtra a conversão',
+ s1_p:'Fora de áreas protegidas, as chapadas perderam 41 pontos percentuais de vegetação nativa nos topos planos e 20 pontos no terreno dissecado. A máquina agrícola escolhe o plano.',
+ s2_t:'A chuva desenha a fronteira no Chapadão Ocidental Baiano',
+ s2_p:'De oeste para leste a chuva cai de ~1.300 para ~850 mm. Abaixo de ~950 mm quase não há soja e a vegetação nativa passa de 77%; acima de 1.200 mm, a soja ocupa mais da metade. A curva se cruza perto de 1.100 mm (topos planos, fora de áreas protegidas).',
+ s3_t:'Jequitinhonha: chapadas de eucalipto',
+ s3_p:'Nas chapadas do Jequitinhonha, a silvicultura responde por 83% da área convertida — e já estava lá em 1985. Parte da conversão é anterior ao início da série.',
+ s4_t:'Onde se concentra o que resta sem proteção',
+ s4_p:'Três unidades — Chapadão Ocidental Baiano, Chapadões do Alto Parnaíba e Cuesta de Bom Jesus do Gurguéia — guardam 46% da vegetação nativa das chapadas que está fora de áreas protegidas.',
+ h_met:'Método e limites',
+ area:'Área', nat85:'Nativa 1985', nat25:'Nativa 2025', perda:'Perda', uso:'Uso dominante', chegada:'Soja chegou', dominio:'Domínio', convertido:'Área convertida', decada:'Década de maior perda', fora:'Nativa fora de AP',
+ nome:'Chapada', pp:'p.p.', sem:'—', nunca:'não chegou',
+ bioma:'Bioma', biomas_t:'Bioma (IBGE)', e_tit:'Chapada × entorno de 10 km', e_chap:'chapada', e_anel:'entorno',
+ e_leitura:'Vegetação nativa 1985 → 2025. O entorno é o anel de 10 km em volta da unidade, sem as áreas de chapada — inclui as escarpas e as terras mais baixas vizinhas. A diferença mistura, portanto, o efeito do relevo e o da região.', e_bioma:'Biomas do entorno', perda_ent:'Perda entorno',
+ f_todos:'Todos os biomas', f_rot:'Bioma', f_nota:'O filtro inclui as chapadas com ≥ 5% da área no bioma; * marca unidades de transição (nenhum bioma com 80% ou mais).',
+ k_area:'de chapadas em {u} unidades do IBGE', k_nat:'era vegetação nativa em 1985; {v}% em 2025', k_perda:'km² de vegetação nativa perdidos desde 1985', k_fora:'do remanescente está fora de áreas protegidas',
+ ex_nome:'Nome sugere outro compartimento: para o IBGE, esta unidade está no compartimento Chapadas.',
+ rodape:'Dados: {f}. Repositório chapadas-jalapao. Números líquidos por ano; ver Método e limites.',
+ ret_aplan:'aplanamento', ret_diss:'dissecação', antes:'criada antes', depois:'criada depois', eixo_h2b:'anos entre criação e chegada da soja (negativo = antes)', eixo_aplan:'% sobre topo plano',
+ nat:'vegetação nativa', soja:'soja', chuva:'chuva média anual (mm)', perc:'% da área'
+},
+en: {
+ titulo:'Atlas of Brazil’s Chapadas',
+ lede:'Chapadas are raised tablelands: flat-topped and usually bounded by escarpments. Brazil’s geographic institute (IBGE) maps 41 chapada units. This is where they are, what has happened to them since 1985, and what is left.',
+ m_relevo:'Relief only', m_chap:'Chapadas', m_uso:'Land use 2025', m_ap:'Protection',
+ c_az:'Looking', c_girar:'Rotate', c_parar:'Stop', c_ex:'Exaggeration', c_sp:'Lines every',
+ l_topo:'flat top (planation)', l_diss:'dissected chapada', l_esc:'escarpment (IBGE)', l_forte:'strong colour = flat top; faint = dissected',
+ nota_mapa:'Each line is a west–east elevation profile, every 20 km, seen from the south. Click a chapada to open its profile and detail view. Elevation: Copernicus GLO-30 at ~2 km; chapadas and escarpments: IBGE; land use: MapBiomas.',
+ h_det:'Chapada detail',
+ nota_det:'Drag to rotate or use the slider. Lines every 1–5 km (default 3 km); the starting exaggeration is tuned to each chapada’s relief. Neighbouring chapadas are dimmed; click one to switch. Resolution ~1.1 km: narrow escarpments and small chapadas look simplified.',
+ h_rank:'The 41 chapadas', p_rank:'Sort by any column; click a row to see the chapada on the map.',
+ h_oc:'Soy, eucalyptus or pasture: what took over the chapadas',
+ p_oc:'In 21 of 41 chapadas soy covers most of the converted land. Eucalyptus dominates in Jequitinhonha. In the Northeast, chapadas were converted less and pasture is the main use.',
+ h_comp:'Make-up of converted land in 2025', h_cheg:'When soy arrived (≥ 5% of the area for 3 years)',
+ n_cheg:'"≤1985": soy was already above the threshold when the MapBiomas series starts. The actual date is earlier and cannot be measured here.',
+ h_ap:'Protected areas hold on — but most of what is left lies outside them',
+ p_ap72:'of the native vegetation left on the chapadas is outside protected areas. Inside them almost nothing was lost since 1985; outside, more than a third was.',
+ h_ret:'Native vegetation 1985 → 2025, by category and terrain',
+ n_ret:'Planation = flat tops; dissection = terrain cut by drainage (IBGE). Outside protected areas, flat tops lost twice as much.',
+ h_inv:'Cheap land, then expensive land',
+ p_inv:'Before soy, chapada tops were the least contested land, and the first protected areas went there. Soy reversed their value. Units created before it sit almost entirely on flat tops; those created after, much less so.',
+ n_inv:'Each dot is a protected area with ≥ 100 ha on a chapada. Horizontal axis: year created minus the year soy reached 5% of the 30 km surroundings. Grey band: ± 5 years (undetermined). Preliminary: few cases, WDPA dates not cross-checked.',
+ h_hist:'Stories',
+ s1_t:'Terrain filters conversion',
+ s1_p:'Outside protected areas, chapadas lost 41 percentage points of native vegetation on flat tops and 20 points on dissected terrain. Farm machinery picks the flat ground.',
+ s2_t:'Rainfall draws the frontier on the Western Bahia Chapadão',
+ s2_p:'From west to east, rainfall drops from ~1,300 to ~850 mm. Below ~950 mm there is almost no soy and native vegetation exceeds 77%; above 1,200 mm soy covers more than half. The curves cross near 1,100 mm (flat tops, outside protected areas).',
+ s3_t:'Jequitinhonha: eucalyptus chapadas',
+ s3_p:'On the Jequitinhonha chapadas, tree plantations make up 83% of converted land — and were already there in 1985. Part of the conversion predates the series.',
+ s4_t:'Where unprotected remnants concentrate',
+ s4_p:'Three units — Western Bahia Chapadão, Upper Parnaíba Chapadões and the Bom Jesus do Gurguéia Cuesta — hold 46% of the chapadas’ native vegetation outside protected areas.',
+ h_met:'Methods and limits',
+ area:'Area', nat85:'Native 1985', nat25:'Native 2025', perda:'Loss', uso:'Dominant use', chegada:'Soy arrived', dominio:'Domain', convertido:'Converted area', decada:'Decade of largest loss', fora:'Native outside PAs',
+ nome:'Chapada', pp:'pp', sem:'—', nunca:'not yet',
+ bioma:'Biome', biomas_t:'Biome (IBGE)', e_tit:'Chapada × 10 km surroundings', e_chap:'chapada', e_anel:'surroundings',
+ e_leitura:'Native vegetation 1985 → 2025. Surroundings = the 10 km ring around the unit, excluding chapada land — it includes the escarpments and neighbouring lowlands, so the difference mixes the effect of terrain with that of the region.', e_bioma:'Biomes in the surroundings', perda_ent:'Loss (surroundings)',
+ f_todos:'All biomes', f_rot:'Biome', f_nota:'The filter keeps chapadas with ≥ 5% of their area in the biome; * marks transition units (no biome at 80% or more).',
+ k_area:'of chapadas in {u} IBGE units', k_nat:'was native vegetation in 1985; {v}% in 2025', k_perda:'km² of native vegetation lost since 1985', k_fora:'of what remains is outside protected areas',
+ ex_nome:'Name suggests another landform class: IBGE places this unit in the Chapadas compartment.',
+ rodape:'Data: {f}. Repository chapadas-jalapao. Net yearly figures; see Methods and limits.',
+ ret_aplan:'planation', ret_diss:'dissection', antes:'created before', depois:'created after', eixo_h2b:'years between creation and soy arrival (negative = before)', eixo_aplan:'% on flat top',
+ nat:'native vegetation', soja:'soy', chuva:'mean annual rainfall (mm)', perc:'% of area'
+}};
+const TR = {  // rótulos de dados
+ en: {'soja':'soy','silvicultura':'tree plantation','pastagem':'pasture','outras lavouras':'other crops','mosaico de usos':'mosaic of uses','outros antrópicos':'other human uses',
+      'fora de AP':'outside PAs','APA':'Environmental Protection Area','outra uso sustentável':'other sustainable use','proteção integral':'strict protection','terra indígena':'Indigenous land',
+      'proteção integral_':'strict protection','RPPN':'private reserve (RPPN)','nativa':'native vegetation',
+      'Amazônia':'Amazon','Mata Atlântica':'Atlantic Forest','Caatinga':'Caatinga','Cerrado':'Cerrado','Pantanal':'Pantanal','Pampa':'Pampa'}
+};
+const t = k => T[L][k] ?? T.pt[k] ?? k;
+const tr = s => (L === 'en' && TR.en[s]) || s;
+
+const MET = {
+pt: [
+ ['Fontes', '<ul><li><b>Chapadas</b>: compartimento "Chapadas" do Mapeamento Geomorfológico do IBGE, escala 1:250.000, versão 2026 (2.984 polígonos, 41 unidades). Áreas medidas pela soma dos pixels de 30 m do MapBiomas.</li><li><b>Cobertura e uso</b>: MapBiomas Coleção 11 (1985–2025), versão v1, via Google Earth Engine.</li><li><b>Áreas protegidas</b>: WDPA (UNEP-WCMC/IUCN), versão do dia da exportação; designações internacionais excluídas.</li><li><b>Chuva</b>: TerraClimate, normal 1991–2020.</li></ul>'],
+ ['Definições', '<ul><li><b>Vegetação nativa</b>: classes naturais do MapBiomas (formações florestal, savânica, campestre, herbáceo-arbustiva, áreas úmidas, afloramento rochoso e afins).</li><li><b>Categorias de AP</b>: proteção integral (IUCN Ia, II, III), APA, outras de uso sustentável (FLONA, RESEX, RDS, ARIE, RPPN), terra indígena. Onde se sobrepõem, vale a mais protetiva.</li><li><b>Chegada da soja</b>: primeiro ano com soja em ≥ 5% da área por 3 anos seguidos (por unidade) ou do anel de 30 km (por unidade de conservação).</li></ul>'],
+ ['Limites', '<ul><li>Os números são <b>líquidos</b>: área por classe e ano, não transições. Desmatamento e regeneração não estão separados.</li><li>1985 não é linha de base natural: onde a ocupação é anterior (Centro-Oeste, Jequitinhonha), a perda total é maior que a medida.</li><li>A classe soja oscila entre anos (rotação, confusão com outras lavouras); alguns saltos parecem artefato de classificação.</li><li>Datas das áreas protegidas vêm do WDPA (ano do status atual) e não foram conferidas no CNUC.</li><li>A "perda esperada" das áreas protegidas usa a taxa do entorno na mesma unidade e relevo — não é um pareamento estatístico.</li><li>O gradiente de chuva é uma associação; solo, distância de cidades e cronologia da fronteira variam no mesmo sentido.</li><li>Nomes de lugar ≠ compartimento: a Chapada Diamantina e a dos Veadeiros não aparecem como unidades de chapada do IBGE; algumas unidades com nome de patamar, serra ou cuesta estão no compartimento Chapadas.</li><li>Classes novas da Coleção 11 (77 e 91) foram identificadas pela ordem da legenda oficial.</li></ul>']],
+en: [
+ ['Sources', '<ul><li><b>Chapadas</b>: "Chapadas" compartment of IBGE’s Geomorphological Mapping, 1:250,000, 2026 version (2,984 polygons, 41 units). Areas are sums of 30 m MapBiomas pixels.</li><li><b>Land cover and use</b>: MapBiomas Collection 11 (1985–2025), v1, via Google Earth Engine.</li><li><b>Protected areas</b>: WDPA (UNEP-WCMC/IUCN), version of the export date; international designations excluded.</li><li><b>Rainfall</b>: TerraClimate, 1991–2020 normal.</li></ul>'],
+ ['Definitions', '<ul><li><b>Native vegetation</b>: MapBiomas natural classes (forest, savanna, grassland, shrubland, wetlands, rocky outcrop and similar).</li><li><b>PA categories</b>: strict protection (IUCN Ia, II, III), Environmental Protection Area (APA), other sustainable use (national forests, extractive and sustainable-development reserves, ARIE, private reserves), Indigenous land. Where they overlap, the most protective wins.</li><li><b>Soy arrival</b>: first year with soy on ≥ 5% of the area for 3 consecutive years (per unit) or of a 30 km ring (per protected area).</li></ul>'],
+ ['Limits', '<ul><li>Figures are <b>net</b>: area per class and year, not transitions. Clearing and regrowth are not separated.</li><li>1985 is not a natural baseline: where occupation is older (Centre-West, Jequitinhonha), total loss exceeds what is measured.</li><li>The soy class fluctuates between years (rotation, confusion with other crops); some jumps look like classification artefacts.</li><li>Protected-area dates come from WDPA (year of current status) and were not cross-checked against Brazil’s CNUC.</li><li>The protected areas’ "expected loss" uses the surrounding rate in the same unit and terrain — not a statistical matching.</li><li>The rainfall gradient is an association; soils, distance to towns and frontier timing vary in the same direction.</li><li>Place names ≠ landform class: Chapada Diamantina and Chapada dos Veadeiros are not IBGE chapada units; some units named plateau, ridge or cuesta are in the Chapadas compartment.</li><li>New Collection 11 classes (77 and 91) were identified from the order of the official legend.</li></ul>']]
+};
+
+// ---------------- dica (tooltip) ----------------
+const tip = $('#tip');
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) { tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip');
+  tip.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+});
+
+// ---------------- mapas de linhas de crista ----------------
+// Um mesmo desenhista serve a duas vistas: o mapa nacional (fixo, olhando para o norte) e a janela de
+// detalhe da chapada escolhida (gira, muda exagero e espaçamento).
+const CL = {bg:'#0d3328', line:'#9fc2ae', top:'#f3cf55', esc:'#e8458f', ink:'#e8efe9'};
+const USO_COD = ['nativa', 'soja', 'silvicultura', 'pastagem', 'outros antrópicos'];
+const AP_COD = [null, 'proteção integral', 'APA', 'outra uso sustentável', 'terra indígena'];
+const ROSA = {pt:['norte','NNE','NE','ENE','leste','ESE','SE','SSE','sul','SSO','SO','OSO','oeste','ONO','NO','NNO'],
+              en:['north','NNE','NE','ENE','east','ESE','SE','SSE','south','SSW','SW','WSW','west','WNW','NW','NNW']};
+let destaque = false, girando = false, ult = 0, tileReq = 0;
+const VN = {cv: $('#cv'), az: () => 0, ex: () => 50, sp: () => 20000, dim: false, R: null, raf: 0};      // nacional
+const VD = {cv: $('#cvd'), mini: $('#mini'), az: () => +$('#az').value, ex: () => +$('#ex').value,
+            sp: () => +$('#sp').value * 1000, dim: true, R: null, raf: 0, seta: true};                    // detalhe
+[VN, VD].forEach(v => { v.ctx = v.cv.getContext('2d'); if (v.mini) v.mctx = v.mini.getContext('2d'); });
+
+async function inflar(b64) {
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const ds = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(ds).arrayBuffer());
+}
+async function pacote(url) {          // baixa e decodifica um pacote de relevo (nacional ou recorte)
+  const j = await (await fetch(url)).json();
+  const [zb, cod, uid, uso, ap] = await Promise.all([j.z, j.cod, j.uid_ ?? j.uid, j.uso, j.ap].map(inflar));
+  const zd = new Int16Array(zb.buffer, zb.byteOffset, zb.byteLength / 2), n = j.nx * j.ny;
+  const z = new Float32Array(n); let zmax = -1e9;
+  for (let r = 0; r < j.ny; r++) { let acc = 0; for (let c = 0; c < j.nx; c++) { const i = r * j.nx + c; acc += zd[i]; z[i] = j.zmin + acc * j.zesc; if (cod[i] !== 255 && z[i] > zmax) zmax = z[i]; } }
+  const val = []; const pas = Math.max(1, Math.floor(n / 50000)); for (let i = 0; i < n; i += pas) if (cod[i] !== 255) val.push(z[i]); val.sort((a, b) => a - b);
+  return {...j, z, cod, uid, uso, ap, zmax, zref: val[Math.floor(val.length * .02)] ?? j.zmin};
+}
+async function carregaRelevo() {
+  $('#status').textContent = L === 'pt' ? 'Carregando o relevo…' : 'Loading relief…';
+  VN.R = await pacote('relevo_nacional.json'); pintura(VN); $('#status').textContent = ''; agenda(VN);
+  carregaDetalhe(sel).catch(e => { $('#statusd').textContent = 'Erro: ' + e.message; });
+}
+async function carregaDetalhe(uid) {
+  const pedido = ++tileReq; $('#statusd').textContent = L === 'pt' ? 'Carregando o detalhe…' : 'Loading detail…';
+  const R = await pacote(`detalhe/u${uid}.json`); if (pedido !== tileReq) return;
+  VD.R = R; $('#sp').value = 3; $('#az').value = 0;
+  // exagero inicial ajustado ao relevo da chapada para linhas a cada 3 km (o recorte traz o valor para R.sp)
+  $('#ex').value = Math.max(2, Math.min(80, Math.round(R.ex * 3 / R.sp)));
+  baseMini(VD); pintura(VD); $('#statusd').textContent = ''; titDetalhe(); agenda(VD);
+}
+function titDetalhe() { const u = D.unidades.find(x => x.uid === sel); if (u) $('#tdet').textContent = u.nome; }
+
+// cores por camada: uma grade de índices refeita só quando muda a camada ou a chapada
+function pintura(v) {
+  const R = v.R; if (!R) return;
+  const {cod, uid, uso, ap} = R, n = cod.length, pinta = new Uint8Array(n), PAL = [null];
+  const k = (cor, a) => { let i = PAL.findIndex(p => p && p[0] === cor && p[1] === a); if (i < 0) { PAL.push([cor, a]); i = PAL.length - 1; } return i; };
+  for (let i = 0; i < n; i++) {
+    const c = cod[i] === 255 ? 255 : cod[i] % 200, ch = c === 1 || c === 2;
+    if (!ch || modo === 'relevo') continue;
+    const f = v.dim && uid[i] !== sel ? .45 : 1;          // no detalhe, as vizinhas ficam mais apagadas
+    if (modo === 'chapadas') pinta[i] = k(CL.top, (c === 1 ? .82 : .3) * f);
+    else if (modo === 'uso') pinta[i] = k(COR[USO_COD[uso[i]]], (c === 1 ? .9 : .5) * f);
+    else if (modo === 'ap') pinta[i] = ap[i] ? k(CORCAT[AP_COD[ap[i]]], .85 * f) : k('#c9d3ce', (c === 1 ? .55 : .3) * f);
+  }
+  v.pinta = pinta; v.PAL = PAL;
+}
+function legendaMapa() {
+  const it = modo === 'chapadas' ? [[CL.top, t('l_topo')], ['rgba(243,207,85,.35)', t('l_diss')], [CL.esc, t('l_esc')]]
+    : modo === 'uso' ? USO_COD.map(u => [COR[u], tr(u)])
+    : modo === 'ap' ? [['#c9d3ce', tr('fora de AP')], ...AP_COD.slice(1).map(c => [CORCAT[c], tr(c)])]
+    : [];
+  const h = it.map(([c, l]) => `<span><i class="sw" style="background:${c}"></i>${esc(l)}</span>`).join('') +
+    (modo === 'uso' ? `<span>${esc(t('l_forte'))}</span>` : '');
+  $('#legmapa').innerHTML = h; $('#legdet').innerHTML = h;
+}
+
+function baseMini(v) {
+  const {nx, ny, z, cod, uid, dx, dy} = v.R, off = document.createElement('canvas'); off.width = nx; off.height = ny;
+  const o = off.getContext('2d'), im = o.createImageData(nx, ny);
+  for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) {
+    const i = r * nx + c, p = i * 4;
+    if (cod[i] === 255) { im.data[p] = 10; im.data[p+1] = 42; im.data[p+2] = 33; im.data[p+3] = 255; continue; }
+    const gx = (z[r*nx + Math.min(c+1, nx-1)] - z[r*nx + Math.max(c-1, 0)]) / (2 * dx) * 8;
+    const gy = (z[Math.max(r-1, 0)*nx + c] - z[Math.min(r+1, ny-1)*nx + c]) / (2 * dy) * 8;
+    const sh = Math.max(0, (0.643 + (-gx * -0.54 + gy * 0.54)) / Math.sqrt(1 + gx * gx + gy * gy));
+    let g = 30 + sh * 120, rr = g, gg = g + 8, bb = g;
+    const ci = cod[i] % 200; if (ci === 1 || ci === 2) { const a = (ci === 1 ? .75 : .4) * (uid[i] === sel ? 1 : .5); rr = rr * (1-a) + 243 * a; gg = gg * (1-a) + 207 * a; bb = bb * (1-a) + 85 * a; }
+    im.data[p] = rr; im.data[p+1] = gg; im.data[p+2] = bb; im.data[p+3] = 255;
+  }
+  o.putImageData(im, 0, 0); v.miniBase = off;
+}
+
+function desenha(v) {
+  v.raf = 0; const R = v.R, cv = v.cv, ctx = v.ctx; if (!R || !v.pinta) return;
+  const az = v.az(), ex = v.ex(), sp = v.sp();
+  if (v === VD) { $('#azv').textContent = `${az}° · ${ROSA[L][Math.round(az / 22.5) % 16]}`; $('#exv').textContent = `${ex}×`; $('#spv').textContent = `${nf(sp / 1000, sp % 1000 ? 1 : 0)} km`; }
+  const dpr = Math.min(devicePixelRatio || 1, 2), Wc = Math.round(cv.clientWidth * dpr), Hc = Math.round(cv.clientHeight * dpr);
+  if (!Wc || !Hc) return;
+  if (cv.width !== Wc || cv.height !== Hc) { cv.width = Wc; cv.height = Hc; }
+  ctx.fillStyle = CL.bg; ctx.fillRect(0, 0, Wc, Hc);
+  const {nx, ny, dx, dy, z, cod, uid, zref, zmax} = R, pinta = v.pinta, PAL = v.PAL;
+  const phi = az * Math.PI / 180, fx = Math.sin(phi), fy = Math.cos(phi), rx = Math.cos(phi), ry = -Math.sin(phi);
+  const cx = nx * dx / 2, cy = -ny * dy / 2;
+  let umin = 1e12, umax = -1e12, dmin = 1e12, dmax = -1e12;
+  for (const [x, y] of [[0, 0], [nx*dx, 0], [0, -ny*dy], [nx*dx, -ny*dy]]) {
+    const u = (x - cx) * rx + (y - cy) * ry, d = (x - cx) * fx + (y - cy) * fy;
+    umin = Math.min(umin, u); umax = Math.max(umax, u); dmin = Math.min(dmin, d); dmax = Math.max(dmax, d);
+  }
+  const relevo = (zmax - zref) * ex * .55;
+  const s = Math.min(Wc * .98 / (umax - umin), Hc * .97 / (dmax - dmin + relevo));
+  const ox = (Wc - (umax - umin) * s) / 2, ytop = dmax + relevo, oy = (Hc - (dmax - dmin + relevo) * s) / 2;
+  const passo = Math.max(dx * .7, (umax - umin) / (Wc / 1.2)), N = Math.floor((umax - umin) / passo) + 1;
+  const X = new Float32Array(N); for (let i = 0; i < N; i++) X[i] = ox + i * passo * s;
+  const faixa = .55 * sp * s, lw = Math.max(.6, .5 * dpr), lwEsc = Math.min(lw * 3.2, Math.max(1.2, Wc / 480));
+  v.geom = {ox, passo, s, N, dpr, faixa}; v.perfis = [];
+  for (let d = dmax - sp / 2; d > dmin; d -= sp) {
+    const Y = new Float32Array(N), P = new Uint8Array(N), C = new Uint8Array(N), U = new Uint8Array(N).fill(255), V = new Uint8Array(N);
+    let algum = false;
+    for (let i = 0; i < N; i++) {
+      const u = umin + i * passo, x = cx + u * rx + d * fx, y = cy + u * ry + d * fy;
+      const col = x / dx - .5, row = -y / dy - .5;
+      if (col < 0 || row < 0 || col > nx - 1 || row > ny - 1) continue;
+      const c0 = Math.floor(col), r0 = Math.floor(row), c1 = Math.min(c0 + 1, nx - 1), r1 = Math.min(r0 + 1, ny - 1);
+      const k = Math.round(row) * nx + Math.round(col);
+      if (cod[k] === 255) continue;                       // mar
+      const a = col - c0, b = row - r0;
+      const zz = (z[r0*nx+c0] * (1-a) + z[r0*nx+c1] * a) * (1-b) + (z[r1*nx+c0] * (1-a) + z[r1*nx+c1] * a) * b;
+      Y[i] = oy + (ytop - (d + (zz - zref) * ex)) * s; P[i] = pinta[k]; C[i] = cod[k]; U[i] = uid[k]; V[i] = 1; algum = true;
+    }
+    if (!algum) continue;
+    v.perfis.push({Y, U, V});
+    let i = 0;
+    while (i < N) {
+      if (!V[i]) { i++; continue; }
+      let j = i; while (j + 1 < N && V[j + 1]) j++;
+      const xl = Math.floor(X[i]), xr = Math.ceil(X[j]);    // bordas em pixel inteiro: sem frestas
+      ctx.beginPath(); ctx.moveTo(xl, Hc); ctx.lineTo(xl, Y[i]);
+      for (let k = i; k <= j; k++) ctx.lineTo(X[k], Y[k]);
+      ctx.lineTo(xr, Y[j]); ctx.lineTo(xr, Hc); ctx.closePath(); ctx.fillStyle = CL.bg; ctx.fill();
+      let k = i;                                            // faixas coloridas, agrupadas por cor
+      while (k <= j) {
+        if (!P[k]) { k++; continue; }
+        let m = k; while (m + 1 <= j && P[m + 1] === P[k]) m++;
+        const e = Math.min(m + 1, j), [cor, al] = PAL[P[k]];
+        ctx.beginPath(); ctx.moveTo(X[k], Y[k]);
+        for (let q = k + 1; q <= e; q++) ctx.lineTo(X[q], Y[q]);
+        for (let q = e; q >= k; q--) ctx.lineTo(X[q], Y[q] + faixa);
+        ctx.closePath(); ctx.globalAlpha = al; ctx.fillStyle = cor; ctx.fill();
+        if (al > .4) { ctx.globalAlpha = Math.min(1, al + .15); ctx.strokeStyle = cor; ctx.lineWidth = lw * 1.8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(X[k], Y[k]); for (let q = k + 1; q <= e; q++) ctx.lineTo(X[q], Y[q]); ctx.stroke(); }
+        ctx.globalAlpha = 1; k = m + 1;
+      }
+      ctx.beginPath(); ctx.moveTo(X[i], Y[i]);
+      for (let q = i + 1; q <= j; q++) ctx.lineTo(X[q], Y[q]);
+      ctx.strokeStyle = CL.line; ctx.globalAlpha = .8; ctx.lineWidth = lw; ctx.stroke(); ctx.globalAlpha = 1;
+      const traco = (teste, cor, w) => {
+        let k = i;
+        while (k <= j) {
+          if (!teste(k)) { k++; continue; }
+          let m = k; while (m + 1 <= j && teste(m + 1)) m++;
+          if (m > k) { ctx.beginPath(); ctx.moveTo(X[k], Y[k]); for (let q = k + 1; q <= m; q++) ctx.lineTo(X[q], Y[q]);
+            ctx.strokeStyle = cor; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke(); }
+          k = m + 1;
+        }
+      };
+      if (modo === 'chapadas') traco(q => C[q] >= 200 && C[q] !== 255, CL.esc, lwEsc);
+      if (v === VN && destaque && sel != null) traco(q => U[q] === sel, '#ffffff', lw * 1.6);
+      i = j + 1;
+    }
+  }
+  if (v.seta) {                                             // seta de norte
+    const Rr = 22 * dpr, ax0 = Wc - 40 * dpr, ay0 = 40 * dpr, vx = -Math.sin(phi), vy = -Math.cos(phi);
+    ctx.save(); ctx.translate(ax0, ay0); ctx.strokeStyle = CL.ink; ctx.fillStyle = CL.ink; ctx.lineWidth = 2.5 * dpr;
+    ctx.beginPath(); ctx.moveTo(-vx * Rr * .7, -vy * Rr * .7); ctx.lineTo(vx * Rr * .55, vy * Rr * .55); ctx.stroke();
+    const px = -vy, py = vx;
+    ctx.beginPath(); ctx.moveTo(vx * Rr * .95, vy * Rr * .95); ctx.lineTo(vx * Rr * .45 + px * 7 * dpr, vy * Rr * .45 + py * 7 * dpr);
+    ctx.lineTo(vx * Rr * .45 - px * 7 * dpr, vy * Rr * .45 - py * 7 * dpr); ctx.closePath(); ctx.fill();
+    ctx.font = `700 ${14 * dpr}px Archivo, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('N', vx * Rr * 1.5, vy * Rr * 1.5); ctx.restore();
+  }
+  if (v.mini) desenhaMini(v, phi);
+}
+function desenhaMini(v, phi) {
+  if (!v.miniBase) return;
+  const mini = v.mini, mctx = v.mctx, R = v.R;
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(mini.clientWidth * dpr), h = Math.round(w * R.ny * R.dy / (R.nx * R.dx));
+  if (!w) return;
+  if (mini.width !== w || mini.height !== h) { mini.width = w; mini.height = h; mini.style.height = (h / dpr) + 'px'; }
+  mctx.imageSmoothingEnabled = true; mctx.drawImage(v.miniBase, 0, 0, w, h);
+  const cx = w / 2, cy = h / 2, Lm = .42 * Math.min(w, h), fx = Math.sin(phi), fy = -Math.cos(phi);
+  const ex = cx - 1.1 * Lm * fx, ey = cy - 1.1 * Lm * fy;
+  mctx.strokeStyle = '#fff'; mctx.fillStyle = '#fff'; mctx.lineWidth = 2 * dpr;
+  mctx.beginPath(); mctx.moveTo(ex, ey); mctx.lineTo(cx - .2 * Lm * fx, cy - .2 * Lm * fy); mctx.stroke();
+  mctx.beginPath(); mctx.arc(ex, ey, 3.5 * dpr, 0, Math.PI * 2); mctx.fill();
+}
+function agenda(v) { if (!v) { agenda(VN); agenda(VD); return; } if (!v.raf) v.raf = requestAnimationFrame(() => desenha(v)); }
+function desenhaMapa() { agenda(); }
+
+// qual chapada está sob o ponteiro: a primeira superfície, de frente para trás, acima do ponto
+function sob(v, e) {
+  const g = v.geom; if (!g || !v.perfis?.length) return null;
+  const r = v.cv.getBoundingClientRect(), x = (e.clientX - r.left) * g.dpr, y = (e.clientY - r.top) * g.dpr;
+  const i = Math.round((x - g.ox) / (g.passo * g.s)); if (i < 0 || i >= g.N) return null;
+  for (let p = v.perfis.length - 1; p >= 0; p--) {
+    const P = v.perfis[p]; if (!P.V[i] || P.Y[i] > y + 2 * g.dpr) continue;
+    if (y <= P.Y[i] + g.faixa && P.U[i] !== 255) return D.unidades.find(u => u.uid === P.U[i]) || null;
+    return null;
+  }
+  return null;
+}
+const dicaU = u => `<b>${esc(u.nome)}</b><br>${t('nat25')}: ${nf(u.nat2025)}% · ${t('perda')}: ${nf(u.perda_pp)} ${t('pp')}<br>${t('uso')}: ${esc(tr(u.dominante))}`;
+let arr = null;
+VD.cv.addEventListener('pointerdown', e => { arr = {x: e.clientX, az: +$('#az').value, mov: false}; });
+addEventListener('pointermove', e => {
+  if (arr) { const dxp = e.clientX - arr.x; if (Math.abs(dxp) > 5) { arr.mov = true; VD.cv.style.cursor = 'grabbing';
+    $('#az').value = ((arr.az - Math.round(dxp / VD.cv.clientWidth * 180)) % 360 + 360) % 360; agenda(VD); } return; }
+  for (const v of [VN, VD]) if (e.target === v.cv) { const u = sob(v, e); v.cv.removeAttribute('data-tip'); if (u) v.cv.setAttribute('data-tip', dicaU(u)); }
+});
+addEventListener('pointerup', e => {
+  if (e.target === VN.cv) { const u = sob(VN, e); if (u) seleciona(u.uid, false, true); }
+  else if (arr && !arr.mov && e.target === VD.cv) { const u = sob(VD, e); if (u && u.uid !== sel) seleciona(u.uid); }
+  arr = null; VD.cv.style.cursor = '';
+});
+['#az', '#ex', '#sp'].forEach(id => $(id).addEventListener('input', () => agenda(VD)));
+function gira(tm) { if (!girando) return; if (tm - ult > 60) { $('#az').value = (+$('#az').value + 2) % 360; desenha(VD); ult = tm; } requestAnimationFrame(gira); }
+$('#play').addEventListener('click', () => { girando = !girando; $('#play').setAttribute('aria-pressed', girando); $('#play').textContent = t(girando ? 'c_parar' : 'c_girar'); if (girando) requestAnimationFrame(gira); });
+document.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+  modo = b.dataset.modo; document.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.modo === modo));
+  pintura(VN); pintura(VD); legendaMapa(); agenda();
+}));
+new ResizeObserver(() => agenda(VN)).observe(VN.cv); new ResizeObserver(() => agenda(VD)).observe(VD.cv);
+
+// ---------------- ficha ----------------
+function seleciona(uid, rolar, doMapa) {
+  destaque = true; const mudou = uid !== sel;
+  sel = uid; pintura(VN); agenda(VN); ficha(); tabela(); titDetalhe();
+  if (mudou || !VD.R) carregaDetalhe(uid).catch(e => { $('#statusd').textContent = 'Erro: ' + e.message; });
+  if (rolar) $('#mapa-sec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+function barraUso(u) {
+  return `<div class="barra">${USOS.map(k => u.comp[k] > 0 ? `<i style="width:${u.comp[k]}%;background:${FUNDO(k)}" data-tip="${esc(tr(k))}: ${nf(u.comp[k])}%"></i>` : '').join('')}</div>`;
+}
+function ficha() {
+  const u = D.unidades.find(x => x.uid === sel); if (!u) return;
+  $('#ficha').innerHTML = `<h3>${esc(u.nome)}</h3>
+   <div class="mut" style="font-size:14px">${esc(u.dominio)}</div>
+   ${u.nome_sugere_outro ? `<p class="nota">${esc(t('ex_nome'))}</p>` : ''}
+   <dl class="kv">
+    ${u.biomas ? `<dt>${t('biomas_t')}</dt><dd>${listaBiomas(u.biomas)}</dd>` : ''}
+    <dt>${t('area')}</dt><dd>${nf(u.area_km2)} km²</dd>
+    <dt>${t('nat85')} → ${t('nat25')}</dt><dd>${nf(u.nat1985)}% → ${nf(u.nat2025)}%</dd>
+    <dt>${t('perda')}</dt><dd>${nf(u.perda_pp)} ${t('pp')}</dd>
+    <dt>${t('decada')}</dt><dd>${esc(u.decada)}</dd>
+    <dt>${t('chegada')}</dt><dd>${u.chegada_soja === '—' ? t('nunca') : esc(u.chegada_soja)}</dd>
+    <dt>${t('fora')}</dt><dd>${nf(u.nat_fora_ap_pct)}% (${nf(u.nat_fora_ap_km2)} km²)</dd>
+    <dt>${t('convertido')}</dt><dd>${nf(u.antropico)}%</dd>
+   </dl>
+   <div class="mut" style="font-size:13px">${t('h_comp')}</div>${barraUso(u)}
+   <div class="leg">${USOS.filter(k => u.comp[k] >= 5).map(k => `<span><i class="sw" style="background:${FUNDO(k)}"></i>${esc(tr(k))} ${nf(u.comp[k])}%</span>`).join('')}</div>
+   ${u.anel ? entorno(u) : ''}`;
+}
+const listaBiomas = b => b.filter(x => x.pct >= 1).map(x => `${esc(tr(x.bioma))} ${nf(x.pct)}%`).join(' · ');
+function entorno(u) {   // halteres 1985 → 2025: chapada e anel de 10 km, mesma escala
+  const W = 300, X = v => 92 + v / 100 * (W - 112), linhas = [[t('e_chap'), u.nat1985, u.nat2025, u.perda_pp], [t('e_anel'), u.anel.nat1985, u.anel.nat2025, u.anel.perda_pp]];
+  const g = linhas.map(([rot, a, b, p], i) => { const y = 16 + i * 30;
+    return `<g data-tip="<b>${esc(rot)}</b><br>${nf(a)}% → ${nf(b)}% · −${nf(p)} ${t('pp')}"><rect x="0" y="${y - 12}" width="${W}" height="24" fill="transparent"/>
+     <text x="84" y="${y + 4}" text-anchor="end" style="fill:#cfdcd4">${esc(rot)}</text>
+     <line x1="${X(b)}" x2="${X(a)}" y1="${y}" y2="${y}" stroke="#4f7a6c" stroke-width="3"/>
+     <circle cx="${X(a)}" cy="${y}" r="4.5" fill="none" stroke="#9fb5a8" stroke-width="1.5"/><circle cx="${X(b)}" cy="${y}" r="5.5" fill="${COR.nativa}" stroke="#123f32" stroke-width="2"/>
+     <text x="${X(b) - 9}" y="${y + 4}" text-anchor="end" style="fill:#e8efe9">${nf(b)}%</text></g>`; }).join('');
+  const ab = u.anel_biomas && u.anel_biomas.length > 1 ? `<div class="nota">${t('e_bioma')}: ${listaBiomas(u.anel_biomas)}</div>` : '';
+  return `<div class="mut" style="font-size:13px;margin-top:16px">${t('e_tit')}</div>
+   <svg viewBox="0 0 ${W} 66" style="width:100%;max-width:${W}px;display:block">${g}</svg>
+   <div class="nota">${t('e_leitura')}</div>${ab}`;
+}
+
+// ---------------- números-chave ----------------
+function numeros() {
+  const r = D.resumo;
+  const it = [[`${nf(r.area_km2)} km²`, t('k_area').replace('{u}', r.unidades)],
+              [`${nf(r.nat1985)}%`, t('k_nat').replace('{v}', nf(r.nat2025))],
+              [`${nf(r.perda_km2)}`, t('k_perda')],
+              [`${nf(r.fora_ap_pct)}%`, t('k_fora')]];
+  $('#nums').innerHTML = it.map(([v, s]) => `<div class="num"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+// ---------------- tabela ----------------
+let filtroBioma = '';
+const temBio = () => D.unidades.some(u => u.biomas);
+const COLS = () => [['nome','nome'], ...(temBio() ? [['bioma','bioma']] : []), ['area_km2','area'],['nat2025','nat25'],['perda_pp','perda'],
+                    ...(temBio() ? [['perda_ent','perda_ent']] : []), ['dominante','uso'],['chegada_soja','chegada'],['nat_fora_ap_pct','fora']];
+function filtroUI() {
+  const el = $('#filtro'); if (!temBio()) { el.innerHTML = ''; return; }
+  const bs = [...new Set(D.unidades.flatMap(u => (u.biomas || []).filter(b => b.pct >= 5).map(b => b.bioma)))].sort();
+  el.innerHTML = `<label class="mut" style="display:flex;gap:10px;align-items:center;font-size:14px">${esc(t('f_rot'))}
+    <select id="fsel"><option value="">${esc(t('f_todos'))}</option>${bs.map(b => `<option value="${esc(b)}" ${b === filtroBioma ? 'selected' : ''}>${esc(tr(b))} (${D.unidades.filter(u => (u.biomas || []).some(x => x.bioma === b && x.pct >= 5)).length})</option>`).join('')}</select></label>
+    <p class="nota">${esc(t('f_nota'))}</p>`;
+  $('#fsel').addEventListener('change', e => { filtroBioma = e.target.value; tabela(); });
+}
+function tabela() {
+  const val = (u, c) => c === 'perda_ent' ? (u.anel ? u.anel.perda_pp : -1) : c === 'bioma' ? (u.bioma || '') : u[c];
+  const v = D.unidades.filter(u => !filtroBioma || (u.biomas || []).some(x => x.bioma === filtroBioma && x.pct >= 5)).sort((a, b) => {
+    let x = val(a, ordem.col), y = val(b, ordem.col);
+    if (ordem.col === 'chegada_soja') { x = x === '≤1985' ? 1984 : x === '—' ? 9999 : +x; y = y === '≤1985' ? 1984 : y === '—' ? 9999 : +y; }
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ordem.dir;
+  });
+  $('#tab').innerHTML = `<thead><tr>${COLS().map(([c, k]) => `<th data-col="${c}" aria-sort="${ordem.col === c ? (ordem.dir > 0 ? 'ascending' : 'descending') : 'none'}">${esc(t(k))}</th>`).join('')}</tr></thead>
+  <tbody>${v.map(u => `<tr tabindex="0" data-uid="${u.uid}" class="${u.uid === sel ? 'sel' : ''}">
+   <td>${esc(u.nome)}</td>${temBio() ? `<td data-tip="${esc(listaBiomas(u.biomas || []))}">${esc(tr(u.bioma || '—'))}${u.bioma_misto ? '*' : ''}</td>` : ''}<td class="n">${nf(u.area_km2)}</td>
+   <td class="n"><i class="minibar" style="width:${Math.round(u.nat2025 * .6)}px"></i>${nf(u.nat2025)}%</td>
+   <td class="n">${nf(u.perda_pp)}</td>${temBio() ? `<td class="n">${u.anel ? nf(u.anel.perda_pp) : '—'}</td>` : ''}
+   <td><i class="sw" style="background:${FUNDO(u.dominante) || '#8a9a93'}"></i>${esc(tr(u.dominante))}</td>
+   <td class="n">${u.chegada_soja === '—' ? t('nunca') : esc(u.chegada_soja)}</td><td class="n">${nf(u.nat_fora_ap_pct)}%</td></tr>`).join('')}</tbody>`;
+}
+$('#tab').addEventListener('click', e => {
+  const th = e.target.closest('th'); if (th) { const c = th.dataset.col; ordem = {col: c, dir: ordem.col === c ? -ordem.dir : (c === 'nome' || c === 'bioma' || c === 'chegada_soja' ? 1 : -1)}; tabela(); return; }
+  const tr_ = e.target.closest('tr[data-uid]'); if (tr_) seleciona(+tr_.dataset.uid, true);
+});
+$('#tab').addEventListener('keydown', e => { const tr_ = e.target.closest('tr[data-uid]'); if (tr_ && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); seleciona(+tr_.dataset.uid, true); } });
+
+// ---------------- ocupação ----------------
+function ocupacao() {
+  $('#legcomp').innerHTML = USOS.map(k => `<span><i class="sw" style="background:${FUNDO(k)}"></i>${esc(tr(k))}</span>`).join('');
+  const v = D.unidades.filter(u => u.area_km2 >= 1000).sort((a, b) => b.comp.soja - a.comp.soja || b.comp.silvicultura - a.comp.silvicultura);
+  $('#comp').innerHTML = v.map(u => `<div class="r"><span title="${esc(u.nome)}">${esc(u.nome)}</span>${barraUso(u)}</div>`).join('');
+  // chegada da soja: um ponto por unidade (≥1000 km²) no ano de chegada
+  const svg = $('#cheg'), w = svg.clientWidth || 500;
+  const c = D.unidades.filter(u => u.area_km2 >= 1000 && u.chegada_soja !== '—')
+    .map(u => ({...u, ano: u.chegada_soja === '≤1985' ? 1985 : +u.chegada_soja})).sort((a, b) => a.ano - b.ano || b.area_km2 - a.area_km2);
+  const h = 22 * c.length + 40, x0 = Math.min(210, w * .42), X = a => x0 + (a - 1985) / 40 * (w - x0 - 16);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h);
+  let s = '';
+  for (let a = 1985; a <= 2025; a += 10) s += `<line x1="${X(a)}" x2="${X(a)}" y1="0" y2="${h - 22}" stroke="#24584a"/><text x="${X(a)}" y="${h - 6}" text-anchor="middle">${a}</text>`;
+  c.forEach((u, i) => {
+    const y = 14 + i * 22, cens = u.chegada_soja === '≤1985';
+    s += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" style="fill:#cfdcd4">${esc(u.nome.length > 30 ? u.nome.slice(0, 29) + '…' : u.nome)}</text>`;
+    s += `<g data-tip="<b>${esc(u.nome)}</b><br>${t('chegada')}: ${esc(u.chegada_soja)}<br>soja: ${nf(u.comp.soja)}% ${esc(t('convertido').toLowerCase())}">
+      <rect x="0" y="${y - 10}" width="${w}" height="20" fill="transparent"/>
+      ${cens ? `<path d="M${X(1985) + 6} ${y - 5} L${X(1985)} ${y} L${X(1985) + 6} ${y + 5}" fill="none" stroke="${COR.soja}" stroke-width="2"/>` : ''}
+      <circle cx="${X(u.ano)}" cy="${y}" r="5.5" fill="${COR.soja}" stroke="#0d3328" stroke-width="2"/></g>`;
+  });
+  svg.innerHTML = s;
+}
+
+// ---------------- proteção ----------------
+function protecao() {
+  $('#dest72').textContent = `${nf(D.resumo.fora_ap_pct)}%`;
+  const onde = Object.fromEntries(D.h2a_onde.map(r => [r.cat, r]));
+  $('#onde').innerHTML = CATS.map(c => onde[c] ? `<i style="width:${onde[c].pct_do_remanescente_2025}%;background:${CORCAT[c]}" data-tip="<b>${esc(tr(c))}</b><br>${nf(onde[c].pct_do_remanescente_2025, 1)}% · ${nf(onde[c].remanescente_km2)} km²"></i>` : '').join('');
+  $('#legonde').innerHTML = CATS.map(c => `<span><i class="sw" style="background:${CORCAT[c]}"></i>${esc(tr(c))} ${nf(onde[c]?.pct_do_remanescente_2025, 0)}%</span>`).join('');
+  // halteres: categoria × relevo
+  const svg = $('#ret'), w = svg.clientWidth || 500, x0 = Math.min(250, w * .5), X = v => x0 + v / 100 * (w - x0 - 30);
+  const linhas = []; CATS.forEach(c => ['aplanamento', 'dissecação'].forEach(m => { const r = D.h2a_mod.find(z => z.cat === c && z.mod === m); if (r) linhas.push(r); }));
+  const h = linhas.length * 22 + 34; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h);
+  let s = ''; for (let v = 0; v <= 100; v += 25) s += `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h - 20}" stroke="#24584a"/><text x="${X(v)}" y="${h - 5}" text-anchor="middle">${v}%</text>`;
+  linhas.forEach((r, i) => {
+    const y = 12 + i * 22, rot = `${tr(r.cat)} · ${r.mod === 'aplanamento' ? t('ret_aplan') : t('ret_diss')}`;
+    s += `<g data-tip="<b>${esc(rot)}</b><br>1985: ${nf(r.nativa_1985_pct)}% → 2025: ${nf(r.nativa_2025_pct)}%<br>${nf(r.area_km2)} km²">
+     <rect x="0" y="${y - 10}" width="${w}" height="20" fill="transparent"/>
+     <text x="${x0 - 8}" y="${y + 4}" text-anchor="end" style="fill:${r.mod === 'aplanamento' ? '#cfdcd4' : '#9fb5a8'}">${esc(rot)}</text>
+     <line x1="${X(r.nativa_2025_pct)}" x2="${X(r.nativa_1985_pct)}" y1="${y}" y2="${y}" stroke="#4f7a6c" stroke-width="2"/>
+     <circle cx="${X(r.nativa_1985_pct)}" cy="${y}" r="4" fill="none" stroke="#9fb5a8" stroke-width="1.5"/><circle cx="${X(r.nativa_2025_pct)}" cy="${y}" r="5" fill="${CORCAT[r.cat]}" stroke="#0d3328" stroke-width="1.5"/></g>`;
+  });
+  svg.innerHTML = s + `<text x="${x0}" y="${h - 5}" text-anchor="start" dx="-${x0 - 4}">○ 1985 · ● 2025</text>`;
+  // dispersão H2b
+  const g = $('#h2b'), W = g.clientWidth || 500, Hh = Math.round(W * .62), m = {l: 44, r: 12, t: 26, b: 40};
+  const pts = D.ucs.filter(u => u.x != null && u.aplan != null && u.grupo !== 'APA');
+  const xs = pts.map(p => p.x), xmin = Math.min(-55, ...xs), xmax = Math.max(45, ...xs);
+  const PX = v => m.l + (v - xmin) / (xmax - xmin) * (W - m.l - m.r), PY = v => m.t + (100 - v) / 100 * (Hh - m.t - m.b);
+  g.setAttribute('viewBox', `0 0 ${W} ${Hh}`); g.setAttribute('height', Hh);
+  let q = `<rect x="${PX(-5)}" y="${m.t}" width="${PX(5) - PX(-5)}" height="${Hh - m.t - m.b}" fill="#1a4639"/>`;
+  for (let v = 0; v <= 100; v += 25) q += `<line x1="${m.l}" x2="${W - m.r}" y1="${PY(v)}" y2="${PY(v)}" stroke="#24584a"/><text x="${m.l - 6}" y="${PY(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let v = -40; v <= 40; v += 20) q += `<text x="${PX(v)}" y="${Hh - m.b + 16}" text-anchor="middle">${v > 0 ? '+' + v : v}</text>`;
+  q += `<text x="${(m.l + W - m.r) / 2}" y="${Hh - 6}" text-anchor="middle">${esc(t('eixo_h2b'))}</text>`;
+  q += `<text transform="translate(12 ${(m.t + Hh - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(t('eixo_aplan'))}</text>`;
+  pts.sort((a, b) => b.ha - a.ha).forEach(p => {
+    const r = Math.max(4, Math.min(16, Math.sqrt(p.ha) / 25)), cor = p.grupo === 'proteção integral' ? '#338ced' : p.grupo === 'RPPN' ? '#e76624' : '#d28e05';
+    q += `<g data-tip="<b>${esc(p.nome)}</b><br>${esc(tr(p.grupo))} · ${p.ano}<br>${t('chegada')}: ${p.chegada}<br>${nf(p.aplan)}% ${esc(t('eixo_aplan'))} · ${nf(p.ha)} ha">
+      <circle cx="${PX(p.x)}" cy="${PY(p.aplan)}" r="${r + 6}" fill="transparent"/>
+      <circle cx="${PX(p.x)}" cy="${PY(p.aplan)}" r="${r}" fill="${cor}" fill-opacity=".85" stroke="#0d3328" stroke-width="2"/></g>`;
+  });
+  const rot = [['Parque Estadual De Mirador', 'Mirador'], ['Estação Ecológica De Uruçuí-Una', 'Uruçuí-Una'], ['Parque Nacional Grande Sertão Veredas', 'Grande Sertão Veredas'], ['Parque Nacional Das Nascentes Do Rio Parnaiba', 'Nascentes do Parnaíba']];
+  rot.forEach(([n, l]) => { const p = pts.find(z => z.nome === n); if (!p) return; const topo = p.aplan > 97;
+    q += `<text x="${PX(p.x) + (topo ? 0 : 9)}" y="${PY(p.aplan) + (topo ? -13 : -8)}" text-anchor="${topo ? 'middle' : 'start'}" style="fill:#e8efe9;font-size:11px">${l}</text>`; });
+  q += `<text x="${m.l + 4}" y="${m.t - 10}" style="fill:#cfdcd4">← ${esc(t('antes'))}</text><text x="${W - m.r}" y="${m.t - 10}" text-anchor="end" style="fill:#cfdcd4">${esc(t('depois'))} →</text>`;
+  g.innerHTML = q;
+}
+
+// ---------------- histórias ----------------
+function historias() {
+  // 1: relevo — fora de AP, aplanamento × dissecação
+  const f = D.h2a_mod.filter(r => r.cat === 'fora de AP');
+  const s1 = $('#s1'), w = s1.clientWidth || 480, X = v => 120 + v / 100 * (w - 150);
+  s1.setAttribute('viewBox', `0 0 ${w} 96`); s1.setAttribute('height', 96);
+  let s = ''; f.forEach((r, i) => { const y = 24 + i * 34, rot = r.mod === 'aplanamento' ? t('ret_aplan') : t('ret_diss');
+    s += `<g data-tip="<b>${esc(rot)}</b> · ${esc(tr('fora de AP'))}<br>1985: ${nf(r.nativa_1985_pct)}% → 2025: ${nf(r.nativa_2025_pct)}%"><rect x="0" y="${y - 14}" width="${w}" height="28" fill="transparent"/>
+    <text x="110" y="${y + 4}" text-anchor="end" style="fill:#cfdcd4">${esc(rot)}</text>
+    <line x1="${X(r.nativa_2025_pct)}" x2="${X(r.nativa_1985_pct)}" y1="${y}" y2="${y}" stroke="#4f7a6c" stroke-width="3"/>
+    <circle cx="${X(r.nativa_1985_pct)}" cy="${y}" r="6" fill="#8a9a93"/><circle cx="${X(r.nativa_2025_pct)}" cy="${y}" r="6" fill="${COR.nativa}"/>
+    <text x="${X(r.nativa_2025_pct)}" y="${y - 10}" text-anchor="middle" style="fill:#e8efe9">${nf(r.nativa_2025_pct)}%</text>
+    <text x="${X(r.nativa_1985_pct)}" y="${y - 10}" text-anchor="middle">${nf(r.nativa_1985_pct)}%</text></g>`; });
+  s1.innerHTML = s + `<text x="120" y="92">1985 ● · 2025 <tspan style="fill:${COR.nativa}">●</tspan> · ${esc(tr('fora de AP'))}</text>`;
+  // 2: gradiente de chuva
+  const s2 = $('#s2'), W = s2.clientWidth || 480, H = 200, m = {l: 36, r: 14, t: 10, b: 34};
+  const pts = D.gradiente.chuva, mm0 = 800, mm1 = 1450;
+  const PX = v => m.l + (v - mm0) / (mm1 - mm0) * (W - m.l - m.r), PY = v => m.t + (100 - v) / 100 * (H - m.t - m.b);
+  s2.setAttribute('viewBox', `0 0 ${W} ${H}`); s2.setAttribute('height', H);
+  let q = ''; for (let v = 0; v <= 100; v += 50) q += `<line x1="${m.l}" x2="${W - m.r}" y1="${PY(v)}" y2="${PY(v)}" stroke="#24584a"/><text x="${m.l - 6}" y="${PY(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let v = 900; v <= 1400; v += 100) q += `<text x="${PX(v)}" y="${H - m.b + 16}" text-anchor="middle">${nf(v)}</text>`;
+  q += `<text x="${(m.l + W) / 2}" y="${H - 4}" text-anchor="middle">${esc(t('chuva'))}</text>`;
+  [['nat', COR.nativa, t('nat')], ['soja', COR.soja, t('soja')]].forEach(([k, cor, nome]) => {
+    q += `<polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts.map(p => `${PX(p.mm)},${PY(p[k])}`).join(' ')}"/>`;
+    const u = k === 'nat' ? pts[0] : pts[pts.length - 1];
+    q += `<text x="${PX(u.mm) + (k === 'nat' ? 6 : -6)}" y="${PY(u[k]) - 8}" text-anchor="${k === 'nat' ? 'start' : 'end'}" style="fill:#e8efe9">${esc(nome)}</text>`;
+  });
+  pts.forEach(p => { q += `<g data-tip="${nf(p.mm - 25)}–${nf(p.mm + 25)} mm<br>${esc(t('nat'))}: ${nf(p.nat)}% · ${esc(t('soja'))}: ${nf(p.soja)}%<br>${nf(p.km2)} km²"><rect x="${PX(p.mm) - 9}" y="${m.t}" width="18" height="${H - m.t - m.b}" fill="transparent"/><circle cx="${PX(p.mm)}" cy="${PY(p.nat)}" r="3.5" fill="${COR.nativa}"/><circle cx="${PX(p.mm)}" cy="${PY(p.soja)}" r="3.5" fill="${COR.soja}"/></g>`; });
+  s2.innerHTML = q;
+  // 3: Jequitinhonha e vizinhas — composição
+  const jq = ['Chapadas do Jequitinhonha', 'Chapadas Cimeiras do Jequitinhonha', 'Chapadas dos Rios Jequitaí - Verde Grande', 'Chapadas do Alto Rio São Francisco'];
+  $('#s3').innerHTML = jq.map(n => D.unidades.find(u => u.nome === n)).filter(Boolean).map(u => `<div class="r"><span>${esc(u.nome)}</span>${barraUso(u)}</div>`).join('') +
+    `<div class="leg">${['silvicultura', 'pastagem', 'soja', 'outras lavouras'].map(k => `<span><i class="sw" style="background:${FUNDO(k)}"></i>${esc(tr(k))}</span>`).join('')}</div>`;
+  // 4: concentração do remanescente fora de AP
+  const tot = D.unidades.reduce((a, u) => a + u.nat_fora_ap_km2, 0);
+  const top = [...D.unidades].sort((a, b) => b.nat_fora_ap_km2 - a.nat_fora_ap_km2).slice(0, 6), mx = top[0].nat_fora_ap_km2;
+  $('#s4').innerHTML = top.map((u, i) => `<div class="r" data-tip="<b>${esc(u.nome)}</b><br>${nf(u.nat_fora_ap_km2)} km² · ${nf(100 * u.nat_fora_ap_km2 / tot, 1)}%"><span>${esc(u.nome)}</span>
+     <div style="display:flex;align-items:center;gap:8px"><i style="display:block;height:14px;border-radius:0 3px 3px 0;width:${u.nat_fora_ap_km2 / mx * 70}%;background:${i < 3 ? '#f3cf55' : '#4f7a6c'}"></i><span class="mut" style="font-size:12px;white-space:nowrap">${nf(u.nat_fora_ap_km2)} km²</span></div></div>`).join('');
+}
+
+// ---------------- método, rodapé, idioma ----------------
+function metodo() {
+  $('#met').innerHTML = MET[L].map(([h, c], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(h)}</summary>${c}</details>`).join('');
+  $('#rodape').innerHTML = esc(t('rodape').replace('{f}', D.resumo.fonte)) +
+    ' · <a href="https://www.ibge.gov.br/geociencias/informacoes-ambientais/geomorfologia.html">IBGE</a> · <a href="https://brasil.mapbiomas.org">MapBiomas</a> · <a href="https://www.protectedplanet.net">WDPA</a>';
+}
+function idioma(l) {
+  L = l; try { localStorage.setItem('atlas_lang', l); } catch (e) {}
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  document.title = t('titulo');
+  $('#bpt').setAttribute('aria-pressed', l === 'pt'); $('#ben').setAttribute('aria-pressed', l === 'en');
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  if (D) tudo();
+}
+$('#bpt').addEventListener('click', () => idioma('pt')); $('#ben').addEventListener('click', () => idioma('en'));
+function tudo() { numeros(); filtroUI(); legendaMapa(); agenda(); titDetalhe(); $('#play').textContent = t(girando ? 'c_parar' : 'c_girar'); ficha(); tabela(); ocupacao(); protecao(); historias(); metodo(); }
+let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { ocupacao(); protecao(); historias(); }, 150); });
+
+fetch('dados_atlas.json').then(r => r.json()).then(j => {
+  D = j; sel = [...D.unidades].sort((a, b) => b.area_km2 - a.area_km2)[0].uid;
+  idioma(L); carregaRelevo().catch(e => { $('#status').textContent = 'Erro: ' + e.message; });
+}).catch(e => { $('#ficha').textContent = 'Erro ao carregar os dados: ' + e.message; });
+}
+</script>
+</body>
+</html>
