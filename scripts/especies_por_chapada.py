@@ -7,19 +7,24 @@ Leva para o Atlas das Chapadas a informação de flora do projeto Espécies Amea
   D4  detecção regional — nada de cruzar ponto com pixel; a unidade é o hexágono
   D5  grade hexagonal de 40.000 ha em Albers SIRGAS 2000
   D8  base integrada GBIF + acréscimo do speciesLink
+  D12 base válida = _6, sem as cópias da mesma coleta publicadas por mais de um herbário. A _5 (usada na v0.18.0 e
+      na v0.19.0) contava essas cópias como eventos separados e quase dobrava os hexágonos padronizáveis
   D9  só plantas terrestres (coluna em_analise) e só nativas (origem = 'nativa')
   D10 padronização por cobertura (Chao & Jost 2012): corte 0,7; mínimo de 20 eventos e 10 espécies;
-      padronizável se a cobertura extrapolada ao dobro da amostra atinge 0,7
+      padronizável se a cobertura extrapolada ao dobro da amostra atinge 0,7; janela: todos os anos
   D2  categoria de ameaça das portarias do MMA, já cruzada na tabela da Flora e Funga do Brasil
 
 Atribuição às chapadas (decisão do Mario, 30/12/2026): um hexágono pertence a uma unidade quando
 ≥ 50% da sua área está nela. Unidades sem nenhum hexágono assim ficam sem dado de flora.
 
 Entradas (argumentos):
-  1  ocorrencias_flora_integrada.parquet      (projeto especies; fora do repositório, por tamanho)
-  2  hex_40k_albers.gpkg                      (grade D5)
+  1  ocorrencias_flora_integrada_6.parquet    (projeto especies; não publicada: ver ARQUIVOS_FORA_DO_REPOSITORIO.md lá)
+  2  hex_40k_albers.gpkg ou .parquet          (grade D5; o .parquet está no repositório especies, em
+                                               dados/biomas_2025/grade_regenerada/)
   3  ffb_393.434_flora_nomes_aceitos.csv      (FFB com categoria de ameaça, D2)
-Também usa dados/ibge/geom_area_chapadas_brasil.gpkg deste repositório.
+Também usa dados/ibge/geom_area_chapadas_brasil.gpkg (não versionado). Se ele faltar, o script reaproveita a atribuição
+hexágono → unidade já gravada em saida/especies_hex_chapadas.csv, que só depende da grade e das chapadas, não da
+base de ocorrências. O JSON de proveniência registra qual dos dois caminhos foi usado.
 
 Saídas:
   saida/especies_hex_chapadas.csv     um hexágono por linha (unidade, fração na chapada, métricas)
@@ -27,7 +32,7 @@ Saídas:
   saida/especies_ameacadas_chapadas.csv  espécies ameaçadas registradas por unidade (nome, família, categoria, nº de hexágonos)
   saida/especies_proveniencia.json    SHA-256 das entradas e conferências
 
-Uso: python scripts/especies_por_chapada.py <ocorrencias.parquet> <hex_40k_albers.gpkg> <ffb_nomes_aceitos.csv>
+Uso: python scripts/especies_por_chapada.py <ocorrencias.parquet> <hex_40k_albers.gpkg|.parquet> <ffb_nomes_aceitos.csv>
 """
 import os, sys, json, hashlib
 import numpy as np, pandas as pd, geopandas as gpd
@@ -41,6 +46,9 @@ S = os.path.join(BASE, "saida")
 FRAC_MIN = 0.5            # fração mínima do hexágono dentro da unidade para atribuí-lo a ela
 COB = 0.7                 # nível de cobertura (D10)
 MIN_EV, MIN_SP = 20, 10   # mínimos de eventos e de espécies (D10)
+# base de ocorrências válida no projeto especies (D12) e o total de padronizáveis que ela deve dar no país (D10)
+BASE_SHA = "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf"
+BASE_PADRONIZAVEIS = 3186
 
 def sha(p):
     h = hashlib.sha256()
@@ -82,6 +90,12 @@ def stats(x):
     return n, s, c_n, c_2n, rich
 
 def main(arq_oc, arq_hex, arq_ffb):
+    # ---------- a base é a válida? ----------
+    # Se o projeto especies publicar uma base nova, atualize BASE_SHA e BASE_PADRONIZAVEIS no bloco de parâmetros.
+    sha_oc = sha(arq_oc)
+    if sha_oc != BASE_SHA:
+        sys.exit(f"ERRO: {os.path.basename(arq_oc)} não é a base válida (D12, _6). sha256 lido: {sha_oc}")
+
     # ---------- ocorrências: plantas terrestres nativas (D9) ----------
     oc = pq.read_table(arq_oc, columns=["hex_id", "nome_aceito_ffb", "origem", "em_analise", "fonte"]).to_pandas()
     oc = oc[oc.em_analise & (oc.origem == "nativa") & oc.nome_aceito_ffb.notna()]
@@ -96,16 +110,26 @@ def main(arq_oc, arq_hex, arq_ffb):
     M = pd.DataFrame(linhas, columns=["hex_id", "eventos", "especies", "cob_obs", "cob_2n", "riqueza_07"])
     M["padronizavel"] = (M.eventos >= MIN_EV) & (M.especies >= MIN_SP) & (M.cob_2n >= COB)
     M.loc[~M.padronizavel, "riqueza_07"] = np.nan
-    print(f"hexágonos padronizáveis a {COB}: {M.padronizavel.sum():,} (KB D10, todos os anos: 5.552)")
+    print(f"hexágonos padronizáveis a {COB}: {M.padronizavel.sum():,} (KB D10, todos os anos: {BASE_PADRONIZAVEIS:,})")
+    assert M.padronizavel.sum() == BASE_PADRONIZAVEIS, "total de padronizáveis diferente do da D10: confira filtro e parâmetros"
 
     # ---------- grade e chapadas ----------
-    hexg = gpd.read_file(arq_hex)
+    hexg = gpd.read_parquet(arq_hex) if arq_hex.endswith(".parquet") else gpd.read_file(arq_hex)
     hexg = hexg[hexg.frac_brasil > 0]
-    chap = gpd.read_file(os.path.join(BASE, "dados", "ibge", "geom_area_chapadas_brasil.gpkg"))[["nm_unidade", "geometry"]]
-    chap = chap.to_crs(hexg.crs).dissolve("nm_unidade").reset_index()
-    inter = gpd.overlay(hexg[["hex_id", "area_ha", "geometry"]], chap, how="intersection", keep_geom_type=True)
-    inter["frac"] = inter.geometry.area / 1e4 / inter.area_ha
-    inter = inter.groupby(["hex_id", "nm_unidade"]).frac.sum().reset_index()
+    arq_chap = os.path.join(BASE, "dados", "ibge", "geom_area_chapadas_brasil.gpkg")
+    arq_atrib = os.path.join(S, "especies_hex_chapadas.csv")
+    if os.path.exists(arq_chap):                     # caminho completo: cruza a grade com os polígonos do IBGE
+        atribuicao = "cruzamento da grade com geom_area_chapadas_brasil.gpkg"
+        chap = gpd.read_file(arq_chap)[["nm_unidade", "geometry"]]
+        chap = chap.to_crs(hexg.crs).dissolve("nm_unidade").reset_index()
+        inter = gpd.overlay(hexg[["hex_id", "area_ha", "geometry"]], chap, how="intersection", keep_geom_type=True)
+        inter["frac"] = inter.geometry.area / 1e4 / inter.area_ha
+        inter = inter.groupby(["hex_id", "nm_unidade"]).frac.sum().reset_index()
+    else:                                            # sem os polígonos: usa a atribuição já calculada
+        atribuicao = "reaproveitada de saida/especies_hex_chapadas.csv (polígonos do IBGE ausentes)"
+        inter = pd.read_csv(arq_atrib)[["hex_id", "nm_unidade", "frac"]]
+        assert inter.hex_id.isin(hexg.hex_id).all(), "hexágono do CSV que não existe na grade: a grade mudou"
+    print("atribuição hexágono → unidade:", atribuicao)
     H = inter[inter.frac >= FRAC_MIN].merge(M, on="hex_id", how="left")
     H["eventos"] = H.eventos.fillna(0).astype(int); H["especies"] = H.especies.fillna(0).astype(int)
     H["padronizavel"] = H.padronizavel.fillna(False).astype(bool)
@@ -153,14 +177,15 @@ def main(arq_oc, arq_hex, arq_ffb):
     pd.DataFrame(A).sort_values(["unidade", "categoria", "especie"]).to_csv(
         os.path.join(S, "especies_ameacadas_chapadas.csv"), index=False)
 
-    prov = dict(entradas={os.path.basename(p): sha(p) for p in (arq_oc, arq_hex, arq_ffb)},
+    prov = dict(atribuicao=atribuicao, janela="todos os anos",
+                entradas={os.path.basename(p): sha(p) for p in (arq_oc, arq_hex, arq_ffb)},
                 filtro="em_analise & origem == 'nativa' & nome_aceito_ffb não nulo",
                 eventos=int(len(oc)), hex_padronizaveis_brasil=int(M.padronizavel.sum()),
                 referencia=dict(eventos_por_hex_mediana_brasil=ref_med, frac_hex_padronizaveis_brasil=round(ref_pad, 4)),
                 parametros=dict(FRAC_MIN=FRAC_MIN, COB=COB, MIN_EV=MIN_EV, MIN_SP=MIN_SP),
                 unidades_com_dado=len(U))
     json.dump(prov, open(os.path.join(S, "especies_proveniencia.json"), "w"), ensure_ascii=False, indent=1)
-    print(json.dumps(prov["referencia"]), f"unidades com dado: {len(U)} de {chap.nm_unidade.nunique()}")
+    print(json.dumps(prov["referencia"]), f"unidades com dado: {len(U)} de 41")
 
 if __name__ == "__main__":
     main(*sys.argv[1:4])

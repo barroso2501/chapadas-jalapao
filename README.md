@@ -24,6 +24,9 @@ scripts/
   analise_lulc_chapadas.py    10. estado e dinâmica por unidade de chapada (MapBiomas C11 via GEE)
   analise_areas_protegidas.py 11. H2a e H2b: áreas protegidas, relevo e chegada da soja
   analise_gradiente_ocidental_baiano.py 12. chuva × nativa e soja no Chapadão Ocidental Baiano
+  especies_por_chapada.py     13. flora registrada por chapada (base do projeto especies)
+  coletas_grade.py            14. camada "Coletas" na grade do relevo
+  atualizar_camada_coletas.py 15. troca só essa camada nos pacotes do Atlas, sem refazer o relevo
 gee/
   01_lulc_por_chapada.js      (GEE) área por classe MapBiomas C11 × ano × unidade de chapada
   02_areas_protegidas_chapadas.js (GEE) chapada × modelado × AP (WDPA) × período; tabela por AP
@@ -45,7 +48,8 @@ dados/
                geom_area_jalapao.gpkg (recorte de geom_area.shp, bbox -48,-12,-45,-9; NÃO versionado)
                geom_area_chapadas_brasil.gpkg (where compartime='Chapadas'; NÃO versionado)
 saida/         resultados (CSV, PNG, GeoTIFF de classes, proveniência)
-docs/          notas metodológicas e questões em aberto
+docs/          Atlas publicado (gerado) e documentos .md escritos à mão: notas metodológicas, hipóteses e
+               relação com o projeto especies
 ```
 
 ## Como reproduzir
@@ -74,6 +78,9 @@ Reprodução verificada em 2026-12-14: rodada limpa a partir dos insumos gerou C
 |---|---|---|
 | Altimetria ZN (~1", refinada do SRTM 3", EGM96) | Topodata/INPE, `data.inpe.br/bdc/data/topodata/v001/` | folhas 09S48_, 09S465, 10S48_, 10S465, 11S48_, 11S465; SHA-256 em `saida/proveniencia.json` |
 | Cobertura e uso 30 m | MapBiomas, pasta compartilhada "MapBiomas Downloads/Brazil/coverage/coverage-30m" | anos 1999, 2000, 2001, 2023; ID Drive e MD5 em `dados/mapbiomas/proveniencia_mapbiomas.json` (gerado pelo notebook) |
+| Ocorrências de flora | projeto [especies](https://github.com/barroso2501/especies), base _6 (GBIF doi:10.15468/dl.4qrtve + speciesLink) | não publicada; SHA-256 em `saida/especies_proveniencia.json` |
+| Grade de hexágonos de 40 mil ha | projeto especies, `dados/biomas_2025/grade_regenerada/hex_40k_albers.parquet` | decisão D5; SHA-256 no mesmo arquivo |
+| Flora e Funga do Brasil, com categoria de ameaça (Portaria GM/MMA nº 1.783/2026) | projeto especies, `dados/ffb_393.434_flora_nomes_aceitos.csv` | DwC-A 393.434 |
 | Declividade CPRM (SC-23) | CPRM/CEDES 2010 | usada só na inspeção inicial; não entra nos scripts |
 
 Domínio de cálculo: 48°–45° W, 9°–12° S. Recorte reportado: 47,6°–45,6° W, 9,8°–11,2° S. Grade de trabalho ~90 m
@@ -131,12 +138,15 @@ dados versionados (DVC ou equivalente) e orquestração (ex.: Makefile) — não
 ## Publicação (GitHub Pages)
 
 ```
-python scripts/dados_atlas.py          # números do Atlas
-python scripts/especies_por_chapada.py <ocorrencias.parquet> <hex_40k_albers.gpkg> <ffb_nomes_aceitos.csv>
-python scripts/coletas_grade.py <hex_40k_albers.gpkg>   # camada Coletas (antes dos ridgeline_*)
+python scripts/especies_por_chapada.py <ocorrencias_flora_integrada_6.parquet> <hex_40k_albers.parquet> <ffb_nomes_aceitos.csv>
+python scripts/coletas_grade.py <hex_40k_albers.parquet>   # camada Coletas (antes dos ridgeline_*)
+python scripts/dados_atlas.py          # números do Atlas (depois da flora, que ele lê)
 python scripts/ridgeline_nacional.py   # relevo do mapa nacional (precisa de dados/gee/grade_atlas_chapadas.tif)
 python scripts/ridgeline_detalhe.py    # recortes da janela de detalhe
-python scripts/publicar_pages.py       # monta docs/ (nunca edite docs/ à mão)
+python scripts/publicar_pages.py       # monta docs/ (não edite à mão o que não for .md)
 ```
+Se só a base de ocorrências mudar, troque os dois `ridgeline_*` por `python scripts/atualizar_camada_coletas.py`:
+ele dispensa a grade do GEE e as linhas do IBGE, que não são versionadas.
+
 No GitHub: Settings → Pages → Source "Deploy from a branch" → branch `main`, pasta `/docs`.
 O Atlas fica em `https://<usuario>.github.io/chapadas-jalapao/`.

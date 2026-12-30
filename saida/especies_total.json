@@ -2,12 +2,12 @@
  "unidades": 32,
  "hexagonos": 898,
  "hex_com_registro": 819,
- "eventos": 172381,
- "eventos_por_hex_mediana": 17.0,
+ "eventos": 144658,
+ "eventos_por_hex_mediana": 15.0,
  "especies": 8715,
  "ameacadas": 370,
  "cr": 43,
  "en": 203,
  "vu": 124,
- "pct_padronizaveis": 29.2
+ "pct_padronizaveis": 16.9
 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.20.0 — 2026-12-30
+- Flora refeita com a base de ocorrências válida do projeto especies (a _6, decisão D12). As versões 0.18.0 e 0.19.0
+  usavam a _5, que contava como eventos separados as cópias da mesma coleta publicadas por mais de um herbário.
+  No conjunto das chapadas: eventos de 172.381 para 144.658 (−16%); hexágonos padronizáveis de 29,2% para 16,9%
+  (referência nacional de 25,4% para 14,6%); mediana de eventos por hexágono de 17 para 15. Espécies (8.715) e
+  ameaçadas (370) não mudam. A mediana da riqueza padronizada por unidade sobe por dois motivos: as cópias
+  inflavam a cobertura, e o corte de 0,7 era atingido com menos coletas (nos 151 hexágonos padronizáveis nas duas
+  versões, aumento mediano de 18%); e só restam os hexágonos mais bem amostrados. Não é ganho de espécies. Cinco unidades deixam de ter riqueza na ficha, por
+  ficarem com menos de três hexágonos padronizáveis.
+- `especies_por_chapada.py` recusa uma base que não seja a válida e confere o total nacional (3.186). Ele e
+  `coletas_grade.py` passam a rodar sem os insumos não versionados, reaproveitando a atribuição hexágono → chapada.
+- Novo `scripts/atualizar_camada_coletas.py`: troca só a camada "Coletas" do Atlas. Conferido com os dados da v0.19.0:
+  reproduz as camadas antigas sem nenhuma célula diferente.
+- `publicar_pages.py`: deixou de apagar os documentos .md de docs/.
+- `gee/02`: lista de vegetação nativa igual à dos outros scripts (faltavam 7, 77 e 84). O CSV correspondente ainda é da
+  lista antiga e precisa de nova exportação.
+- Atlas: fontes informam a versão da base e a janela (todos os anos); limites dizem que registro não indica persistência.
+- `docs/relacao_com_projeto_especies.md`: o que é comum, o que difere de propósito e o que está em aberto.
+- `requirements.txt`: acrescentadas pandas, geopandas, shapely, pyarrow e pillow, que os scripts já usavam.
+
 ## v0.19.0 — 2026-12-30
 - Atlas: o painel ao lado do mapa nacional passa a mostrar o conjunto das chapadas (área, biomas, nativa,
   perda, fora de AP, composição da área convertida e flora total, com espécies contadas uma vez só).
@@ -18,7 +38,8 @@
   terrestres nativas, D8/D9) na grade hexagonal de 40 mil ha (D5). Um hexágono pertence a uma unidade quando
   ≥ 50% da sua área está nela (32 de 41 unidades têm dado). Métricas: eventos, espécies, ameaçadas
   (MMA 1.783/2026, via FFB) com lista de nomes, % de hexágonos padronizáveis e riqueza a cobertura 0,7
-  (Chao & Jost 2012). Conferência: 5.552 hexágonos padronizáveis no Brasil, igual à D10 do projeto.
+  (Chao & Jost 2012). Conferência: 5.552 hexágonos padronizáveis no Brasil, igual à D10 do projeto
+  na época (base _5; substituída na v0.20.0).
   Saídas em `saida/especies_*.csv` e `saida/especies_proveniencia.json` (SHA-256 das entradas).
 - Atlas: bloco "Flora registrada" na ficha (com referência nacional e aviso para < 5 hexágonos), coluna
   "Ameaçadas (flora)" na tabela, textos de fontes, limites e créditos.
