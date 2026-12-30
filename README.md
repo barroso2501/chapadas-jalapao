@@ -132,6 +132,8 @@ dados versionados (DVC ou equivalente) e orquestração (ex.: Makefile) — não
 
 ```
 python scripts/dados_atlas.py          # números do Atlas
+python scripts/especies_por_chapada.py <ocorrencias.parquet> <hex_40k_albers.gpkg> <ffb_nomes_aceitos.csv>
+python scripts/coletas_grade.py <hex_40k_albers.gpkg>   # camada Coletas (antes dos ridgeline_*)
 python scripts/ridgeline_nacional.py   # relevo do mapa nacional (precisa de dados/gee/grade_atlas_chapadas.tif)
 python scripts/ridgeline_detalhe.py    # recortes da janela de detalhe
 python scripts/publicar_pages.py       # monta docs/ (nunca edite docs/ à mão)

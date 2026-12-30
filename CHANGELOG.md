@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.19.0 — 2026-12-30
+- Atlas: o painel ao lado do mapa nacional passa a mostrar o conjunto das chapadas (área, biomas, nativa,
+  perda, fora de AP, composição da área convertida e flora total, com espécies contadas uma vez só).
+  Ficha e flora da chapada escolhida foram para baixo do mapa de detalhe; a lista de ameaçadas virou tabela
+  ordenável. Clique na tabela leva ao detalhe.
+- Nova camada "Coletas" nos dois mapas, com opção Eventos ou Espécies: classes logarítmicas por hexágono,
+  mesma regra de atribuição da ficha (≥ 50% da área na unidade); células fora dessa regra ficam sem cor.
+  `scripts/coletas_grade.py` gera `saida/coletas_grade.npz`; `ridgeline_nacional.py` e `ridgeline_detalhe.py`
+  incorporam as camadas cev/csp quando o arquivo existe.
+- `especies_por_chapada.py` grava `saida/especies_total.json`; `dados_atlas.py` soma composição e biomas do
+  conjunto.
+
 ## v0.18.0 — 2026-12-30
 - Flora no Atlas, a partir do projeto Espécies Ameaçadas (github.com/barroso2501/especies):
   `scripts/especies_por_chapada.py` agrega a base integrada de ocorrências (GBIF + speciesLink; plantas
