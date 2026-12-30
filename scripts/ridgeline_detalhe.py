@@ -63,6 +63,10 @@ cod[chap & (B["modelado"] != 1)] = 2
 cod[esc] += 200
 cod[mar] = 255
 
+COLETAS = os.path.join(BASE, "saida", "coletas_grade.npz")   # camada "Coletas", se já gerada
+col = dict(np.load(COLETAS)) if os.path.exists(COLETAS) else None
+if col: assert col["cev"].shape == (H, W), "coletas_grade.npz fora da grade"
+
 b64 = lambda x: base64.b64encode(gzip.compress(x.tobytes(), 9)).decode()
 sha = hashlib.sha256(open(GRADE, "rb").read()).hexdigest()
 
@@ -96,6 +100,8 @@ for u in sorted(set(np.unique(uid)) - {-1}):
                uso=b64(np.where(chap[sl], uso[sl], 255).astype("uint8")),
                ap=b64(B["cat_ap"][sl].astype("uint8")))
     pac["uid_"] = b64(np.where(chap[sl], uid[sl], 255).astype("uint8"))
+    if col:
+        pac.update({k: b64(v[sl]) for k, v in col.items()})
     f = os.path.join(SAIDA, f"u{u}.json")
     with open(f, "w") as fh: json.dump(pac, fh)
     tot += os.path.getsize(f)

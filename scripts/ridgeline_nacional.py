@@ -23,6 +23,7 @@ O que cada camada do pacote significa
   uso    classe dominante em 2025 na célula de chapada: 0 nativa, 1 soja, 2 silvicultura, 3 pastagem,
          4 outros usos; 255 = fora de chapada
   ap     categoria de área protegida: 0 fora, 1 integral, 2 APA, 3 outra uso sust., 4 TI
+  cev/csp classes de coletas (eventos/espécies) do hexágono atribuído; 255 = sem dado (coletas_grade.py)
   O sombreamento do mini-mapa é calculado na própria página a partir de z.
   Células de mar (altitude ≤ 0 e sem cobertura MapBiomas) recebem cod = 255 e z = zmin.
 """
@@ -81,6 +82,12 @@ mar = (z <= 0) & (soma_cob == 0)
 uid = moda_valida(B["uid"], -1)
 mod = moda_valida(np.where(B["uid"] >= 0, B["modelado"], 0), 0)
 ap = moda_valida(B["cat_ap"], 0)
+# camada "Coletas" (scripts/coletas_grade.py), se já gerada: classe de eventos e de espécies do hexágono
+COLETAS = os.path.join(BASE, "saida", "coletas_grade.npz")
+col = None
+if os.path.exists(COLETAS):
+    cz = np.load(COLETAS)
+    col = {k: moda_valida(cz[k][:H, :W].astype("int32"), 255) for k in ("cev", "csp")}
 nat, soja, silv, past = (media(B[k].astype(float)) for k in ("nat2025", "soja2025", "silv2025", "past2025"))
 outros = np.clip(100 - nat - soja - silv - past, 0, 100)
 uso = np.argmax(np.stack([nat, soja, silv, past, outros]), axis=0)
@@ -110,6 +117,7 @@ pacote = dict(
     sha256_grade=hashlib.sha256(open(GRADE, "rb").read()).hexdigest(),
     z=b64(zd), cod=b64(cod), uid=b64(u8(np.where(chap, uid, 255))),
     uso=b64(u8(np.where(chap, uso, 255))), ap=b64(u8(ap)),
+    **({k: b64(u8(np.where(chap, v, 255))) for k, v in col.items()} if col else {}),
 )
 with open(SAIDA, "w") as f:
     json.dump(pacote, f)

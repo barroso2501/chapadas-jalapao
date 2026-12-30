@@ -97,6 +97,7 @@ if os.path.exists(ARQ_SP):
     pv = json.load(open(os.path.join(S, "especies_proveniencia.json"), encoding="utf-8"))
     flora_ref = dict(ev_med_brasil=pv["referencia"]["eventos_por_hex_mediana_brasil"],
                      pct_pad_brasil=r1(100 * pv["referencia"]["frac_hex_padronizaveis_brasil"]))
+    flora_ref["total"] = json.load(open(os.path.join(S, "especies_total.json"), encoding="utf-8"))
 else:
     print("especies_por_chapada.csv ausente: Atlas sem flora")
 
@@ -128,6 +129,17 @@ gr = pd.read_csv(os.path.join(S, "gradiente_ocidental_baiano_tabela.csv"), heade
 gr = gr["fora_ap_aplanamento"]; gr = gr[gr.area_km2 >= 100]
 gradiente = dict(chuva=[dict(mm=int(i) + 25, nat=r1(r.nativa_pct), soja=r1(r.soja_pct), km2=round(r.area_km2)) for i, r in gr.iterrows()],
                  lon=pd.read_csv(os.path.join(G, "chuva_por_longitude_ocidental_baiano.csv")).sort_values("lon").round(1).to_dict("records"))
+
+# composição da área convertida e biomas do conjunto das chapadas (ponderados pela área de cada unidade)
+conv = {k: 0.0 for k in unidades[0]["comp"]}; bio_tot = {}
+for u in unidades:
+    a_conv = u["area_km2"] * u["antropico"] / 100
+    for k, v in u["comp"].items(): conv[k] += a_conv * v / 100
+    for b in u.get("biomas") or []: bio_tot[b["bioma"]] = bio_tot.get(b["bioma"], 0) + u["area_km2"] * b["pct"] / 100
+tc, tb = sum(conv.values()), sum(bio_tot.values())
+resumo["comp"] = {k: r1(100 * v / tc) for k, v in conv.items()}
+resumo["antropico_km2"] = round(tc)
+resumo["biomas"] = [{"bioma": k, "pct": r1(100 * v / tb)} for k, v in sorted(bio_tot.items(), key=lambda x: -x[1])] if tb else []
 
 dados = dict(resumo=resumo, unidades=unidades, h2a=h2a, h2a_mod=h2a_mod, h2a_onde=h2a_onde, h2a_evitada=h2a_ev,
              ucs=ucs, gradiente=gradiente, flora_ref=flora_ref)

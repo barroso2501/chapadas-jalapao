@@ -140,6 +140,16 @@ def main(arq_oc, arq_hex, arq_ffb):
                       pct_padronizaveis=round(100 * g.padronizavel.mean(), 1),
                       riqueza_07_mediana=float(g.riqueza_07.median()) if g.padronizavel.any() else None))
     pd.DataFrame(U).to_csv(os.path.join(S, "especies_por_chapada.csv"), index=False)
+
+    # total das chapadas (todas as unidades juntas; espécies contadas uma vez só)
+    spt = oc_h.nome_aceito_ffb.unique(); amt = [n for n in spt if n in ameac.index]
+    catt = pd.Series([ameac.loc[n].categoria_ameaca for n in amt], dtype=object)
+    total = dict(unidades=len(U), hexagonos=int(len(H)), hex_com_registro=int((H.eventos > 0).sum()),
+                 eventos=int(H.eventos.sum()), eventos_por_hex_mediana=float(H.eventos.median()),
+                 especies=int(len(spt)), ameacadas=len(amt), cr=int(catt.str.startswith("CR").sum()),
+                 en=int((catt == "EN").sum()), vu=int((catt == "VU").sum()),
+                 pct_padronizaveis=round(100 * H.padronizavel.mean(), 1))
+    json.dump(total, open(os.path.join(S, "especies_total.json"), "w"), ensure_ascii=False, indent=1)
     pd.DataFrame(A).sort_values(["unidade", "categoria", "especie"]).to_csv(
         os.path.join(S, "especies_ameacadas_chapadas.csv"), index=False)
 
