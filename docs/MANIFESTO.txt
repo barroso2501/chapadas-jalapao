@@ -1,9 +1,9 @@
-Atlas das Chapadas do Brasil — versão 0.17.0
-gerado em 2026-12-17T14:45:41 por scripts/publicar_pages.py
+Atlas das Chapadas do Brasil — versão 0.18.0
+gerado em 2026-12-30T13:32:18 por scripts/publicar_pages.py
 
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
-33c2a18dde4e7af7bcbe3e102d34cf7f7b3fc11b3a7d29950d672843239c240d  dados_atlas.json
-3baa4380a026c5e1e25edd189302f8f53909042715a97fbbdadee43fc0ace51c  index.html
+5dfcb8505b001cd4cd2ca7363cdfcd38034ed964eb45dac3296c9d9964958ea9  dados_atlas.json
+38f0e2ccaacc6c30b0c7ebf5e5d63d5acad4cd6ebdc61f5698929936e429cf93  index.html
 d6eec3abfb3c256852e28edfd14211189c5195e53137f2f524353c9cf23ab345  relevo_nacional.json
 678776ee11b150a100278578b4965bf5042f532a7311f1017c52958abae0c1f4  detalhe/u0.json
 0e290bcf54f5a5b12779123bdd9d9609ebc2a2d0eb458cdfa0ca030d6aac48e4  detalhe/u1.json
