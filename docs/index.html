@@ -79,18 +79,22 @@ header h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
         <button data-modo="chapadas" aria-pressed="true" data-i="m_chap">Chapadas</button>
         <button data-modo="uso" aria-pressed="false" data-i="m_uso">Ocupação 2025</button>
         <button data-modo="ap" aria-pressed="false" data-i="m_ap">Proteção</button>
+        <button data-modo="coletas" aria-pressed="false" data-i="m_col">Coletas</button>
       </div>
       <div class="leg" id="legmapa" style="margin-bottom:10px"></div>
       <div class="stage"><canvas id="cv"></canvas><div id="status"></div></div>
       <p class="nota" data-i="nota_mapa"></p>
     </div>
-    <aside class="ficha" id="ficha" aria-live="polite"></aside>
+    <aside class="ficha" id="geral"></aside>
   </div>
 </section>
 <style>
 .det{background:var(--panel);border-radius:10px;padding:18px}
 .det .stage{background:var(--bg)}
 #cvd{width:100%;aspect-ratio:1.6;display:block;cursor:grab}
+.detcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.detcols .ficha{background:#0f382c}
+.tam th{cursor:pointer}
 @media(max-width:700px){#cvd{aspect-ratio:1}}
 </style>
 <section class="wrap" id="detalhe">
@@ -102,6 +106,7 @@ header h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
       <button data-modo="chapadas" aria-pressed="true" data-i="m_chap">Chapadas</button>
       <button data-modo="uso" aria-pressed="false" data-i="m_uso">Ocupação 2025</button>
       <button data-modo="ap" aria-pressed="false" data-i="m_ap">Proteção</button>
+      <button data-modo="coletas" aria-pressed="false" data-i="m_col">Coletas</button>
     </div>
     <div class="leg" id="legdet" style="margin-bottom:10px"></div>
     <div class="stage"><canvas id="cvd"></canvas><canvas id="mini" aria-hidden="true"></canvas><div id="statusd" class="st"></div></div>
@@ -112,6 +117,10 @@ header h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
       <label><span data-i="c_sp">Linhas a cada</span> <input type="range" id="sp" min="1" max="5" step="0.5" value="3"><output id="spv"></output></label>
     </div>
     <p class="nota" data-i="nota_det"></p>
+    <div class="detcols">
+      <div class="ficha" id="ficha" aria-live="polite"></div>
+      <div class="ficha" id="flora"></div>
+    </div>
   </div>
 </section>
 
@@ -210,7 +219,7 @@ footer a{color:var(--top)}
 
 <script>
 {
-const VERSAO = '0.18.0', REPO = 'https://github.com/barroso2501/chapadas-jalapao';   // preenchidos por scripts/publicar_pages.py
+const VERSAO = '0.19.0', REPO = 'https://github.com/barroso2501/chapadas-jalapao';   // preenchidos por scripts/publicar_pages.py
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Paleta oficial do MapBiomas (legenda da Coleção 11, mapbiomas/user-toolkit). "nativa" agrega várias classes
@@ -233,7 +242,7 @@ pt: {
  m_relevo:'Só relevo', m_chap:'Chapadas', m_uso:'Ocupação 2025', m_ap:'Proteção',
  c_az:'Olhando para', c_girar:'Girar', c_parar:'Parar', c_ex:'Exagero', c_sp:'Linhas a cada',
  l_topo:'topo plano (aplanamento)', l_diss:'chapada dissecada', l_esc:'escarpa (IBGE)', l_forte:'cor forte = topo plano; fraca = dissecado',
- nota_mapa:'Cada linha é um perfil de altitude de oeste para leste, a cada 20 km, visto do sul. Clique numa chapada para abrir a ficha e o detalhe. Altitude: Copernicus GLO-30 a ~2 km; chapadas e escarpas: IBGE; uso: MapBiomas.',
+ nota_mapa:'Cada linha é um perfil de altitude de oeste para leste, a cada 20 km, visto do sul. Clique numa chapada para ver a ficha, a flora e o relevo em detalhe, abaixo. Altitude: Copernicus GLO-30 a ~2 km; chapadas e escarpas: IBGE; uso: MapBiomas.',
  h_det:'Detalhe da chapada',
  nota_det:'Arraste para girar ou use o controle. Linhas a cada 1–5 km (início: 3 km); o exagero inicial é ajustado ao relevo de cada chapada. As chapadas vizinhas aparecem mais apagadas; clique numa delas para trocar. Resolução ~1,1 km: escarpas estreitas e chapadas pequenas aparecem simplificadas.',
  h_rank:'As 41 chapadas', p_rank:'Ordene pela coluna que quiser; clique numa linha para ver a chapada no mapa.',
@@ -262,6 +271,10 @@ pt: {
  nome:'Chapada', pp:'p.p.', sem:'—', nunca:'não chegou',
  bioma:'Bioma', biomas_t:'Bioma (IBGE)', e_tit:'Chapada × entorno de 10 km', e_chap:'chapada', e_anel:'entorno',
  e_leitura:'Vegetação nativa 1985 → 2025. O entorno é o anel de 10 km em volta da unidade, sem as áreas de chapada — inclui as escarpas e as terras mais baixas vizinhas. A diferença mistura, portanto, o efeito do relevo e o da região.', e_bioma:'Biomas do entorno', perda_ent:'Perda entorno',
+ m_col:'Coletas', l_ev:'Eventos', l_sp:'Espécies', col_med:'Medida', l_zero:'nenhum registro', l_semdado:'sem cor: hexágono com menos de metade da área na chapada',
+ g_tit:'As chapadas em conjunto', g_sub:'{u} unidades do compartimento Chapadas (IBGE)', g_perda:'Vegetação nativa perdida', g_fora:'Remanescente fora de AP',
+ g_fl_sub:'{u} unidades com hexágonos atribuídos', g_nota:'Escolha uma chapada no mapa ou na tabela para ver a ficha, a flora e o relevo em detalhe, abaixo.',
+ fl_c_sp:'Espécie', fl_c_fam:'Família', fl_c_cat:'Categoria', fl_c_hex:'Hex.',
  fl_tit:'Flora registrada', fl_sub:'hexágonos de 400 km² com metade ou mais da área na chapada', fl_hex:'Hexágonos (com registro)', fl_ev:'Eventos de coleta', fl_evmed:'Eventos por hexágono (mediana)', fl_br:'Brasil', fl_sp:'Espécies nativas', fl_am:'Espécies ameaçadas', fl_pad:'Hexágonos comparáveis (cobertura 0,7)', fl_riq:'Riqueza padronizada (mediana)',
  fl_poucos:'Poucos hexágonos: leitura frágil, e parte dos registros pode vir do entorno (escarpas, vales).', fl_sem:'Unidade pequena demais para a grade de 400 km²: sem dado de flora.', fl_lista:'Espécies ameaçadas registradas', fl_nhex:'hex.', fl_col:'Ameaçadas (flora)',
  fl_nota:'Plantas terrestres nativas (GBIF + speciesLink); categoria das portarias do MMA. Registro não é distribuição: mostra onde houve coleta.',
@@ -278,7 +291,7 @@ en: {
  m_relevo:'Relief only', m_chap:'Chapadas', m_uso:'Land use 2025', m_ap:'Protection',
  c_az:'Looking', c_girar:'Rotate', c_parar:'Stop', c_ex:'Exaggeration', c_sp:'Lines every',
  l_topo:'flat top (planation)', l_diss:'dissected chapada', l_esc:'escarpment (IBGE)', l_forte:'strong colour = flat top; faint = dissected',
- nota_mapa:'Each line is a west–east elevation profile, every 20 km, seen from the south. Click a chapada to open its profile and detail view. Elevation: Copernicus GLO-30 at ~2 km; chapadas and escarpments: IBGE; land use: MapBiomas.',
+ nota_mapa:'Each line is a west–east elevation profile, every 20 km, seen from the south. Click a chapada to see its profile, flora and detailed relief below. Elevation: Copernicus GLO-30 at ~2 km; chapadas and escarpments: IBGE; land use: MapBiomas.',
  h_det:'Chapada detail',
  nota_det:'Drag to rotate or use the slider. Lines every 1–5 km (default 3 km); the starting exaggeration is tuned to each chapada’s relief. Neighbouring chapadas are dimmed; click one to switch. Resolution ~1.1 km: narrow escarpments and small chapadas look simplified.',
  h_rank:'The 41 chapadas', p_rank:'Sort by any column; click a row to see the chapada on the map.',
@@ -307,6 +320,10 @@ en: {
  nome:'Chapada', pp:'pp', sem:'—', nunca:'not yet',
  bioma:'Biome', biomas_t:'Biome (IBGE)', e_tit:'Chapada × 10 km surroundings', e_chap:'chapada', e_anel:'surroundings',
  e_leitura:'Native vegetation 1985 → 2025. Surroundings = the 10 km ring around the unit, excluding chapada land — it includes the escarpments and neighbouring lowlands, so the difference mixes the effect of terrain with that of the region.', e_bioma:'Biomes in the surroundings', perda_ent:'Loss (surroundings)',
+ m_col:'Collections', l_ev:'Events', l_sp:'Species', col_med:'Measure', l_zero:'no records', l_semdado:'no colour: hexagon with less than half its area on the chapada',
+ g_tit:'All chapadas together', g_sub:'{u} units of IBGE’s Chapadas compartment', g_perda:'Native vegetation lost', g_fora:'Remnant outside PAs',
+ g_fl_sub:'{u} units with assigned hexagons', g_nota:'Pick a chapada on the map or in the table to see its profile, flora and detailed relief below.',
+ fl_c_sp:'Species', fl_c_fam:'Family', fl_c_cat:'Category', fl_c_hex:'Hex.',
  fl_tit:'Recorded flora', fl_sub:'400 km² hexagons with half or more of their area on the chapada', fl_hex:'Hexagons (with records)', fl_ev:'Collection events', fl_evmed:'Events per hexagon (median)', fl_br:'Brazil', fl_sp:'Native species', fl_am:'Threatened species', fl_pad:'Comparable hexagons (coverage 0.7)', fl_riq:'Standardised richness (median)',
  fl_poucos:'Few hexagons: weak reading, and some records may come from the surroundings (escarpments, valleys).', fl_sem:'Unit too small for the 400 km² grid: no flora data.', fl_lista:'Threatened species recorded', fl_nhex:'hex.', fl_col:'Threatened (flora)',
  fl_nota:'Native land plants (GBIF + speciesLink); categories from Brazil’s official (MMA) lists. A record is not a distribution: it shows where collecting happened.',
@@ -355,6 +372,10 @@ document.addEventListener('pointermove', e => {
 // detalhe da chapada escolhida (gira, muda exagero e espaçamento).
 const CL = {bg:'#0d3328', line:'#9fc2ae', top:'#f3cf55', esc:'#e8458f', ink:'#e8efe9'};
 const USO_COD = ['nativa', 'soja', 'silvicultura', 'pastagem', 'outros antrópicos'];
+// camada Coletas: classes logarítmicas por hexágono (scripts/coletas_grade.py); azul sequencial, escuro = pouco
+const RAMPA = ['#c9d3ce', '#1757ac', '#338ced', '#84b9f3', '#cce3fd'];
+const CL_EV = [null, '1–9', '10–99', '100–999', '≥ 1.000'], CL_SP = [null, '1–9', '10–49', '50–199', '≥ 200'];
+let medida = 'ev';
 const AP_COD = [null, 'proteção integral', 'APA', 'outra uso sustentável', 'terra indígena'];
 const ROSA = {pt:['norte','NNE','NE','ENE','leste','ESE','SE','SSE','sul','SSO','SO','OSO','oeste','ONO','NO','NNO'],
               en:['north','NNE','NE','ENE','east','ESE','SE','SSE','south','SSW','SW','WSW','west','WNW','NW','NNW']};
@@ -372,11 +393,12 @@ async function inflar(b64) {
 async function pacote(url) {          // baixa e decodifica um pacote de relevo (nacional ou recorte)
   const j = await (await fetch(url)).json();
   const [zb, cod, uid, uso, ap] = await Promise.all([j.z, j.cod, j.uid_ ?? j.uid, j.uso, j.ap].map(inflar));
+  const [cev, csp] = j.cev ? await Promise.all([j.cev, j.csp].map(inflar)) : [null, null];   // camada Coletas
   const zd = new Int16Array(zb.buffer, zb.byteOffset, zb.byteLength / 2), n = j.nx * j.ny;
   const z = new Float32Array(n); let zmax = -1e9;
   for (let r = 0; r < j.ny; r++) { let acc = 0; for (let c = 0; c < j.nx; c++) { const i = r * j.nx + c; acc += zd[i]; z[i] = j.zmin + acc * j.zesc; if (cod[i] !== 255 && z[i] > zmax) zmax = z[i]; } }
   const val = []; const pas = Math.max(1, Math.floor(n / 50000)); for (let i = 0; i < n; i += pas) if (cod[i] !== 255) val.push(z[i]); val.sort((a, b) => a - b);
-  return {...j, z, cod, uid, uso, ap, zmax, zref: val[Math.floor(val.length * .02)] ?? j.zmin};
+  return {...j, z, cod, uid, uso, ap, cev, csp, zmax, zref: val[Math.floor(val.length * .02)] ?? j.zmin};
 }
 async function carregaRelevo() {
   $('#status').textContent = L === 'pt' ? 'Carregando o relevo…' : 'Loading relief…';
@@ -405,6 +427,7 @@ function pintura(v) {
     if (modo === 'chapadas') pinta[i] = k(CL.top, (c === 1 ? .82 : .3) * f);
     else if (modo === 'uso') pinta[i] = k(COR[USO_COD[uso[i]]], (c === 1 ? .9 : .5) * f);
     else if (modo === 'ap') pinta[i] = ap[i] ? k(CORCAT[AP_COD[ap[i]]], .85 * f) : k('#c9d3ce', (c === 1 ? .55 : .3) * f);
+    else if (modo === 'coletas' && R.cev) { const q = (medida === 'sp' ? R.csp : R.cev)[i]; if (q !== 255) pinta[i] = k(RAMPA[q], (q ? .9 : .35) * f); }
   }
   v.pinta = pinta; v.PAL = PAL;
 }
@@ -412,10 +435,15 @@ function legendaMapa() {
   const it = modo === 'chapadas' ? [[CL.top, t('l_topo')], ['rgba(243,207,85,.35)', t('l_diss')], [CL.esc, t('l_esc')]]
     : modo === 'uso' ? USO_COD.map(u => [COR[u], tr(u)])
     : modo === 'ap' ? [['#c9d3ce', tr('fora de AP')], ...AP_COD.slice(1).map(c => [CORCAT[c], tr(c)])]
+    : modo === 'coletas' ? RAMPA.map((c, q) => [q ? c : 'rgba(201,211,206,.4)', q ? (medida === 'sp' ? CL_SP : CL_EV)[q] : t('l_zero')])
     : [];
   const h = it.map(([c, l]) => `<span><i class="sw" style="background:${c}"></i>${esc(l)}</span>`).join('') +
     (modo === 'uso' ? `<span>${esc(t('l_forte'))}</span>` : '');
-  $('#legmapa').innerHTML = h; $('#legdet').innerHTML = h;
+  const tg = modo === 'coletas' ? `<span role="group" aria-label="${esc(t('col_med'))}" style="display:inline-flex;gap:6px">${[['ev', t('l_ev')], ['sp', t('l_sp')]].map(([m, l]) =>
+      `<button class="med" data-med="${m}" aria-pressed="${medida === m}" style="min-height:32px;padding:0 10px;font-size:13px">${esc(l)}</button>`).join('')}</span>` : '';
+  const nota = modo === 'coletas' ? `<span>${esc(t('l_semdado'))}</span>` : '';
+  $('#legmapa').innerHTML = tg + h + nota; $('#legdet').innerHTML = tg + h + nota;
+  document.querySelectorAll('.med').forEach(b => b.onclick = () => { medida = b.dataset.med; pintura(VN); pintura(VD); legendaMapa(); agenda(); });
 }
 
 function baseMini(v) {
@@ -579,7 +607,7 @@ function seleciona(uid, rolar, doMapa) {
   destaque = true; const mudou = uid !== sel;
   sel = uid; pintura(VN); agenda(VN); ficha(); tabela(); titDetalhe();
   if (mudou || !VD.R) carregaDetalhe(uid).catch(e => { $('#statusd').textContent = 'Erro: ' + e.message; });
-  if (rolar) $('#mapa-sec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  if (rolar) $('#detalhe').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
 function barraUso(u) {
   return `<div class="barra">${USOS.map(k => u.comp[k] > 0 ? `<i style="width:${u.comp[k]}%;background:${FUNDO(k)}" data-tip="${esc(tr(k))}: ${nf(u.comp[k])}%"></i>` : '').join('')}</div>`;
@@ -601,17 +629,18 @@ function ficha() {
    </dl>
    <div class="mut" style="font-size:13px">${t('h_comp')}</div>${barraUso(u)}
    <div class="leg">${USOS.filter(k => u.comp[k] >= 5).map(k => `<span><i class="sw" style="background:${FUNDO(k)}"></i>${esc(tr(k))} ${nf(u.comp[k])}%</span>`).join('')}</div>
-   ${u.anel ? entorno(u) : ''}
-   ${flora(u)}`;
+   ${u.anel ? entorno(u) : ''}`;
+  $('#flora').innerHTML = flora(u); ordenaAmeac();
 }
-function flora(u) {    // flora registrada, agregada por hexágono (projeto Espécies Ameaçadas, D4/D5)
-  if (!('flora' in u)) return '';
-  const cab = `<div class="mut" style="font-size:13px;margin-top:18px">${t('fl_tit')} · ${t('fl_sub')}</div>`;
+function flora(u) {    // flora registrada da chapada escolhida, agregada por hexágono (projeto Espécies Ameaçadas, D4/D5)
+  if (!u || !('flora' in u)) return '';
+  const cab = `<h3 style="font-size:20px">${t('fl_tit')}</h3><div class="mut" style="font-size:13px">${t('fl_sub')}</div>`;
   const f = u.flora; if (!f) return cab + `<p class="nota">${t('fl_sem')}</p>`;
   const R = D.flora_ref || {};
-  const lista = f.lista.length ? `<details style="padding:6px 0;border:0"><summary style="font-size:14px">${t('fl_lista')} (${f.lista.length})</summary>
-     <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;max-height:260px;overflow:auto">${f.lista.map(([n, fam, c, h]) =>
-       `<li><i>${esc(n)}</i> — ${esc(fam)} · <b>${esc(c)}</b> · ${h} ${t('fl_nhex')}</li>`).join('')}</ul></details>` : '';
+  const tab = f.lista.length ? `<div class="mut" style="font-size:13px;margin-top:12px">${t('fl_lista')} (${f.lista.length})</div>
+    <div style="max-height:340px;overflow:auto;margin-top:4px"><table class="tam"><thead><tr>
+      ${[['n', 'fl_c_sp'], ['f', 'fl_c_fam'], ['c', 'fl_c_cat'], ['h', 'fl_c_hex']].map(([c, k]) => `<th data-am="${c}">${esc(t(k))}</th>`).join('')}
+    </tr></thead><tbody id="tam"></tbody></table></div>` : '';
   return cab + `<dl class="kv">
     <dt>${t('fl_hex')}</dt><dd>${f.hex} (${f.hex_reg})</dd>
     <dt>${t('fl_evmed')}</dt><dd>${nf(f.ev_med)} <span class="mut" style="font-weight:400">· ${t('fl_br')} ${nf(R.ev_med_brasil)}</span></dd>
@@ -620,7 +649,45 @@ function flora(u) {    // flora registrada, agregada por hexágono (projeto Esp�
     <dt>${t('fl_am')}</dt><dd>${f.ameacadas}${f.ameacadas ? ` <span class="mut" style="font-weight:400">· CR ${f.cr} · EN ${f.en} · VU ${f.vu}</span>` : ''}</dd>
     <dt>${t('fl_pad')}</dt><dd>${nf(f.pct_pad)}% <span class="mut" style="font-weight:400">· ${t('fl_br')} ${nf(R.pct_pad_brasil)}%</span></dd>
     ${f.riq07 != null ? `<dt>${t('fl_riq')}</dt><dd>${nf(f.riq07)}</dd>` : ''}
-   </dl>${f.hex < 5 ? `<p class="nota">${t('fl_poucos')}</p>` : ''}${lista}<p class="nota">${t('fl_nota')}</p>`;
+   </dl>${f.hex < 5 ? `<p class="nota">${t('fl_poucos')}</p>` : ''}${tab}<p class="nota">${t('fl_nota')}</p>`;
+}
+let ordAm = {c: 'c', dir: 1};
+const CAT_ORD = c => c.startsWith('CR') ? 0 : c === 'EN' ? 1 : c === 'VU' ? 2 : 3;
+function ordenaAmeac() {   // tabela de ameaçadas da chapada escolhida, ordenável por coluna
+  const el = $('#tam'), u = D.unidades.find(x => x.uid === sel); if (!el || !u?.flora) return;
+  const ix = {n: 0, f: 1, c: 2, h: 3}[ordAm.c];
+  const v = [...u.flora.lista].sort((a, b) => {
+    const x = ordAm.c === 'c' ? CAT_ORD(a[2]) : a[ix], y = ordAm.c === 'c' ? CAT_ORD(b[2]) : b[ix];
+    return ((typeof x === 'string' ? x.localeCompare(y) : x - y) || a[0].localeCompare(b[0])) * ordAm.dir;
+  });
+  el.innerHTML = v.map(([n, fam, c, h]) => `<tr><td><i>${esc(n)}</i></td><td>${esc(fam)}</td><td><b>${esc(c)}</b></td><td class="n">${h}</td></tr>`).join('');
+}
+document.addEventListener('click', e => { const th = e.target.closest('th[data-am]'); if (!th) return;
+  const c = th.dataset.am; ordAm = {c, dir: ordAm.c === c ? -ordAm.dir : (c === 'h' ? -1 : 1)}; ordenaAmeac(); });
+
+function geral() {     // painel ao lado do mapa nacional: o conjunto das chapadas
+  const r = D.resumo, F = D.flora_ref?.total, R = D.flora_ref || {};
+  const comp = {comp: r.comp};
+  $('#geral').innerHTML = `<h3>${t('g_tit')}</h3><div class="mut" style="font-size:14px">${t('g_sub').replace('{u}', r.unidades)}</div>
+   <dl class="kv">
+    <dt>${t('area')}</dt><dd>${nf(r.area_km2)} km²</dd>
+    ${r.biomas?.length ? `<dt>${t('biomas_t')}</dt><dd>${listaBiomas(r.biomas)}</dd>` : ''}
+    <dt>${t('nat85')} → ${t('nat25')}</dt><dd>${nf(r.nat1985)}% → ${nf(r.nat2025)}%</dd>
+    <dt>${t('g_perda')}</dt><dd>${nf(r.perda_km2)} km²</dd>
+    <dt>${t('g_fora')}</dt><dd>${nf(r.fora_ap_pct)}%</dd>
+    <dt>${t('convertido')}</dt><dd>${nf(r.antropico_km2)} km²</dd>
+   </dl>
+   <div class="mut" style="font-size:13px">${t('h_comp')}</div>${barraUso(comp)}
+   <div class="leg">${USOS.filter(k => r.comp[k] >= 3).map(k => `<span><i class="sw" style="background:${FUNDO(k)}"></i>${esc(tr(k))} ${nf(r.comp[k])}%</span>`).join('')}</div>
+   ${F ? `<div class="mut" style="font-size:13px;margin-top:18px">${t('fl_tit')} · ${t('g_fl_sub').replace('{u}', F.unidades)}</div>
+   <dl class="kv">
+    <dt>${t('fl_hex')}</dt><dd>${nf(F.hexagonos)} (${nf(F.hex_com_registro)})</dd>
+    <dt>${t('fl_evmed')}</dt><dd>${nf(F.eventos_por_hex_mediana)} <span class="mut" style="font-weight:400">· ${t('fl_br')} ${nf(R.ev_med_brasil)}</span></dd>
+    <dt>${t('fl_sp')}</dt><dd>${nf(F.especies)}</dd>
+    <dt>${t('fl_am')}</dt><dd>${F.ameacadas} <span class="mut" style="font-weight:400">· CR ${F.cr} · EN ${F.en} · VU ${F.vu}</span></dd>
+    <dt>${t('fl_pad')}</dt><dd>${nf(F.pct_padronizaveis)}% <span class="mut" style="font-weight:400">· ${t('fl_br')} ${nf(R.pct_pad_brasil)}%</span></dd>
+   </dl>` : ''}
+   <p class="nota">${t('g_nota')}</p>`;
 }
 const listaBiomas = b => b.filter(x => x.pct >= 1).map(x => `${esc(tr(x.bioma))} ${nf(x.pct)}%`).join(' · ');
 function entorno(u) {   // halteres 1985 → 2025: chapada e anel de 10 km, mesma escala
@@ -806,13 +873,13 @@ function idioma(l) {
   if (D) tudo();
 }
 $('#bpt').addEventListener('click', () => idioma('pt')); $('#ben').addEventListener('click', () => idioma('en'));
-function tudo() { numeros(); filtroUI(); legendaMapa(); agenda(); titDetalhe(); $('#play').textContent = t(girando ? 'c_parar' : 'c_girar'); ficha(); tabela(); ocupacao(); protecao(); historias(); metodo(); }
+function tudo() { geral(); numeros(); filtroUI(); legendaMapa(); agenda(); titDetalhe(); $('#play').textContent = t(girando ? 'c_parar' : 'c_girar'); ficha(); tabela(); ocupacao(); protecao(); historias(); metodo(); }
 let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { ocupacao(); protecao(); historias(); }, 150); });
 
 fetch('dados_atlas.json').then(r => r.json()).then(j => {
   D = j; sel = [...D.unidades].sort((a, b) => b.area_km2 - a.area_km2)[0].uid;
   idioma(L); carregaRelevo().catch(e => { $('#status').textContent = 'Erro: ' + e.message; });
-}).catch(e => { $('#ficha').textContent = 'Erro ao carregar os dados: ' + e.message; });
+}).catch(e => { $('#geral').textContent = 'Erro ao carregar os dados: ' + e.message; });
 }
 </script>
 </body>
