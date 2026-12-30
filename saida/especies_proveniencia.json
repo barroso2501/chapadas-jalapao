@@ -1,0 +1,21 @@
+{
+ "entradas": {
+  "ocorrencias_flora_integrada_5.parquet": "2c891f25460cb512f4273777502597b255cfec548c55d571456c92700da615ff",
+  "hex_40k_albers.gpkg": "1f8fc6adb49343274231f8251bfb84f45d00cba9fb969eaf5d2b5d6fe41b9b00",
+  "ffb_393.434_flora_nomes_aceitos.csv": "8f6d1d1a81a7d375fc9ea0a635c8e6f73a9aef18d199a7f50d265e4dc5c50c1d"
+ },
+ "filtro": "em_analise & origem == 'nativa' & nome_aceito_ffb não nulo",
+ "eventos": 2971965,
+ "hex_padronizaveis_brasil": 5552,
+ "referencia": {
+  "eventos_por_hex_mediana_brasil": 10.0,
+  "frac_hex_padronizaveis_brasil": 0.2537
+ },
+ "parametros": {
+  "FRAC_MIN": 0.5,
+  "COB": 0.7,
+  "MIN_EV": 20,
+  "MIN_SP": 10
+ },
+ "unidades_com_dado": 32
+}

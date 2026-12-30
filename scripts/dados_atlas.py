@@ -74,6 +74,32 @@ if os.path.exists(ARQ_BIO):
 else:
     print("biomas_entorno_chapadas.csv ausente: ficha e tabela sem bioma/entorno")
 
+# ---------- flora registrada (scripts/especies_por_chapada.py; projeto barroso2501/especies) ----------
+# Agregada por hexágono de 40 mil ha (D4/D5 do projeto). Ameaçadas: portarias do MMA via FFB.
+ARQ_SP = os.path.join(S, "especies_por_chapada.csv")
+flora_ref = None
+if os.path.exists(ARQ_SP):
+    sp = pd.read_csv(ARQ_SP).set_index("unidade")
+    am = pd.read_csv(os.path.join(S, "especies_ameacadas_chapadas.csv"))
+    ordem_cat = {"CR": 0, "CR (PE)": 0, "CR|EN": 0, "EN": 1, "VU": 2}
+    am["o"] = am.categoria.map(ordem_cat).fillna(3)
+    for u in unidades:
+        if u["nome"] not in sp.index:
+            u["flora"] = None; continue
+        r = sp.loc[u["nome"]]
+        lista = am[am.unidade == u["nome"]].sort_values(["o", "especie"])
+        u["flora"] = dict(hex=int(r.hexagonos), hex_reg=int(r.hex_com_registro), eventos=int(r.eventos),
+                          ev_med=r1(r.eventos_por_hex_mediana), especies=int(r.especies), ameacadas=int(r.ameacadas),
+                          cr=int(r.cr), en=int(r.en), vu=int(r.vu), pad=int(r.hex_padronizaveis),
+                          pct_pad=r1(r.pct_padronizaveis),
+                          riq07=(round(float(r.riqueza_07_mediana)) if r.hex_padronizaveis >= 3 else None),
+                          lista=[[x.especie, x.familia, x.categoria, int(x.hexagonos)] for x in lista.itertuples()])
+    pv = json.load(open(os.path.join(S, "especies_proveniencia.json"), encoding="utf-8"))
+    flora_ref = dict(ev_med_brasil=pv["referencia"]["eventos_por_hex_mediana_brasil"],
+                     pct_pad_brasil=r1(100 * pv["referencia"]["frac_hex_padronizaveis_brasil"]))
+else:
+    print("especies_por_chapada.csv ausente: Atlas sem flora")
+
 tot_nat85 = a[(a.ano == 1985) & a.nat].area_ha.sum(); tot85 = a[a.ano == 1985].area_ha.sum()
 tot_nat25 = n25.area_ha.sum(); tot25 = a[a.ano == 2025].area_ha.sum()
 resumo = dict(area_km2=round(tot25 / 100), unidades=len(unidades), poligonos=2984,
@@ -104,7 +130,7 @@ gradiente = dict(chuva=[dict(mm=int(i) + 25, nat=r1(r.nativa_pct), soja=r1(r.soj
                  lon=pd.read_csv(os.path.join(G, "chuva_por_longitude_ocidental_baiano.csv")).sort_values("lon").round(1).to_dict("records"))
 
 dados = dict(resumo=resumo, unidades=unidades, h2a=h2a, h2a_mod=h2a_mod, h2a_onde=h2a_onde, h2a_evitada=h2a_ev,
-             ucs=ucs, gradiente=gradiente)
+             ucs=ucs, gradiente=gradiente, flora_ref=flora_ref)
 with open(os.path.join(OUT, "dados_atlas.json"), "w") as f:
     json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
 print(json.dumps(resumo, ensure_ascii=False), os.path.getsize(os.path.join(OUT, "dados_atlas.json")) // 1024, "KB")

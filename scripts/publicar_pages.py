@@ -23,7 +23,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGEM, DESTINO = os.path.join(BASE, "web_atlas"), os.path.join(BASE, "docs")
 
 # ----------------------------- parâmetros -----------------------------
-REPO = ""     # ex.: "https://github.com/<usuario>/chapadas-jalapao" — vazio = rodapé sem link para o código
+REPO = "https://github.com/barroso2501/chapadas-jalapao"     # ex.: "https://github.com/<usuario>/chapadas-jalapao" — vazio = rodapé sem link para o código
 DESCRICAO = ("Atlas interativo das 41 unidades de chapada do Brasil (IBGE): onde estão, o que aconteceu com "
              "elas desde 1985 e o que resta. Linhas de crista, ocupação, áreas protegidas, bioma e entorno.")
 

@@ -1,0 +1,535 @@
+unidade,especie,familia,categoria,endemica,hexagonos,eventos
+Chapada da Tabatinga,Griffinia gardneriana,Amaryllidaceae,EN,Endemica,1,1
+Chapada da Tabatinga,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,1,1
+Chapada da Tabatinga,Pilocarpus trachylophus,Rutaceae,EN,Endemica,2,2
+Chapada das Mangabeiras,Dimerostemma episcopale,Asteraceae,EN,Endemica,1,1
+Chapada das Mangabeiras,Esenbeckia oligantha,Rutaceae,EN,Endemica,1,1
+Chapada das Mangabeiras,Ouratea acicularis,Ochnaceae,EN,Endemica,1,1
+Chapada das Mangabeiras,Qualea hannekesaskiarum,Vochysiaceae,EN,Endemica,1,9
+Chapada das Mangabeiras,Strophopappus bicolor,Asteraceae,EN,Endemica,1,2
+Chapada das Mangabeiras,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,2
+Chapada das Mangabeiras,Attalea barreirensis,Arecaceae,VU,Endemica,2,2
+Chapada das Mangabeiras,Caryocar coriaceum,Caryocaraceae,VU,Endemica,2,3
+Chapada das Mangabeiras,Cereus mirabella,Cactaceae,VU,Endemica,1,2
+Chapada das Mangabeiras,Chamaecrista coradinii,Fabaceae,VU,Endemica,2,2
+Chapada das Mangabeiras,Chamaecrista ochrosperma,Fabaceae,VU,Endemica,1,1
+Chapada das Mangabeiras,Comanthera elegans,Eriocaulaceae,VU,Endemica,1,2
+Chapada das Mangabeiras,Discocactus catingicola,Cactaceae,VU,Endemica,2,2
+Chapada de Paragominas,Lucuma multiflora,Sapotaceae,EN,Não endemica,1,1
+Chapada de Paragominas,Pouteria macrocarpa,Sapotaceae,EN,Não endemica,1,1
+Chapada de Paragominas,Cedrela odorata,Meliaceae,VU,Não endemica,1,1
+Chapada de Paragominas,Virola surinamensis,Myristicaceae,VU,Não endemica,1,1
+Chapada do Araripe,Eremanthus arboreus,Asteraceae,CR,Endemica,4,22
+Chapada do Araripe,Solanum spissifolium,Solanaceae,CR,Endemica,1,1
+Chapada do Araripe,Dichorisandra gaudichaudiana,Commelinaceae,EN,Endemica,1,1
+Chapada do Araripe,Dicksonia sellowiana,Dicksoniaceae,EN,Não endemica,1,1
+Chapada do Araripe,Erythroxylum schomburgkii,Erythroxylaceae,EN,Não endemica,1,2
+Chapada do Araripe,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,1,1
+Chapada do Araripe,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,1
+Chapada do Araripe,Anemia dentata,Anemiaceae,VU,,1,1
+Chapada do Araripe,Blechnum heringeri,Blechnaceae,VU,Endemica,1,1
+Chapada do Araripe,Caryocar coriaceum,Caryocaraceae,VU,Endemica,8,50
+Chapada do Araripe,Cedrela odorata,Meliaceae,VU,Não endemica,2,2
+Chapada do Araripe,Pilocarpus microphyllus,Rutaceae,VU,Não endemica,1,1
+Chapada dos Guimarães,Waltheria polyantha,Malvaceae,CR,Endemica,1,1
+Chapada dos Guimarães,Aldama vernonioides,Asteraceae,EN,Endemica,1,3
+Chapada dos Guimarães,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,3,6
+Chapada dos Guimarães,Astraea cincta,Euphorbiaceae,EN,Não endemica,1,1
+Chapada dos Guimarães,Chromolaena arrayana,Asteraceae,EN,Endemica,1,1
+Chapada dos Guimarães,Goyazia petraea,Gesneriaceae,EN,Endemica,2,2
+Chapada dos Guimarães,Homalolepis warmingiana,Simaroubaceae,EN,Endemica,1,1
+Chapada dos Guimarães,Hyptis colligata,Lamiaceae,EN,Endemica,1,2
+Chapada dos Guimarães,Smilax lutescens,Smilacaceae,EN,Endemica,1,1
+Chapada dos Guimarães,Stachytarpheta discolor,Verbenaceae,EN,Endemica,1,1
+Chapada dos Guimarães,Tabebuia aurea,Bignoniaceae,EN,Não endemica,2,2
+Chapada dos Guimarães,Anemia trichorhiza,Anemiaceae,VU,Não endemica,2,2
+Chapada dos Guimarães,Apuleia leiocarpa,Fabaceae,VU,Não endemica,2,3
+Chapada dos Guimarães,Calibrachoa spathulata,Solanaceae,VU,Endemica,1,1
+Chapada dos Guimarães,Dipteryx alata,Fabaceae,VU,Não endemica,2,4
+Chapada dos Guimarães,Endlicheria lhotzkyi,Lauraceae,VU,Endemica,1,1
+Chapada dos Guimarães,Eugenia hatschbachii,Myrtaceae,VU,Endemica,1,1
+Chapada dos Guimarães,Hyptis hamatidens,Lamiaceae,VU,Endemica,1,2
+Chapada dos Guimarães,Lessingianthus zuccarinianus,Asteraceae,VU,Endemica,1,1
+Chapada dos Guimarães,Lippia gardneriana,Verbenaceae,VU,Endemica,1,1
+Chapada dos Guimarães,Mezilaurus vanderwerffii,Lauraceae,VU,Endemica,1,2
+Chapada dos Guimarães,Peixotoa psilophylla,Malpighiaceae,VU,Endemica,1,1
+Chapada dos Guimarães,Peltogyne maranhensis,Fabaceae,VU,Endemica,1,1
+Chapada dos Guimarães,Piper bennettianum,Piperaceae,VU,Endemica,1,1
+Chapada dos Parecis,Bauhinia candelabriformis,Fabaceae,CR,Endemica,1,2
+Chapada dos Parecis,Mimosa cyclophylla,Fabaceae,CR,Endemica,1,1
+Chapada dos Parecis,Agarista duckei,Ericaceae,EN,Não endemica,1,1
+Chapada dos Parecis,Aspidosperma obscurinervium,Apocynaceae,EN,Endemica,1,1
+Chapada dos Parecis,Byrsonima lanulosa,Malpighiaceae,EN,Não endemica,2,3
+Chapada dos Parecis,Cedrela fissilis,Meliaceae,EN,Não endemica,1,1
+Chapada dos Parecis,Leptobalanus maguirei,Chrysobalanaceae,EN,Endemica,1,1
+Chapada dos Parecis,Lessingianthus venosissimus,Asteraceae,EN,Endemica,1,1
+Chapada dos Parecis,Axonopus fastigiatus,Poaceae,VU,Não endemica,1,1
+Chapada dos Parecis,Eugenia hatschbachii,Myrtaceae,VU,Endemica,1,1
+Chapada dos Parecis,Hirtella juruenensis,Chrysobalanaceae,VU,Endemica,3,3
+Chapada dos Parecis,Xylopia brasiliensis,Annonaceae,VU,Endemica,1,1
+Chapadas de Buriti - Santa Bárbara,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,2,3
+Chapadas de Cristalina,Diplusodon panniculatus,Lythraceae,CR,Endemica,1,1
+Chapadas de Cristalina,Zornia glaziovii,Fabaceae,CR,Endemica,1,2
+Chapadas de Cristalina,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,2,2
+Chapadas de Cristalina,Diplusodon ovatus,Lythraceae,EN,Endemica,2,2
+Chapadas de Cristalina,Piptolepis pabstii,Asteraceae,EN,Endemica,1,2
+Chapadas de Cristalina,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,1
+Chapadas de Cristalina,Banisteriopsis goiana,Malpighiaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Paralychnophora atkinsiae,Asteraceae,CR,Endemica,1,1
+Chapadas de Morro do Chapéu,Stigmaphyllon glabrum,Malpighiaceae,CR,Endemica,1,1
+Chapadas de Morro do Chapéu,Stilpnopappus suffruticosus,Asteraceae,CR,Endemica,2,3
+Chapadas de Morro do Chapéu,Symplocos rhamnifolia,Symplocaceae,CR,Endemica,1,10
+Chapadas de Morro do Chapéu,Acritopappus catolesensis,Asteraceae,EN,Endemica,4,11
+Chapadas de Morro do Chapéu,Acritopappus connatifolius,Asteraceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Adenocalymma dichilum,Bignoniaceae,EN,Endemica,1,4
+Chapadas de Morro do Chapéu,Aspidosperma parvifolium,Apocynaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Aspidosperma riedelii,Apocynaceae,EN,Não endemica,1,1
+Chapadas de Morro do Chapéu,Atractylocarpus brasiliensis,Dicranaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Attalea pindobassu,Arecaceae,EN,Endemica,2,2
+Chapadas de Morro do Chapéu,Byrsonima microphylla,Malpighiaceae,EN,Endemica,3,4
+Chapadas de Morro do Chapéu,Campomanesia costata,Myrtaceae,EN,Endemica,5,8
+Chapadas de Morro do Chapéu,Cattleya tenuis,Orchidaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Cattleya xanthina,Orchidaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Cedrela fissilis,Meliaceae,EN,Não endemica,1,1
+Chapadas de Morro do Chapéu,Comanthera bahiensis,Eriocaulaceae,EN,Endemica,3,29
+Chapadas de Morro do Chapéu,Comanthera mucugensis,Eriocaulaceae,EN,Endemica,2,5
+Chapadas de Morro do Chapéu,Cuphea bahiensis,Lythraceae,EN,Endemica,6,72
+Chapadas de Morro do Chapéu,Didymopanax gardneri,Araliaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Eleocharis morroi,Cyperaceae,EN,Não endemica,1,2
+Chapadas de Morro do Chapéu,Eleocharis olivaceonux,Cyperaceae,EN,Endemica,1,3
+Chapadas de Morro do Chapéu,Euphorbia appariciana,Euphorbiaceae,EN,Endemica,6,73
+Chapadas de Morro do Chapéu,Euphorbia crossadenia,Euphorbiaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Evolvulus gnaphalioides,Convolvulaceae,EN,Endemica,3,11
+Chapadas de Morro do Chapéu,Ficus bonijesulapensis,Moraceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,2,5
+Chapadas de Morro do Chapéu,Hibiscus peterianus,Malvaceae,EN,Endemica,1,2
+Chapadas de Morro do Chapéu,Hyptis bahiensis,Lamiaceae,EN,Endemica,2,7
+Chapadas de Morro do Chapéu,Inga pleiogyna,Fabaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Lafoensia glyptocarpa,Lythraceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Lavoisiera nervulosa,Melastomataceae,EN,Endemica,1,3
+Chapadas de Morro do Chapéu,Lepidaploa pseudaurea,Asteraceae,EN,Endemica,2,4
+Chapadas de Morro do Chapéu,Leptohyptis pinheiroi,Lamiaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Lippia bromleyana,Verbenaceae,EN,Endemica,3,44
+Chapadas de Morro do Chapéu,Lychnophora crispa,Asteraceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Lychnophorella regis,Asteraceae,EN,Endemica,2,2
+Chapadas de Morro do Chapéu,Lychnophorella santosii,Asteraceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Marcetia bahiana,Melastomataceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Melocactus ferreophilus,Cactaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Melocactus glaucescens,Cactaceae,EN,Endemica,4,18
+Chapadas de Morro do Chapéu,Micranthocereus polyanthus,Cactaceae,EN,Endemica,2,2
+Chapadas de Morro do Chapéu,Microlicia noblickii,Melastomataceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Mimosa mensicola,Fabaceae,EN,Endemica,4,39
+Chapadas de Morro do Chapéu,Myrcia lughadhae,Myrtaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Octomeria alexandri,Orchidaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Paralychnophora harleyi,Asteraceae,EN,Endemica,1,2
+Chapadas de Morro do Chapéu,Phoradendron dimerostachys,Santalaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Pilocarpus sulcatus,Rutaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Pleroma mirabile,Melastomataceae,EN,Endemica,3,12
+Chapadas de Morro do Chapéu,Roupala caparoensis,Proteaceae,EN,Endemica,1,3
+Chapadas de Morro do Chapéu,Solanum jabrense,Solanaceae,EN,Endemica,1,1
+Chapadas de Morro do Chapéu,Stigmaphyllon harleyi,Malpighiaceae,EN,Endemica,2,3
+Chapadas de Morro do Chapéu,Stilpnopappus semirianus,Asteraceae,EN,Endemica,4,64
+Chapadas de Morro do Chapéu,Stylotrichium corymbosum,Asteraceae,EN,Endemica,2,2
+Chapadas de Morro do Chapéu,Stylotrichium edmundoi,Asteraceae,EN,Endemica,2,12
+Chapadas de Morro do Chapéu,Ternstroemia cuneifolia,Pentaphylacaceae,EN,Endemica,2,3
+Chapadas de Morro do Chapéu,Trichogoniopsis podocarpa,Asteraceae,EN,Endemica,1,2
+Chapadas de Morro do Chapéu,Vriesea wawranea,Bromeliaceae,EN,Não endemica,1,2
+Chapadas de Morro do Chapéu,Xyris mertensiana,Xyridaceae,EN,Endemica,1,2
+Chapadas de Morro do Chapéu,Acritopappus prunifolius,Asteraceae,VU,Endemica,2,11
+Chapadas de Morro do Chapéu,Anemia dentata,Anemiaceae,VU,,2,9
+Chapadas de Morro do Chapéu,Apodanthera villosa,Cucurbitaceae,VU,Endemica,5,41
+Chapadas de Morro do Chapéu,Apuleia leiocarpa,Fabaceae,VU,Não endemica,1,1
+Chapadas de Morro do Chapéu,Bulbostylis distichoides,Cyperaceae,VU,Endemica,1,4
+Chapadas de Morro do Chapéu,Butia capitata,Arecaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Camarea elongata,Malpighiaceae,VU,Endemica,6,50
+Chapadas de Morro do Chapéu,Cambessedesia cambessedesioides,Melastomataceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Cambessedesia wurdackii,Melastomataceae,VU,Endemica,1,3
+Chapadas de Morro do Chapéu,Caryocar coriaceum,Caryocaraceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Cipocereus minensis,Cactaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Comanthera curralensis,Eriocaulaceae,VU,Endemica,7,56
+Chapadas de Morro do Chapéu,Comanthera harleyi,Eriocaulaceae,VU,Endemica,5,11
+Chapadas de Morro do Chapéu,Comanthera hatschbachii,Eriocaulaceae,VU,Endemica,5,33
+Chapadas de Morro do Chapéu,Dalbergia nigra,Fabaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Diplusodon villosissimus,Lythraceae,VU,Endemica,2,5
+Chapadas de Morro do Chapéu,Discocactus bahiensis,Cactaceae,VU,Endemica,1,6
+Chapadas de Morro do Chapéu,Discocactus zehntneri,Cactaceae,VU,Endemica,1,12
+Chapadas de Morro do Chapéu,Eplingiella cuniloides,Lamiaceae,VU,Endemica,7,108
+Chapadas de Morro do Chapéu,Eriope montana,Lamiaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Eriotheca dolichopoda,Malvaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Gaylussacia harleyi,Ericaceae,VU,Endemica,1,2
+Chapadas de Morro do Chapéu,Lippia insignis,Verbenaceae,VU,Endemica,9,86
+Chapadas de Morro do Chapéu,Melanoxylum brauna,Fabaceae,VU,Endemica,2,2
+Chapadas de Morro do Chapéu,Melocactus paucispinus,Cactaceae,VU,Endemica,1,5
+Chapadas de Morro do Chapéu,Melocactus violaceus,Cactaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Microlicia balsamifera,Melastomataceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Microlicia petasensis,Melastomataceae,VU,Endemica,6,52
+Chapadas de Morro do Chapéu,Mitracarpus rigidifolius,Rubiaceae,VU,Endemica,8,87
+Chapadas de Morro do Chapéu,Monteverdia acanthophylla,Celastraceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Oocephalus hagei,Lamiaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Paepalanthus erigeron,Eriocaulaceae,VU,Endemica,3,7
+Chapadas de Morro do Chapéu,Paralychnophora bicolor,Asteraceae,VU,Endemica,3,6
+Chapadas de Morro do Chapéu,Pilosocereus glaucochrous,Cactaceae,VU,Endemica,7,28
+Chapadas de Morro do Chapéu,Porophyllum bahiense,Asteraceae,VU,Endemica,1,2
+Chapadas de Morro do Chapéu,Rourea martiana,Connaraceae,VU,Endemica,2,2
+Chapadas de Morro do Chapéu,Schultesia crenuliflora,Gentianaceae,VU,Endemica,2,4
+Chapadas de Morro do Chapéu,Stachytarpheta macedoi,Verbenaceae,VU,Endemica,1,1
+Chapadas de Morro do Chapéu,Ternstroemia alnifolia,Pentaphylacaceae,VU,Endemica,3,8
+Chapadas de Morro do Chapéu,Turnera luetzelburgii,Turneraceae,VU,Endemica,1,3
+Chapadas de Tonã e Serra Talhada,Acritopappus buiquensis,Asteraceae,CR,Endemica,3,11
+Chapadas de Tonã e Serra Talhada,Peixotoa bahiana,Malpighiaceae,CR,Endemica,1,2
+Chapadas de Tonã e Serra Talhada,Rudgea pachyphylla,Rubiaceae,CR,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Aechmea werdermannii,Bromeliaceae,EN,Endemica,3,3
+Chapadas de Tonã e Serra Talhada,Bunchosia pernambucana,Malpighiaceae,EN,Endemica,5,8
+Chapadas de Tonã e Serra Talhada,Byrsonima microphylla,Malpighiaceae,EN,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Cedrela fissilis,Meliaceae,EN,Não endemica,1,1
+Chapadas de Tonã e Serra Talhada,Erythroxylum nordestinum,Erythroxylaceae,EN,Endemica,2,3
+Chapadas de Tonã e Serra Talhada,Griffinia gardneriana,Amaryllidaceae,EN,Endemica,2,4
+Chapadas de Tonã e Serra Talhada,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,1,2
+Chapadas de Tonã e Serra Talhada,Jacaranda rugosa,Bignoniaceae,EN,Endemica,4,30
+Chapadas de Tonã e Serra Talhada,Kielmeyera occhioniana,Calophyllaceae,EN,Endemica,1,2
+Chapadas de Tonã e Serra Talhada,Lafoensia glyptocarpa,Lythraceae,EN,Endemica,2,14
+Chapadas de Tonã e Serra Talhada,Leptohyptis pinheiroi,Lamiaceae,EN,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Microtea bahiensis,Microteaceae,EN,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Ouratea hatschbachii,Ochnaceae,EN,Endemica,1,3
+Chapadas de Tonã e Serra Talhada,Solanum jabrense,Solanaceae,EN,Endemica,5,17
+Chapadas de Tonã e Serra Talhada,Tabebuia aurea,Bignoniaceae,EN,Não endemica,10,16
+Chapadas de Tonã e Serra Talhada,Anemia dentata,Anemiaceae,VU,,1,3
+Chapadas de Tonã e Serra Talhada,Apuleia leiocarpa,Fabaceae,VU,Não endemica,5,19
+Chapadas de Tonã e Serra Talhada,Cedrela odorata,Meliaceae,VU,Não endemica,1,2
+Chapadas de Tonã e Serra Talhada,Eplingiella cuniloides,Lamiaceae,VU,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Eriotheca dolichopoda,Malvaceae,VU,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Lippia insignis,Verbenaceae,VU,Endemica,1,2
+Chapadas de Tonã e Serra Talhada,Melocactus violaceus,Cactaceae,VU,Endemica,1,3
+Chapadas de Tonã e Serra Talhada,Mitracarpus rigidifolius,Rubiaceae,VU,Endemica,1,1
+Chapadas de Tonã e Serra Talhada,Ouratea xerophila,Ochnaceae,VU,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Adiantum tetragonum,Pteridaceae,EN,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,4,7
+Chapadas de Uberlândia - Araguari,Cyrtopodium hatschbachii,Orchidaceae,EN,Não endemica,1,1
+Chapadas de Uberlândia - Araguari,Erythroxylum magnoliifolium,Erythroxylaceae,EN,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Galianthe macedoi,Rubiaceae,EN,Endemica,1,2
+Chapadas de Uberlândia - Araguari,Mimosa neonitens,Fabaceae,EN,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Minaria harleyi,Apocynaceae,EN,Endemica,1,2
+Chapadas de Uberlândia - Araguari,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,2
+Chapadas de Uberlândia - Araguari,Xyris goyazensis,Xyridaceae,EN,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Xyris longifolia,Xyridaceae,EN,Endemica,1,2
+Chapadas de Uberlândia - Araguari,Xyris vacillans,Xyridaceae,EN,Endemica,1,2
+Chapadas de Uberlândia - Araguari,Apuleia leiocarpa,Fabaceae,VU,Não endemica,1,1
+Chapadas de Uberlândia - Araguari,Cedrela odorata,Meliaceae,VU,Não endemica,1,2
+Chapadas de Uberlândia - Araguari,Cuphea arenarioides,Lythraceae,VU,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Heterocondylus lysimachioides,Asteraceae,VU,Não endemica,2,7
+Chapadas de Uberlândia - Araguari,Mimosa paucifolia,Fabaceae,VU,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Ocotea citrosmoides,Lauraceae,VU,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Stachytarpheta mexiae,Verbenaceae,VU,Endemica,1,1
+Chapadas de Uberlândia - Araguari,Xylopia brasiliensis,Annonaceae,VU,Endemica,2,2
+Chapadas do Alto Rio Maranhão,Calea abbreviata,Asteraceae,CR,Endemica,1,2
+Chapadas do Alto Rio Maranhão,Froelichiella grisea,Amaranthaceae,EN,Endemica,1,2
+Chapadas do Alto Rio Maranhão,Oxalis caesariata,Oxalidaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Aldama linearifolia,Asteraceae,CR,Não endemica,2,2
+Chapadas do Distrito Federal,Arthropogon xerachne,Poaceae,CR,Endemica,1,1
+Chapadas do Distrito Federal,Aspilia ovatifolia,Asteraceae,CR,Endemica,3,7
+Chapadas do Distrito Federal,Cyrtopodium latifolium,Orchidaceae,CR,Não endemica,1,1
+Chapadas do Distrito Federal,Gymnopogon doellii,Poaceae,CR,Endemica,1,3
+Chapadas do Distrito Federal,Mimosa suburbana,Fabaceae,CR,Endemica,2,3
+Chapadas do Distrito Federal,Myrceugenia bananalensis,Myrtaceae,CR,Endemica,1,1
+Chapadas do Distrito Federal,Paspalum biaristatum,Poaceae,CR,Endemica,2,2
+Chapadas do Distrito Federal,Paubrasilia echinata,Fabaceae,CR,Endemica,3,7
+Chapadas do Distrito Federal,Pitcairnia bradei,Bromeliaceae,CR,Endemica,1,1
+Chapadas do Distrito Federal,Styrax pauciflorus,Styracaceae,CR,Endemica,1,1
+Chapadas do Distrito Federal,Symplocos rhamnifolia,Symplocaceae,CR,Endemica,2,11
+Chapadas do Distrito Federal,Zornia glaziovii,Fabaceae,CR,Endemica,2,3
+Chapadas do Distrito Federal,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,5,119
+Chapadas do Distrito Federal,Araucaria angustifolia,Araucariaceae,EN,Não endemica,1,1
+Chapadas do Distrito Federal,Aspidosperma castroanum,Apocynaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Aspidosperma parvifolium,Apocynaceae,EN,Endemica,2,3
+Chapadas do Distrito Federal,Barbacenia andersonii,Velloziaceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Cedrela fissilis,Meliaceae,EN,Não endemica,3,10
+Chapadas do Distrito Federal,Chascolytrum brasilense,Poaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Chromolaena arrayana,Asteraceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Cinnamomum erythropus,Lauraceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Ctenodon graminoides,Fabaceae,EN,Endemica,1,12
+Chapadas do Distrito Federal,Cupania crassifolia,Sapindaceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Desmodium glabrescens,Fabaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Digitaria neesiana,Poaceae,EN,Não endemica,2,10
+Chapadas do Distrito Federal,Diplusodon capitalensis,Lythraceae,EN,Endemica,3,6
+Chapadas do Distrito Federal,Dulacia singularis,Olacaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Gnomus echinoides,Eriocaulaceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Gyrostelma oxypetaloides,Apocynaceae,EN,Endemica,2,3
+Chapadas do Distrito Federal,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Hippeastrum psittacinum,Amaryllidaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Hypenia micrantha,Lamiaceae,EN,Endemica,2,3
+Chapadas do Distrito Federal,Hyptis cruciformis,Lamiaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Lafoensia glyptocarpa,Lythraceae,EN,Endemica,2,2
+Chapadas do Distrito Federal,Lamanonia brasiliensis,Cunoniaceae,EN,Endemica,4,23
+Chapadas do Distrito Federal,Leptolobium glaziovianum,Fabaceae,EN,Endemica,2,11
+Chapadas do Distrito Federal,Lessingianthus eitenii,Asteraceae,EN,Endemica,3,54
+Chapadas do Distrito Federal,Lessingianthus venosissimus,Asteraceae,EN,Endemica,3,16
+Chapadas do Distrito Federal,Leucochloron foederale,Fabaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Lippia nana,Verbenaceae,EN,Endemica,2,4
+Chapadas do Distrito Federal,Lobelia brasiliensis,Campanulaceae,EN,Endemica,4,82
+Chapadas do Distrito Federal,Lophophytum rizzoi,Balanophoraceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Mimosa heringeri,Fabaceae,EN,Endemica,2,22
+Chapadas do Distrito Federal,Neomarica northiana,Iridaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Oxypetalum ekblomii,Apocynaceae,EN,Endemica,2,4
+Chapadas do Distrito Federal,Oxypetalum glaziovii,Apocynaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Paspalum petrense,Poaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Persea fusca,Lauraceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Podocarpus brasiliensis,Podocarpaceae,EN,Não endemica,2,5
+Chapadas do Distrito Federal,Pteroglossa hilariana,Orchidaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Rourea chrysomalla,Connaraceae,EN,Endemica,2,47
+Chapadas do Distrito Federal,Rudgea erythrocarpa,Rubiaceae,EN,Endemica,1,3
+Chapadas do Distrito Federal,Senega franchetii,Polygalaceae,EN,Endemica,2,2
+Chapadas do Distrito Federal,Sinningia rupicola,Gesneriaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Solanum viscosissimum,Solanaceae,EN,Endemica,3,13
+Chapadas do Distrito Federal,Spermacoce gracillima,Rubiaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Sporobolus apiculatus,Poaceae,EN,Endemica,1,4
+Chapadas do Distrito Federal,Stachytarpheta longispicata,Verbenaceae,EN,Endemica,3,59
+Chapadas do Distrito Federal,Strophopappus bicolor,Asteraceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Strophopappus ferrugineus,Asteraceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Symplocos pycnobotrya,Symplocaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Tabebuia aurea,Bignoniaceae,EN,Não endemica,6,26
+Chapadas do Distrito Federal,Vernonanthura almedae,Asteraceae,EN,Não endemica,2,15
+Chapadas do Distrito Federal,Xyris blepharophylla,Xyridaceae,EN,Endemica,1,1
+Chapadas do Distrito Federal,Xyris diaphanobracteata,Xyridaceae,EN,Endemica,3,37
+Chapadas do Distrito Federal,Xyris goyazensis,Xyridaceae,EN,Endemica,4,23
+Chapadas do Distrito Federal,Xyris lanuginosa,Xyridaceae,EN,Endemica,2,2
+Chapadas do Distrito Federal,Xyris paradisiaca,Xyridaceae,EN,Endemica,1,2
+Chapadas do Distrito Federal,Xyris spectabilis,Xyridaceae,EN,Endemica,2,3
+Chapadas do Distrito Federal,Xyris veruina,Xyridaceae,EN,Endemica,2,4
+Chapadas do Distrito Federal,Actinocephalus claussenianus,Eriocaulaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Aldama goyazii,Asteraceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Anemia trichorhiza,Anemiaceae,VU,Não endemica,2,3
+Chapadas do Distrito Federal,Apuleia leiocarpa,Fabaceae,VU,Não endemica,2,3
+Chapadas do Distrito Federal,Axonopus fastigiatus,Poaceae,VU,Não endemica,1,3
+Chapadas do Distrito Federal,Blechnum heringeri,Blechnaceae,VU,Endemica,1,2
+Chapadas do Distrito Federal,Cattleya labiata,Orchidaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Cattleya walkeriana,Orchidaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Cedrela odorata,Meliaceae,VU,Não endemica,3,10
+Chapadas do Distrito Federal,Cyrtopodium caiapoense,Orchidaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Cyrtopodium triste,Orchidaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Dalbergia nigra,Fabaceae,VU,Endemica,3,14
+Chapadas do Distrito Federal,Dipteryx alata,Fabaceae,VU,Não endemica,3,16
+Chapadas do Distrito Federal,Euterpe edulis,Arecaceae,VU,Não endemica,4,23
+Chapadas do Distrito Federal,Evolvulus rariflorus,Convolvulaceae,VU,Endemica,2,2
+Chapadas do Distrito Federal,Habenaria achalensis,Orchidaceae,VU,Não endemica,1,1
+Chapadas do Distrito Federal,Hyptis dictyodea,Lamiaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Lessingianthus irwinii,Asteraceae,VU,Endemica,3,5
+Chapadas do Distrito Federal,Lippia grandiflora,Verbenaceae,VU,Endemica,3,22
+Chapadas do Distrito Federal,Ludwigia anastomosans,Onagraceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Meriania glabra,Melastomataceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Micropholis grandiflora,Sapotaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Mikania argyreiae,Asteraceae,VU,Endemica,1,2
+Chapadas do Distrito Federal,Ossaea warmingiana,Melastomataceae,VU,Endemica,1,4
+Chapadas do Distrito Federal,Stachytarpheta pohliana,Verbenaceae,VU,Endemica,1,1
+Chapadas do Distrito Federal,Stachytarpheta sericea,Verbenaceae,VU,Endemica,1,2
+Chapadas do Distrito Federal,Swietenia macrophylla,Meliaceae,VU,Não endemica,2,3
+Chapadas do Distrito Federal,Virola urbaniana,Myristicaceae,VU,Endemica,2,15
+Chapadas do Distrito Federal,Xyris vestita,Xyridaceae,VU,Endemica,1,2
+Chapadas do Distrito Federal,Zephyranthes irwiniana,Amaryllidaceae,VU,Endemica,1,2
+Chapadas do Jequitinhonha,Dyckia penduliflora,Bromeliaceae,CR,Endemica,1,1
+Chapadas do Jequitinhonha,Cuphea fuchsiifolia,Lythraceae,EN,Endemica,1,2
+Chapadas do Jequitinhonha,Didymopanax villosissimus,Araliaceae,EN,Endemica,1,4
+Chapadas do Jequitinhonha,Hyptidendron leucophyllum,Lamiaceae,VU,Endemica,1,1
+Chapadas do Jequitinhonha,Paralychnophora bicolor,Asteraceae,VU,Endemica,1,2
+Chapadas do Rio Carinhanha,Zornia glaziovii,Fabaceae,CR,Endemica,1,5
+Chapadas do Rio Carinhanha,Angelonia pratensis,Plantaginaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Barbacenia longiscapa,Velloziaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Byrsonima cipoensis,Malpighiaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Byrsonima spinensis,Malpighiaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Calliandra carrascana,Fabaceae,EN,Endemica,1,2
+Chapadas do Rio Carinhanha,Cedrela fissilis,Meliaceae,EN,Não endemica,2,4
+Chapadas do Rio Carinhanha,Cuphea fuchsiifolia,Lythraceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Dyckia viridiflora,Bromeliaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Eugenia blanda,Myrtaceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Ficus bonijesulapensis,Moraceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Hyptidendron dictiocalyx,Lamiaceae,EN,Endemica,2,4
+Chapadas do Rio Carinhanha,Lessingianthus venosissimus,Asteraceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Monteverdia horrida,Celastraceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Otachyrium piligerum,Poaceae,EN,Endemica,1,2
+Chapadas do Rio Carinhanha,Piranhea securinega,Picrodendraceae,EN,Endemica,1,1
+Chapadas do Rio Carinhanha,Sporobolus apiculatus,Poaceae,EN,Endemica,1,2
+Chapadas do Rio Carinhanha,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,3
+Chapadas do Rio Carinhanha,Aiouea tetragona,Lauraceae,VU,Endemica,1,2
+Chapadas do Rio Carinhanha,Aspilia cylindrocephala,Asteraceae,VU,Endemica,1,2
+Chapadas do Rio Carinhanha,Axonopus fastigiatus,Poaceae,VU,Não endemica,1,1
+Chapadas do Rio Carinhanha,Butia capitata,Arecaceae,VU,Endemica,3,4
+Chapadas do Rio Carinhanha,Cuphea arenarioides,Lythraceae,VU,Endemica,1,3
+Chapadas do Rio Carinhanha,Ludwigia anastomosans,Onagraceae,VU,Endemica,1,1
+Chapadas do Rio Carinhanha,Mouriri gardneri,Melastomataceae,VU,Endemica,2,3
+Chapadas do Rio Carinhanha,Stachytarpheta salimenae,Verbenaceae,VU,Endemica,1,1
+Chapadas do Rio Carinhanha,Stachytarpheta sericea,Verbenaceae,VU,Endemica,1,1
+Chapadas dos Rios Urucuia - Paracatu,Dichorisandra acaulis,Commelinaceae,EN,Endemica,1,1
+Chapadas e Planos do Rio Farinha,Eugenia ischnosceles,Myrtaceae,CR,Endemica,1,1
+Chapadas e Planos do Rio Farinha,Griffinia nocturna,Amaryllidaceae,CR,Endemica,1,1
+Chapadas e Planos do Rio Farinha,Cedrela fissilis,Meliaceae,EN,Não endemica,1,2
+Chapadas e Planos do Rio Farinha,Griffinia gardneriana,Amaryllidaceae,EN,Endemica,1,1
+Chapadas e Planos do Rio Farinha,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,3
+Chapadas e Planos do Rio Farinha,Apuleia leiocarpa,Fabaceae,VU,Não endemica,1,2
+Chapadas e Planos do Rio Farinha,Caryocar coriaceum,Caryocaraceae,VU,Endemica,1,2
+Chapadas e Planos do Rio Farinha,Dipteryx alata,Fabaceae,VU,Não endemica,1,2
+Chapadas e Planos do Rio Farinha,Discocactus catingicola,Cactaceae,VU,Endemica,1,1
+Chapadas e Planos do Rio Farinha,Homalolepis glabra,Simaroubaceae,VU,Não endemica,1,2
+Chapadas e Planos do Rio Farinha,Virola surinamensis,Myristicaceae,VU,Não endemica,3,5
+Chapadas e Planos do Rio Farinha,Zephyranthes irwiniana,Amaryllidaceae,VU,Endemica,3,8
+Chapadão Ocidental Baiano,Byrsonima martiana,Malpighiaceae,CR,Endemica,1,1
+Chapadão Ocidental Baiano,Diplusodon gracilis,Lythraceae,CR,Endemica,1,2
+Chapadão Ocidental Baiano,Dyckia disjuncta,Bromeliaceae,CR,Endemica,2,2
+Chapadão Ocidental Baiano,Eugenia mollicoma,Myrtaceae,CR,Endemica,1,1
+Chapadão Ocidental Baiano,Peixotoa bahiana,Malpighiaceae,CR,Endemica,3,11
+Chapadão Ocidental Baiano,Pouteria butyrocarpa,Sapotaceae,CR,Endemica,1,2
+Chapadão Ocidental Baiano,Styrax pauciflorus,Styracaceae,CR,Endemica,1,2
+Chapadão Ocidental Baiano,Waltheria polyantha,Malvaceae,CR,Endemica,2,3
+Chapadão Ocidental Baiano,Angelonia pratensis,Plantaginaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Annona gardneri,Annonaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Aspidosperma parvifolium,Apocynaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Aspidosperma rizzoanum,Apocynaceae,EN,Endemica,1,3
+Chapadão Ocidental Baiano,Atractylocarpus brasiliensis,Dicranaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Cedrela fissilis,Meliaceae,EN,Não endemica,1,1
+Chapadão Ocidental Baiano,Cuphea fuchsiifolia,Lythraceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Dimerostemma episcopale,Asteraceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Diplusodon sigillatus,Lythraceae,EN,Endemica,1,3
+Chapadão Ocidental Baiano,Eriotheca bahiensis,Malvaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Esenbeckia oligantha,Rutaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Eugenia blanchetiana,Myrtaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Evolvulus gnaphalioides,Convolvulaceae,EN,Endemica,2,2
+Chapadão Ocidental Baiano,Homalolepis warmingiana,Simaroubaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Huberia carvalhoi,Melastomataceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Hypolytrum bahiense,Cyperaceae,EN,Endemica,2,3
+Chapadão Ocidental Baiano,Hyptidendron dictiocalyx,Lamiaceae,EN,Endemica,1,2
+Chapadão Ocidental Baiano,Luxemburgia diciliata,Ochnaceae,EN,Endemica,1,2
+Chapadão Ocidental Baiano,Mikania cipoensis,Asteraceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Oocephalus halimifolius,Lamiaceae,EN,Endemica,1,3
+Chapadão Ocidental Baiano,Oryctina subaphylla,Loranthaceae,EN,Endemica,2,2
+Chapadão Ocidental Baiano,Ouratea acicularis,Ochnaceae,EN,Endemica,3,4
+Chapadão Ocidental Baiano,Ouratea pycnostachys,Ochnaceae,EN,Endemica,3,3
+Chapadão Ocidental Baiano,Paralychnophora harleyi,Asteraceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Pavonia morii,Malvaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Psidium sessiliflorum,Myrtaceae,EN,Endemica,4,11
+Chapadão Ocidental Baiano,Qualea hannekesaskiarum,Vochysiaceae,EN,Endemica,4,7
+Chapadão Ocidental Baiano,Sauvagesia ribeiroi,Ochnaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Sparattosperma catingae,Bignoniaceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Stachytarpheta mollis,Verbenaceae,EN,Endemica,1,2
+Chapadão Ocidental Baiano,Tabebuia aurea,Bignoniaceae,EN,Não endemica,8,9
+Chapadão Ocidental Baiano,Turnera gardneriana,Turneraceae,EN,Endemica,1,1
+Chapadão Ocidental Baiano,Acrocomia emensis,Arecaceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Anemia dentata,Anemiaceae,VU,,1,2
+Chapadão Ocidental Baiano,Anemia trichorhiza,Anemiaceae,VU,Não endemica,1,3
+Chapadão Ocidental Baiano,Attalea barreirensis,Arecaceae,VU,Endemica,7,14
+Chapadão Ocidental Baiano,Axonopus fastigiatus,Poaceae,VU,Não endemica,2,2
+Chapadão Ocidental Baiano,Axonopus grandifolius,Poaceae,VU,Endemica,2,13
+Chapadão Ocidental Baiano,Butia capitata,Arecaceae,VU,Endemica,3,4
+Chapadão Ocidental Baiano,Caryocar coriaceum,Caryocaraceae,VU,Endemica,12,28
+Chapadão Ocidental Baiano,Cereus mirabella,Cactaceae,VU,Endemica,8,10
+Chapadão Ocidental Baiano,Chamaecrista coradinii,Fabaceae,VU,Endemica,8,16
+Chapadão Ocidental Baiano,Dipteryx alata,Fabaceae,VU,Não endemica,1,1
+Chapadão Ocidental Baiano,Discocactus catingicola,Cactaceae,VU,Endemica,5,8
+Chapadão Ocidental Baiano,Duguetia rotundifolia,Annonaceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Eugenia pantagensis,Myrtaceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Melanoxylum brauna,Fabaceae,VU,Endemica,3,3
+Chapadão Ocidental Baiano,Mezilaurus itauba,Lauraceae,VU,Não endemica,1,1
+Chapadão Ocidental Baiano,Microlicia petasensis,Melastomataceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Mitracarpus rigidifolius,Rubiaceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Mouriri gardneri,Melastomataceae,VU,Endemica,1,2
+Chapadão Ocidental Baiano,Peltogyne discolor,Fabaceae,VU,Endemica,1,1
+Chapadão Ocidental Baiano,Sagittaria lancifolia,Alismataceae,VU,Não endemica,1,2
+Chapadão Ocidental Baiano,Stachytarpheta salimenae,Verbenaceae,VU,Endemica,3,3
+Chapadão Ocidental Baiano,Swartzia bahiensis,Fabaceae,VU,Endemica,1,2
+Chapadão das Emas - Taquari,Kielmeyera trichophora,Calophyllaceae,CR,Endemica,2,9
+Chapadão das Emas - Taquari,Toulicia stans,Sapindaceae,CR,Endemica,1,8
+Chapadão das Emas - Taquari,Wedelia macedoi,Asteraceae,CR,Endemica,3,6
+Chapadão das Emas - Taquari,Xyris rigida,Xyridaceae,CR,Endemica,1,1
+Chapadão das Emas - Taquari,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,5,6
+Chapadão das Emas - Taquari,Astraea cincta,Euphorbiaceae,EN,Não endemica,1,2
+Chapadão das Emas - Taquari,Cyanocephalus caprariifolius,Lamiaceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Cyanocephalus digitatus,Lamiaceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Lessingianthus venosissimus,Asteraceae,EN,Endemica,2,9
+Chapadão das Emas - Taquari,Paratecoma peroba,Bignoniaceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Piriqueta caiapoensis,Turneraceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Senega stephaniana,Polygalaceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Strophopappus ferrugineus,Asteraceae,EN,Endemica,2,8
+Chapadão das Emas - Taquari,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,1
+Chapadão das Emas - Taquari,Xyris goyazensis,Xyridaceae,EN,Endemica,1,1
+Chapadão das Emas - Taquari,Brunfelsia rupestris,Solanaceae,VU,Endemica,1,1
+Chapadão das Emas - Taquari,Cattleya walkeriana,Orchidaceae,VU,Endemica,1,2
+Chapadão das Emas - Taquari,Cedrela odorata,Meliaceae,VU,Não endemica,1,1
+Chapadão das Emas - Taquari,Homalolepis pumila,Simaroubaceae,VU,Endemica,1,3
+Chapadão das Emas - Taquari,Hyptis frondosa,Lamiaceae,VU,Endemica,2,2
+Chapadão das Emas - Taquari,Syagrus deflexa,Arecaceae,VU,Endemica,1,1
+Chapadão das Emas - Taquari,Xylopia brasiliensis,Annonaceae,VU,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Homalolepis salubris,Simaroubaceae,CR,Endemica,1,3
+Chapadão de São Gabriel do Oeste,Hypenia aristulata,Lamiaceae,CR,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Styrax pauciflorus,Styracaceae,CR,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,1,1
+Chapadão de São Gabriel do Oeste,Chromolaena arrayana,Asteraceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Lessingianthus eitenii,Asteraceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Lobelia brasiliensis,Campanulaceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Microlicia ordinata,Melastomataceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Mimosa heringeri,Fabaceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Stachytarpheta longispicata,Verbenaceae,EN,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Tabebuia aurea,Bignoniaceae,EN,Não endemica,1,2
+Chapadão de São Gabriel do Oeste,Lessingianthus zuccarinianus,Asteraceae,VU,Endemica,2,3
+Chapadão de São Gabriel do Oeste,Lychnophora rosmarinifolia,Asteraceae,VU,Endemica,1,1
+Chapadão de São Gabriel do Oeste,Stachytarpheta sericea,Verbenaceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Peixotoa axillaris,Malpighiaceae,CR,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,8,9
+Chapadão do Rio Verde - Alto Garças,Cedrela fissilis,Meliaceae,EN,Não endemica,1,2
+Chapadão do Rio Verde - Alto Garças,Lessingianthus venosissimus,Asteraceae,EN,Endemica,1,2
+Chapadão do Rio Verde - Alto Garças,Microlicia ordinata,Melastomataceae,EN,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Pilocarpus trachylophus,Rutaceae,EN,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Piriqueta caiapoensis,Turneraceae,EN,Endemica,2,2
+Chapadão do Rio Verde - Alto Garças,Pseudalbizzia burkartiana,Fabaceae,EN,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Spermacoce gracillima,Rubiaceae,EN,Endemica,2,2
+Chapadão do Rio Verde - Alto Garças,Tabebuia aurea,Bignoniaceae,EN,Não endemica,2,2
+Chapadão do Rio Verde - Alto Garças,Apuleia leiocarpa,Fabaceae,VU,Não endemica,1,3
+Chapadão do Rio Verde - Alto Garças,Banisteriopsis andersonii,Malpighiaceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Caryocar coriaceum,Caryocaraceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Cyrtopodium triste,Orchidaceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Dipteryx alata,Fabaceae,VU,Não endemica,2,6
+Chapadão do Rio Verde - Alto Garças,Discocactus catingicola,Cactaceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Melanopsidium nigrum,Rubiaceae,VU,Endemica,1,1
+Chapadão do Rio Verde - Alto Garças,Pterandra hatschbachii,Malpighiaceae,VU,Endemica,1,2
+Chapadão do Rio Verde - Alto Garças,Sinningia defoliata,Gesneriaceae,VU,Endemica,3,5
+Chapadão do Rio Verde - Alto Garças,Virola urbaniana,Myristicaceae,VU,Endemica,1,3
+Chapadões Residuais do Alto Tocantins - Paranaíba,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,1,8
+Chapadões Residuais do Alto Tocantins - Paranaíba,Clusia burchellii,Clusiaceae,EN,Endemica,1,1
+Chapadões do Alto Itapecuru,Chamaecrista subpeltata,Fabaceae,EN,Endemica,1,1
+Chapadões do Alto Itapecuru,Tabebuia aurea,Bignoniaceae,EN,Não endemica,2,3
+Chapadões do Alto Itapecuru,Attalea barreirensis,Arecaceae,VU,Endemica,1,1
+Chapadões do Alto Itapecuru,Caryocar coriaceum,Caryocaraceae,VU,Endemica,2,2
+Chapadões do Alto Itapecuru,Dipteryx alata,Fabaceae,VU,Não endemica,1,1
+Chapadões do Alto Itapecuru,Virola surinamensis,Myristicaceae,VU,Não endemica,1,1
+Chapadões do Alto Parnaíba,Diplusodon rotundifolius,Lythraceae,EN,Endemica,1,1
+Chapadões do Alto Parnaíba,Hyptidendron conspersum,Lamiaceae,EN,Endemica,6,9
+Chapadões do Alto Parnaíba,Pouteria macahensis,Sapotaceae,EN,Endemica,1,1
+Chapadões do Alto Parnaíba,Strophopappus bicolor,Asteraceae,EN,Endemica,1,5
+Chapadões do Alto Parnaíba,Tabebuia aurea,Bignoniaceae,EN,Não endemica,2,3
+Chapadões do Alto Parnaíba,Attalea barreirensis,Arecaceae,VU,Endemica,1,1
+Chapadões do Alto Parnaíba,Caryocar coriaceum,Caryocaraceae,VU,Endemica,6,7
+Chapadões do Alto Parnaíba,Dipteryx alata,Fabaceae,VU,Não endemica,1,1
+Chapadões do Alto Parnaíba,Emmotum floribundum,Metteniusaceae,VU,Endemica,1,1
+Chapadões do Alto Parnaíba,Qualea insignis,Vochysiaceae,VU,Endemica,1,1
+Chapadões do Alto Parnaíba,Virola surinamensis,Myristicaceae,VU,Não endemica,3,5
+Cuesta de Bom Jesus do Gurguéia,Erythroxylum tianguanum,Erythroxylaceae,CR,Endemica,2,4
+Cuesta de Bom Jesus do Gurguéia,Symphyllophyton sucreanum,Gentianaceae,CR,Endemica,2,2
+Cuesta de Bom Jesus do Gurguéia,Anemopaegma arvense,Bignoniaceae,EN,Não endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Aspidosperma castroanum,Apocynaceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Duguetia sooretamae,Annonaceae,EN,Endemica,2,2
+Cuesta de Bom Jesus do Gurguéia,Eugenia caatingicola,Myrtaceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Ficus bonijesulapensis,Moraceae,EN,Endemica,1,2
+Cuesta de Bom Jesus do Gurguéia,Ficus holosericea,Moraceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Handroanthus spongiosus,Bignoniaceae,EN,Endemica,3,3
+Cuesta de Bom Jesus do Gurguéia,Myrcia amplexicaulis,Myrtaceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Ormopteris cymbiformis,Pteridaceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Pilocarpus trachylophus,Rutaceae,EN,Endemica,7,12
+Cuesta de Bom Jesus do Gurguéia,Protium bahianum,Burseraceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Protium glaziovii,Burseraceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Uebelmannia pectinifera,Cactaceae,EN,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Attalea barreirensis,Arecaceae,VU,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Discocactus catingicola,Cactaceae,VU,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Hymenaea parvifolia,Fabaceae,VU,Não endemica,6,10
+Cuesta de Bom Jesus do Gurguéia,Mouriri gardneri,Melastomataceae,VU,Endemica,1,1
+Cuesta de Bom Jesus do Gurguéia,Ouratea xerophila,Ochnaceae,VU,Endemica,1,2
+Cuesta de Bom Jesus do Gurguéia,Qualea insignis,Vochysiaceae,VU,Endemica,3,9
+Planalto Dissecado do Gurupi -- Grajaú,Malouetia lata,Apocynaceae,EN,Endemica,1,1
+Planalto Dissecado do Gurupi -- Grajaú,Conchocarpus grandis,Rutaceae,VU,Não endemica,1,1
+Planalto Dissecado do Gurupi -- Grajaú,Lepidaploa paraensis,Asteraceae,VU,Endemica,1,1
+Planalto Dissecado do Gurupi -- Grajaú,Virola surinamensis,Myristicaceae,VU,Não endemica,1,1
