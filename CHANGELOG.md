@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.18.0 — 2026-12-30
+- Flora no Atlas, a partir do projeto Espécies Ameaçadas (github.com/barroso2501/especies):
+  `scripts/especies_por_chapada.py` agrega a base integrada de ocorrências (GBIF + speciesLink; plantas
+  terrestres nativas, D8/D9) na grade hexagonal de 40 mil ha (D5). Um hexágono pertence a uma unidade quando
+  ≥ 50% da sua área está nela (32 de 41 unidades têm dado). Métricas: eventos, espécies, ameaçadas
+  (MMA 1.783/2026, via FFB) com lista de nomes, % de hexágonos padronizáveis e riqueza a cobertura 0,7
+  (Chao & Jost 2012). Conferência: 5.552 hexágonos padronizáveis no Brasil, igual à D10 do projeto.
+  Saídas em `saida/especies_*.csv` e `saida/especies_proveniencia.json` (SHA-256 das entradas).
+- Atlas: bloco "Flora registrada" na ficha (com referência nacional e aviso para < 5 hexágonos), coluna
+  "Ameaçadas (flora)" na tabela, textos de fontes, limites e créditos.
+- `publicar_pages.py`: REPO preenchido (github.com/barroso2501/chapadas-jalapao).
+
 ## v0.17.0 — 2026-12-17
 - Publicação no GitHub Pages: `scripts/publicar_pages.py` gera `docs/` a partir de `web_atlas/` (versão do
   CHANGELOG no rodapé, link opcional ao repositório, descrição/Open Graph/ícone, `.nojekyll`, conferência
