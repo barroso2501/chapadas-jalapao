@@ -7,7 +7,8 @@ Monta a pasta docs/ com o Atlas das Chapadas pronto para o GitHub Pages (Setting
 
 O que faz
   1. Copia web_atlas/ (index.html, dados_atlas.json, relevo_nacional.json, detalhe/*.json) para docs/,
-     apagando antes o conteúdo anterior de docs/ — docs/ é sempre gerada, nunca editada à mão.
+     apagando antes a versão anterior do Atlas. Os documentos .md de docs/ são escritos à mão e ficam intactos;
+     todo o resto de docs/ é gerado e não deve ser editado.
   2. Na cópia de index.html:
      - preenche VERSAO (topo do CHANGELOG.md) e REPO (endereço do repositório, parâmetro abaixo);
      - troca a meta de busca interna por descrição, Open Graph e ícone (para links compartilhados);
@@ -32,8 +33,12 @@ m = re.search(r"^## v([\d.]+)", open(os.path.join(BASE, "CHANGELOG.md"), encodin
 versao = m.group(1) if m else "sem-versao"
 
 # ----------------------------- 2. cópia limpa -----------------------------
-if os.path.isdir(DESTINO):
-    shutil.rmtree(DESTINO)
+os.makedirs(DESTINO, exist_ok=True)
+for nome in os.listdir(DESTINO):
+    p = os.path.join(DESTINO, nome)
+    if nome.endswith(".md"):               # documentos escritos à mão (notas, hipóteses, relação com o especies)
+        continue
+    shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 os.makedirs(os.path.join(DESTINO, "detalhe"))
 arquivos = ["dados_atlas.json", "relevo_nacional.json"] + \
            [os.path.relpath(p, ORIGEM) for p in sorted(glob.glob(os.path.join(ORIGEM, "detalhe", "u*.json")))]
@@ -70,7 +75,7 @@ total = 0
 for raiz, _, fs in os.walk(DESTINO):
     for f in sorted(fs):
         p = os.path.join(raiz, f); rel = os.path.relpath(p, DESTINO)
-        if rel == "MANIFESTO.txt":
+        if rel == "MANIFESTO.txt" or rel.endswith(".md"):      # só o que é gerado entra no manifesto
             continue
         total += os.path.getsize(p)
         linhas.append(f"{hashlib.sha256(open(p, 'rb').read()).hexdigest()}  {rel}")

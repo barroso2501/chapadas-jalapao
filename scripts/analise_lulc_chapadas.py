@@ -25,8 +25,11 @@ import matplotlib.pyplot as plt
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raiz do repositório
 SAIDA = os.path.join(BASE, "saida")
 
-# Legenda MapBiomas Coleção 11 (códigos conferidos na tabela oficial de 21/08/2026; 77 e 91 inferidos
-# pela ordem da tabela: 77 = Formação Herbáceo Arbustiva, 91 = Parque Eólico — ambos marcados "beta"/novos)
+# Legenda MapBiomas Coleção 11 (códigos conferidos na tabela oficial de 21/08/2026). 77 = Formação Herbácea e
+# Arbustiva (só Caatinga) e 91 = Parque Eólico (beta) batem com a legenda usada no projeto especies
+# (kb/mapbiomas/metricas_col11_hexagonos.md, seção da legenda).
+# "nativa" = as 13 classes da decisão D11 do projeto especies + 10 e 13, códigos que não ocorrem nos dados da
+# Coleção 11 e por isso não mudam nenhum número.
 GRUPOS = {
     "nativa": [3, 4, 5, 6, 7, 49, 10, 12, 77, 11, 84, 50, 32, 29, 13],
     "soja": [39],
