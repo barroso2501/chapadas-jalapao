@@ -31,7 +31,7 @@ Conferência feita em 30/12/2026.
 ## Resolvido
 
 - **Vegetação nativa dentro e em volta das áreas protegidas (v0.20.1).** A primeira exportação do `gee/02` não tinha as
-  classes 7, 77 e 84 na lista de nativa. Refeita em 30/12/2026, ela muda 10 das 189 áreas, quase todas no
+  classes 7, 77 e 84 na lista de nativa. Refeita em 30/12/2026, ela muda 10 das 189 áreas, a maioria no
   Raso da Catarina e no entorno (BA/PE). Em 2025, o aumento é de até 0,35 ponto dentro da área e de até 1,5 ponto no anel de
   10 km. Os resumos de H2a e H2b ficam iguais.
 
