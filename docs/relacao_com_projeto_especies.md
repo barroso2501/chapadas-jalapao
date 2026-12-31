@@ -28,13 +28,15 @@ Conferência feita em 30/12/2026.
 - **Biomas.** Aqui, limite do IBGE de 2019; lá, de 2025. Nenhum dos 898 hexágonos usados na flora muda de bioma. O anel
   de 10 km e as unidades sem hexágono não foram conferidos.
 
+## Resolvido
+
+- **Vegetação nativa dentro e em volta das áreas protegidas (v0.20.1).** A primeira exportação do `gee/02` não tinha as
+  classes 7, 77 e 84 na lista de nativa. Refeita em 30/12/2026, ela muda 10 das 189 áreas, a maioria no
+  Raso da Catarina e no entorno (BA/PE). Em 2025, o aumento é de até 0,35 ponto dentro da área e de até 1,5 ponto no anel de
+  10 km. Os resumos de H2a e H2b ficam iguais.
+
 ## Em aberto
 
-- **Vegetação nativa dentro e em volta das áreas protegidas.** O CSV `dados/gee/areas_protegidas_chapadas.csv` foi
-  exportado com uma lista que não tinha as classes 7, 77 e 84. A lista do script `gee/02` já está corrigida, mas a
-  exportação B precisa ser rodada de novo no Earth Engine. Na área das unidades, a omissão chega a 1,9 ponto em
-  Chapadas de Tonã e Serra Talhada e fica abaixo de 0,03 ponto nas demais. Nas áreas protegidas e nos anéis, o
-  tamanho do efeito não foi medido.
 - **Nomes de espécies ameaçadas por unidade.** O projeto especies não publica espécie ameaçada ligada a hexágono. Aqui a
   lista por chapada, junto da tabela de hexágonos, permite deduzir o hexágono em unidades muito pequenas: ocorre com
   três espécies em Chapadas do Alto Rio Maranhão, que tem um hexágono só. A base usa apenas registros sem coordenada
