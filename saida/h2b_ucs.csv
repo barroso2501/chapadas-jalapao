@@ -13,7 +13,7 @@ NAME,DESIG,grupo,GOV_TYPE,ano_ap,chegada_soja,censurado,posicao,ha_sobre_chapada
 Área De Proteção Ambiental Da Chapada Do Araripe,Área de Proteção Ambiental,APA,Sub-national ministry or agency,1997,,False,sem soja no entorno,715693.287,0.726,70.153,77.396,60.531,0.004
 Área De Proteção Ambiental Da Bacia Hidrográfica Do Rio Uberaba,Área de Proteção Ambiental,APA,Sub-national ministry or agency,1999,2002.0,False,indeterminada (±5 anos),4936.719,1.0,28.73,42.207,22.506,17.271
 Área De Proteção Ambiental Rio Cênico Rotas Monçoeiras,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2000,1991.0,False,depois,5.241,1.0,55.986,58.907,28.331,13.432
-Área De Proteção Ambiental Serra Branca / Raso Da Catarina,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2001,,False,sem soja no entorno,62406.537,0.086,89.26,84.481,83.965,0.0
+Área De Proteção Ambiental Serra Branca / Raso Da Catarina,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2001,,False,sem soja no entorno,62406.537,0.086,89.26,84.483,83.981,0.0
 Área De Proteção Ambiental Das Nascentes Do Rio Vermelho,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2001,2007.0,False,antes,15586.365,0.332,70.142,86.889,35.754,23.408
 Área De Proteção Ambiental Do Planalto Central,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2002,1999.0,False,indeterminada (±5 anos),132201.528,0.641,56.541,76.729,54.542,14.915
 Área De Proteção Ambiental Da Serra Das Galés E Da Portaria,Área de Proteção Ambiental,APA,Sub-national ministry or agency,2002,1986.0,False,depois,25993.678,0.298,34.991,42.771,24.097,32.941
@@ -76,7 +76,7 @@ Reserva Particular Do Patrimônio Natural Aldeia Da Luz,Reserva Particular do Pa
 Reserva Particular Do Patrimônio Natural Degraus Do Urucuia,Reserva Particular do Patrimônio Natural,RPPN,Individual landowners,2023,1993.0,False,depois,4.984,0.0,93.435,83.333,58.613,19.74
 Reserva Particular Do Patrimônio Natural Barreiras,Reserva Particular do Patrimônio Natural,RPPN,Individual landowners,2025,,False,sem soja no entorno,134.794,0.0,83.791,98.168,95.042,0.0
 Reserva Particular Do Patrimônio Natural Barreiras Iii,Reserva Particular do Patrimônio Natural,RPPN,Individual landowners,2025,,False,sem soja no entorno,109.158,0.21,98.783,98.074,94.927,0.0
-Reserva Particular Do Patrimônio Natural Reserva Ecológica Olho D´ Água Das Onças,Reserva Particular do Patrimônio Natural,RPPN,Individual landowners,2025,,False,sem soja no entorno,9.106,1.0,100.0,65.011,65.236,0.0
+Reserva Particular Do Patrimônio Natural Reserva Ecológica Olho D´ Água Das Onças,Reserva Particular do Patrimônio Natural,RPPN,Individual landowners,2025,,False,sem soja no entorno,9.106,1.0,100.0,65.366,65.535,0.0
 Floresta Nacional Do Araripe-Apodi,Floresta,outra uso sustentável,Sub-national ministry or agency,1946,,False,sem soja no entorno,38918.274,0.938,99.966,95.334,88.153,0.0
 Área De Relevante Interesse Ecológico Capetinga/Taquara,Área de Relevante Interesse Ecológico,outra uso sustentável,Sub-national ministry or agency,1985,,False,sem soja no entorno,1287.499,0.222,97.911,77.714,54.18,4.515
 Arie Paranoá Sul,Área de Relevante Interesse Ecológico,outra uso sustentável,Sub-national ministry or agency,1988,1990.0,False,indeterminada (±5 anos),35.555,1.0,85.473,70.099,48.046,11.964
@@ -107,7 +107,7 @@ Parque Estadual De Mirador,Parque,proteção integral,Sub-national ministry or a
 Estação Ecológica De Uruçuí-Una,Estação Ecológica,proteção integral,Sub-national ministry or agency,1981,2007.0,False,antes,97095.205,0.802,94.647,99.784,69.481,33.464
 Parque Natural Municipal Itiquira - Pnmi,Parque,proteção integral,Sub-national ministry or agency,1981,1991.0,False,antes,1.653,0.0,100.0,79.918,53.677,17.176
 Reserva Biológica De Serra Negra,Reserva Biológica,proteção integral,Sub-national ministry or agency,1982,,False,sem soja no entorno,624.804,0.735,100.0,95.923,92.838,0.0
-Estação Ecológica Raso Da Catarina,Estação Ecológica,proteção integral,Sub-national ministry or agency,1984,,False,sem soja no entorno,104719.997,0.006,98.289,91.054,86.987,0.0
+Estação Ecológica Raso Da Catarina,Estação Ecológica,proteção integral,Sub-national ministry or agency,1984,,False,sem soja no entorno,104719.997,0.006,98.289,91.094,87.129,0.0
 Parque Nacional Grande Sertão Veredas,Parque,proteção integral,Sub-national ministry or agency,1989,2020.0,False,antes,102909.938,0.921,99.65,94.918,64.457,11.164
 Parque Nacional Da Chapada Dos Guimarães,Parque,proteção integral,Sub-national ministry or agency,1989,,False,sem soja no entorno,7971.805,1.0,92.877,93.802,64.738,0.805
 Parque Estadual De Terra Ronca,Parque,proteção integral,Sub-national ministry or agency,1989,2000.0,False,antes,136.03,1.0,84.017,72.84,41.473,23.098
@@ -160,4 +160,4 @@ Monumento Natural Cavernas De São Desidério,Monumento Natural,proteção integ
 Refúgio De Vida Silvestre Do Soldadinho-Do-Araripe,Refúgio de Vida Silvestre,proteção integral,Sub-national ministry or agency,2025,,False,sem soja no entorno,5540.036,0.186,99.348,93.068,85.574,0.0
 Monumento Natural De Paraúna,Monumento Natural,proteção integral,Sub-national ministry or agency,2025,1986.0,False,depois,843.71,0.247,79.936,57.235,29.133,39.815
 Parque Estadual De Paraúna,Parque,proteção integral,Sub-national ministry or agency,2025,1986.0,False,depois,3916.819,0.511,82.715,49.445,26.484,37.185
-Refúgio De Vida Silvestre Serra Das Araras,Refúgio de Vida Silvestre,proteção integral,Sub-national ministry or agency,2026,,False,sem soja no entorno,3018.054,0.0,97.046,82.917,83.239,0.0
+Refúgio De Vida Silvestre Serra Das Araras,Refúgio de Vida Silvestre,proteção integral,Sub-national ministry or agency,2026,,False,sem soja no entorno,3018.054,0.0,97.046,82.963,83.425,0.0

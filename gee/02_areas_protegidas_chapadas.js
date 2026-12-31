@@ -29,9 +29,8 @@ var ASSET_MAPBIOMAS = 'projects/mapbiomas-public/assets/brazil/lulc/v1';
 var COLECAO = 11, VERSAO = 'v1';
 var ANOS = [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];   // a cada 5 anos (H2 não precisa de todos)
 // classes de vegetação nativa — mesma lista dos scripts 03, 04 e 05 e das análises em Python
-// ATENÇÃO: até a v0.19.0 faltavam aqui as classes 7, 77 e 84. O CSV versionado (dados/gee/areas_protegidas_chapadas.csv)
-// ainda é da lista antiga: só as colunas ha_nativa_* e anel_ha_nativa_* da exportação B mudam ao rodar de novo.
-// A exportação A traz a classe de cada pixel e não é afetada.
+// Até a v0.19.0 faltavam aqui as classes 7, 77 e 84. O CSV versionado (dados/gee/areas_protegidas_chapadas.csv) já é
+// da lista completa, exportado em 30/12/2026.
 var NATIVAS = [3, 4, 5, 6, 7, 49, 10, 12, 77, 11, 84, 50, 32, 29, 13];
 var ANEL_M = 10000;               // largura do anel ao redor de cada AP (pressão do entorno)
 var ANEL_SOJA_M = 30000;          // anel para datar a chegada da soja no entorno de cada AP

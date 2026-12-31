@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.20.1 — 2026-12-31
+- `dados/gee/areas_protegidas_chapadas.csv` exportado de novo com a lista completa de vegetação nativa (entram as
+  classes 7, 77 e 84). Conferência contra a versão anterior: mesmas 189 áreas, áreas totais e série de soja; só
+  mudam as colunas de nativa, sempre para mais, em 10 áreas. A exportação A, rodada junto, é igual à versionada.
+- Efeito: em 2025, até 0,35 ponto dentro da área e 1,5 ponto no anel de 10 km (TI Kantaruré). Quatro linhas de
+  `saida/h2b_ucs.csv` mudam (até 0,3 ponto); `h2b_resumo.csv` e as tabelas de H2a ficam idênticas. Nenhuma conclusão muda, e
+  nenhum número visível no Atlas.
+
 ## v0.20.0 — 2026-12-30
 - Flora refeita com a base de ocorrências válida do projeto especies (a _6, decisão D12). As versões 0.18.0 e 0.19.0
   usavam a _5, que contava como eventos separados as cópias da mesma coleta publicadas por mais de um herbário.
